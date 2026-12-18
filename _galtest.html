@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test</title>
+<link rel="stylesheet" href="assets/style.css?v=eff96427">
+</head>
+<body data-lang="ar" class="theme-a" data-view="none">
+<header class="wall-head wrap"><div class="who"><span class="ar">اختبار</span></div></header>
+<main class="wrap" id="app"></main>
+<script src="assets/render.js?v=aaf2c6ea"></script>
+<script>
+fetch('content.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+  var p = d.projects[1];
+  p.images = ['assets/img/projects/living-room-hero-an85b.jpg', 'assets/img/projects/crafts-complex-hero-a6w23.jpg', 'assets/img/projects/living-room-hero-an85b.jpg'];
+  window.__content = d;
+  window.__renderProject(d, document.getElementById('app'));
+});
+</script>
+</body>
+</html>
