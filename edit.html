@@ -380,7 +380,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=e45feed6"></script>
+<script src="assets/db.js?v=a0147281"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -1407,7 +1407,12 @@
   function siteWithoutProjects(data) {
     var copy = Object.assign({}, data);
     delete copy.projects;
-    if (copy.en) { copy.en = Object.assign({}, copy.en); delete copy.en.projects; }
+    if (copy.en) {
+      copy.en = Object.assign({}, copy.en);
+      copy.en.projects = (copy.en.projects || []).map(function (p) {
+        return { slug: p.slug, kind: p.kind, summary: p.summary, body: p.body, facts: p.facts };
+      });
+    }
     return copy;
   }
 

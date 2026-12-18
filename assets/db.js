@@ -69,6 +69,16 @@ window.SB = (function () {
     };
   }
 
+  function englishProject(project, savedEnglish) {
+    var localized = Object.assign({}, project);
+    var saved = (savedEnglish || []).find(function (x) { return x && x.slug === project.slug; });
+    localized.ar = project.en || (saved && (saved.en || saved.ar)) || project.ar;
+    ['kind', 'summary', 'body', 'facts'].forEach(function (key) {
+      if (saved && Object.prototype.hasOwnProperty.call(saved, key)) localized[key] = saved[key];
+    });
+    return localized;
+  }
+
   /* the whole site, or null when the database has nothing to say */
   function content(opts) {
     var readHeaders = opts && opts.publicRead ? headers({ Authorization: 'Bearer ' + KEY }) : headers();
@@ -87,7 +97,8 @@ window.SB = (function () {
       if (!data.site) return null;
       data.projects = projects.map(toProject);
       if (!data.en) data.en = {};
-      data.en.projects = projects.map(toProject);
+      var savedEnglish = data.en.projects;
+      data.en.projects = data.projects.map(function (project) { return englishProject(project, savedEnglish); });
       return data;
     }).catch(function () { return null; });
   }
