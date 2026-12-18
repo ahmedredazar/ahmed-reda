@@ -362,12 +362,20 @@
 
   /* ---- one image, on its own page ---------------------------------------- */
 
+  function projectShots(p) {
+    if (!p) return [];
+    var extra = (p.images || []).map(function (image) { return { src: V(image) }; });
+    var drawings = (p.drawings || []).filter(function (d) { return d && d.role !== 'plan'; })
+      .map(function (d) { return { src: V(d.image), caption: realText(d.caption) ? V(d.caption) : '' }; });
+    return extra.concat(drawings).filter(function (shot) { return typeof shot.src === 'string' && shot.src.trim() && shot.src !== V(p.plan); });
+  }
+
   function renderImage(data, app) {
     var q = new URLSearchParams(location.search);
     var slug = q.get('p');
     var idx = parseInt(q.get('i') || '0', 10) || 0;
     var p = data.projects.filter(function (x) { return x.slug === slug; })[0];
-    var list = p ? (p.images || []).filter(Boolean) : [];
+    var list = projectShots(p);
     if (!p || !list[idx]) {
       app.appendChild(el('p', null, T.noProject));
       return;
@@ -380,9 +388,10 @@
     app.appendChild(head);
     var fig = el('figure', 'proj-figure img-page');
     var img = el('img');
-    img.src = list[idx];
-    img.alt = V(p.ar);
+    img.src = list[idx].src;
+    img.alt = list[idx].caption || V(p.ar);
     fig.appendChild(img);
+    if (list[idx].caption) fig.appendChild(el('figcaption', null, list[idx].caption));
     app.appendChild(fig);
 
     var foot = el('footer', 'wall-foot');
@@ -454,35 +463,21 @@
       app.appendChild(planFig);
     }
 
-    /* extra images: one cell each, and each cell opens its own page */
-    var shots = (p.images || []).filter(Boolean);
+    /* Every secondary image shares this grid and opens its own page. */
+    var shots = projectShots(p);
     if (shots.length) {
       var grid = el('div', 'proj-gal');
-      shots.forEach(function (src, i) {
+      shots.forEach(function (shot, i) {
         var a = el('a', 'gal-cell');
         a.href = page('image.html') + '?p=' + encodeURIComponent(p.slug) + '&i=' + i;
+        var label = shot.caption || (EN ? 'Image ' : 'صورة ') + (i + 1);
+        a.setAttribute('aria-label', label);
         var f = el('figure');
-        f.appendChild(frame(src, T.projectImage, 'frame', ''));
+        f.appendChild(frame(shot.src, '', 'frame', label));
         a.appendChild(f);
         grid.appendChild(a);
       });
       app.appendChild(grid);
-    }
-
-    /* a drawing with no file yet is his to fill in, not an empty box on the page */
-    var drawn = (p.drawings || []).filter(function (d) { return d && V(d.image); });
-    if (drawn.length) {
-      var gal = el('div', 'gallery');
-      drawn.forEach(function (d) {
-        var f = el('figure');
-        f.appendChild(frame(d.image, V(d.caption) || T.drawing, 'frame drawing', V(d.caption)));
-        var cap = el('figcaption');
-        if (V(d.kind)) cap.appendChild(el('span', 'dkind', V(d.kind)));
-        cap.appendChild(el('span', null, V(d.caption)));
-        f.appendChild(cap);
-        gal.appendChild(f);
-      });
-      app.appendChild(gal);
     }
 
     /* the video comes last: under the hero and every extra image */

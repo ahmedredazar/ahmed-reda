@@ -1207,10 +1207,6 @@ body.theme-b .lang:hover { border-color: #d8734f; color: #d8734f; background: tr
 
 .proj-figure.img-page img { width: 100%; height: auto; display: block; }
 
-@media (max-width: 640px) {
-  .proj-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 /* the closing line: a thank-you and the way back */
 .proj-end {
   display: flex;
