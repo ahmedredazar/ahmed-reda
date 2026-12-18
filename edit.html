@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة النشر — أحمد رضا</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .ed-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding-block: 1.4rem 0.9rem; border-bottom: 1.5px solid var(--ink);
+  }
+  .ed-head .who { display: flex; align-items: baseline; gap: 0.7rem; }
+  .ed-head .who .ar { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); }
+  .ed-head .who .lt { font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-3); }
+  .ed-head nav { display: flex; gap: 1.2rem; font-size: var(--step--1); }
+  .ed-head nav a { color: var(--ink-2); border-bottom: 1px solid transparent; }
+  .ed-head nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .how {
+    display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap;
+    padding-block: 0.9rem; font-size: var(--step--1); color: var(--ink-2);
+    border-bottom: 1px solid var(--rule);
+  }
+  .how b { font-weight: 600; color: var(--ink); }
+
+  .ed-bar {
+    position: sticky; inset-block-start: 0; z-index: 40;
+    display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap;
+    padding-block: 0.7rem; margin-block-end: 0.4rem;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .btn {
+    font: inherit; font-size: var(--step--1); cursor: pointer;
+    border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    padding: 0.42em 0.9em; border-radius: 2px;
+  }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+  .btn.ghost:hover { border-color: var(--ink); }
+  .btn.danger { background: transparent; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .status { font-size: var(--step--1); color: var(--ink-3); }
+  .status.ok { color: #2f6b3a; }
+  .status.err { color: var(--accent); }
+
+  .group { border-bottom: 1px solid var(--rule); padding-block: clamp(1.2rem, 2.6vw, 1.9rem); }
+  .group > h2 {
+    font-family: var(--font-display); font-weight: 600; font-size: var(--step-1);
+    margin-block-end: 0.2rem;
+  }
+  .group > .hint2 { font-size: var(--step--1); color: var(--ink-3); margin-block-end: 1rem; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.2rem; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+  .f { display: grid; gap: 0.28rem; }
+  .f > label { font-size: 0.74rem; color: var(--ink-3); letter-spacing: 0.02em; }
+  .f input[type=text], .f input[type=password], .f textarea, .f select {
+    font: inherit; font-size: var(--step-0); color: var(--ink);
+    background: #fffdf7; border: 1px solid var(--rule); border-radius: 2px;
+    padding: 0.45em 0.6em; width: 100%;
+  }
+  .f textarea { min-height: 5.2rem; line-height: 1.7; resize: vertical; }
+  .f .ph-toggle {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.68rem; color: var(--ink-3); cursor: pointer; width: fit-content;
+  }
+  .f .ph-toggle input { accent-color: var(--accent); }
+  .f.is-ph > label { color: var(--accent); }
+
+  .card {
+    border: 1px solid var(--rule); border-radius: 3px; padding: 0.9rem 1rem 1.1rem;
+    margin-block-end: 1rem; background: color-mix(in srgb, #fffdf7 60%, transparent);
+  }
+  details.card { padding-block: 0.2rem 1.1rem; }
+  details.card > summary { list-style: none; cursor: pointer; padding-block: 0.6rem; }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary::before { content: "+"; display: inline-block; width: 1.1em; color: var(--accent); }
+  details.card[open] > summary::before { content: "–"; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: 0.7rem; }
+  .card-head .ttl { font-weight: 600; font-size: var(--step-0); }
+
+  .rows { display: grid; gap: 0.5rem; }
+  .row-edit { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) auto; gap: 0.5rem; align-items: end; }
+  .row-edit.two { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; }
+  @media (max-width: 760px) { .row-edit, .row-edit.two { grid-template-columns: minmax(0,1fr); } }
+
+  .imgrow { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+  .imgrow .prev {
+    width: 8.5rem; aspect-ratio: 16/10; background: var(--paper-2);
+    border: 1px solid var(--rule-soft); overflow: hidden; flex: none;
+  }
+  .imgrow .prev img { width: 100%; height: 100%; object-fit: cover; }
+  .imgrow .prev.tall { aspect-ratio: 3/4; width: 5rem; }
+  .imgrow input[type=file] { font-size: 0.78rem; max-width: 15rem; }
+
+  .token { display: grid; gap: 0.4rem; grid-template-columns: minmax(0,1fr) auto auto; align-items: end; }
+  @media (max-width: 760px) { .token { grid-template-columns: minmax(0,1fr); } }
+</style>
+</head>
+<body class="theme-a">
+
+<header class="ed-head wrap">
+  <div class="who">
+    <span class="ar">صفحة النشر</span>
+    <span class="lt">Publishing page</span>
+  </div>
+  <nav>
+    <a href="index.html">السيرة</a>
+    <a href="work.html">الأعمال</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <p class="how">
+    <b>كل ما تعدّله هنا يُحفظ في الموقع نفسه.</b>
+    عدّل ثم اضغط «نشر»: التعديل يُكتب في مستودع GitHub ويظهر على الموقع بعد دقيقة تقريبًا.
+    النشر يحتاج توكن GitHub مرة واحدة، ويُحفظ في متصفحك فقط — لا يُرسل لأي مكان آخر.
+  </p>
+
+  <div class="ed-bar">
+    <button class="btn" id="publish">نشر</button>
+    <button class="btn ghost" id="download">تنزيل نسخة</button>
+    <span class="status" id="status">جاهز.</span>
+  </div>
+
+  <section class="group">
+    <h2>بياناتك</h2>
+    <p class="hint2">الاسم، السطر تحت الاسم، الجملة الكبيرة، البريد. تُستخدم في كل الصفحات.</p>
+    <div class="grid2" id="site-fields"></div>
+  </section>
+
+  <section class="group">
+    <h2>أقسام السيرة</h2>
+    <p class="hint2">العنوان والنص لكل قسم. الأقسام من نوع «عناصر» أو «أزواج» يمكنك إضافة صفوف لها أو حذفها.</p>
+    <div id="sections"></div>
+  </section>
+
+  <section class="group">
+    <h2>المشاريع</h2>
+    <p class="hint2">لكل مشروع صورة رئيسية، بيانات اختيارية، وصف، وقائمة رسومات (مساقط، واجهات، لوحات) بترتيبها.</p>
+    <div id="projects"></div>
+    <button class="btn ghost" id="add-project">إضافة مشروع</button>
+  </section>
+
+  <section class="group">
+    <h2>الشهادات</h2>
+    <p class="hint2">كل شهادة لها عنوان وجهة وسنة وصورة؛ الصورة هي ما يفتح عند الضغط عليها في السيرة.</p>
+    <div id="certs"></div>
+    <button class="btn ghost" id="add-cert">إضافة شهادة</button>
+  </section>
+
+  <section class="group">
+    <h2>النشر</h2>
+    <p class="hint2">
+      التوكن من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens،
+      بصلاحية <b>Contents: Read and write</b> على مستودع <span dir="ltr" id="repo-name"></span> فقط.
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء توكن</a>
+    </p>
+    <div class="token">
+      <div class="f">
+        <label for="tok">توكن GitHub (يبقى في هذا المتصفح)</label>
+        <input type="password" id="tok" dir="ltr" autocomplete="off" placeholder="github_pat_…">
+      </div>
+      <button class="btn ghost" id="save-token">حفظ التوكن</button>
+      <button class="btn danger" id="forget-token">حذفه</button>
+    </div>
+    <p class="hint2" style="margin-block-start:.8rem">
+      بدون توكن: «تنزيل نسخة» يعطيك content.json، ترفعه على GitHub بنفسك من صفحة المستودع.
+      الصور تحتاج التوكن، لأنها تُرفع مع النشر.
+    </p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var OWNER = 'aredazar';
+  var REPO = 'ahmed-reda';
+  var BRANCH = 'main';
+  var SITE = 'https://' + OWNER + '.github.io/' + REPO + '/';
+  var TOKEN_KEY = 'ahmed-reda-gh-token';
+
+  var state = null;
+  var pendingImages = {}; // key -> {base64, ext}
+  var statusEl = document.getElementById('status');
+  document.getElementById('repo-name').textContent = OWNER + '/' + REPO;
+
+  /* ---- helpers ---------------------------------------------------------- */
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function getV(x) { return (x && typeof x === 'object' && 'v' in x) ? x.v : (x == null ? '' : x); }
+  function isPh(x) { return !!(x && typeof x === 'object' && x.ph); }
+  function setV(obj, key, text, ph) { obj[key] = ph ? { v: text, ph: true } : text; }
+
+  function status(msg, cls) {
+    statusEl.textContent = msg;
+    statusEl.className = 'status' + (cls ? ' ' + cls : '');
+  }
+
+  /* a labelled text field bound to obj[key], with a "مؤقت" toggle */
+  function field(label, obj, key, opts) {
+    opts = opts || {};
+    var wrap = el('div', 'f');
+    var id = 'f' + Math.random().toString(36).slice(2, 8);
+    var lab = el('label', null, label);
+    lab.setAttribute('for', id);
+    wrap.appendChild(lab);
+
+    var input;
+    if (opts.multiline) {
+      input = el('textarea');
+    } else {
+      input = el('input');
+      input.type = 'text';
+    }
+    input.id = id;
+    input.value = getV(obj[key]);
+    if (opts.dir) input.dir = opts.dir;
+    if (opts.placeholder) input.placeholder = opts.placeholder;
+    input.addEventListener('input', function () {
+      setV(obj, key, input.value, phBox.checked);
+    });
+    wrap.appendChild(input);
+
+    var phBox = el('input');
+    phBox.type = 'checkbox';
+    phBox.checked = isPh(obj[key]);
+    var phLab = el('label', 'ph-toggle');
+    phLab.appendChild(phBox);
+    phLab.appendChild(document.createTextNode('مؤقت'));
+    phBox.addEventListener('change', function () {
+      setV(obj, key, input.value, phBox.checked);
+      wrap.classList.toggle('is-ph', phBox.checked);
+    });
+    wrap.classList.toggle('is-ph', phBox.checked);
+    wrap.appendChild(phLab);
+    return wrap;
+  }
+
+  /* paragraphs kept as an array; blank line separates them */
+  function paragraphs(label, obj, key) {
+    var wrap = el('div', 'f');
+    var lab = el('label', null, label);
+    wrap.appendChild(lab);
+    var ta = el('textarea');
+    var originals = (obj[key] || []).slice();
+    ta.value = originals.map(getV).join('\n\n');
+    ta.style.minHeight = '8rem';
+    ta.addEventListener('input', function () {
+      var parts = ta.value.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      obj[key] = parts.map(function (t, i) {
+        var o = originals[i];
+        if (o && typeof o === 'object' && o.ph && getV(o) === t) return o;
+        return t;
+      });
+    });
+    wrap.appendChild(ta);
+    return wrap;
+  }
+
+  function imageRow(label, key, currentPath, tall) {
+    var row = el('div', 'imgrow');
+    var prev = el('div', 'prev' + (tall ? ' tall' : ''));
+    var img = el('img');
+    img.alt = '';
+    var pending = pendingImages[key];
+    if (pending) img.src = 'data:image/jpeg;base64,' + pending.base64;
+    else if (currentPath) img.src = currentPath;
+    else img.style.display = 'none';
+    prev.appendChild(img);
+    row.appendChild(prev);
+
+    var lab = el('div', 'f');
+    lab.appendChild(el('label', null, label));
+    var file = el('input');
+    file.type = 'file';
+    file.accept = 'image/*';
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0];
+      if (!f) return;
+      downscale(f).then(function (b64) {
+        pendingImages[key] = { base64: b64 };
+        img.src = 'data:image/jpeg;base64,' + b64;
+        img.style.display = '';
+        status('صورة جاهزة للنشر — اضغط «نشر».');
+      }).catch(function () { status('تعذّر قراءة الصورة.', 'err'); });
+    });
+    lab.appendChild(file);
+    row.appendChild(lab);
+
+    var clear = el('button', 'btn ghost', 'مسح');
+    clear.type = 'button';
+    clear.addEventListener('click', function () {
+      delete pendingImages[key];
+      setPath(key, null);
+      img.style.display = 'none';
+    });
+    row.appendChild(clear);
+    return row;
+  }
+
+  function downscale(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () {
+        var max = 1800;
+        var w = im.naturalWidth, h = im.naturalHeight;
+        var s = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas');
+        c.width = Math.round(w * s);
+        c.height = Math.round(h * s);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', 0.86).split(',')[1]);
+      };
+      im.onerror = reject;
+      im.src = url;
+    });
+  }
+
+  /* ---- rendering -------------------------------------------------------- */
+
+  var SITE_FIELDS = [
+    ['name_ar', 'الاسم (عربي)', {}],
+    ['title_ar', 'المسمى — يظهر تحت الاسم', {}],
+    ['name_en', 'الاسم (إنجليزي)', { dir: 'ltr' }],
+    ['role_en', 'المسمى بالإنجليزي', { dir: 'ltr' }],
+    ['hero_note_ar', 'السطر التعريفي', {}],
+    ['avail_ar', 'سطر الإتاحة', {}],
+    ['city_ar', 'المكان', {}],
+    ['email', 'البريد', { dir: 'ltr' }]
+  ];
+
+  function renderSite() {
+    var box = document.getElementById('site-fields');
+    box.innerHTML = '';
+    SITE_FIELDS.forEach(function (f) {
+      box.appendChild(field(f[1], state.site, f[0], f[2]));
+    });
+  }
+
+  function renderSections() {
+    var box = document.getElementById('sections');
+    box.innerHTML = '';
+    state.sections.forEach(function (s, si) {
+      var card = el('details', 'card');
+      card.open = true;
+      var head = el('summary', 'card-head');
+      head.appendChild(el('span', 'ttl', (si + 1) + ' — ' + s.title));
+      card.appendChild(head);
+
+      var t = el('div', 'f');
+      t.appendChild(el('label', null, 'عنوان القسم'));
+      var ti = el('input');
+      ti.type = 'text';
+      ti.value = s.title;
+      ti.addEventListener('input', function () { s.title = ti.value; });
+      t.appendChild(ti);
+      card.appendChild(t);
+
+      if (s.kind === 'text') {
+        card.appendChild(paragraphs('النص (فقرة لكل سطرين)', s, 'body'));
+      } else if (s.kind === 'items') {
+        card.appendChild(itemsEditor(s, ['name', 'when', 'note'], ['الاسم', 'السنة/الجهة', 'ملاحظة']));
+      } else if (s.kind === 'pairs') {
+        card.appendChild(itemsEditor(s, ['k', 'v'], ['العنصر', 'الوصف'], 'two'));
+      } else if (s.kind === 'certs') {
+        card.appendChild(el('p', 'hint2', 'تُحرَّر الشهادات في قسم «الشهادات» أسفل.'));
+      } else if (s.kind === 'contact') {
+        card.appendChild(el('p', 'hint2', 'يظهر البريد من «بياناتك».'));
+      }
+      box.appendChild(card);
+    });
+  }
+
+  function itemsEditor(s, keys, labels, cls) {
+    var box = el('div', 'rows');
+    function draw() {
+      box.innerHTML = '';
+      (s.items || []).forEach(function (it, i) {
+        var row = el('div', 'row-edit' + (cls ? ' ' + cls : ''));
+        keys.forEach(function (k, ki) {
+          var f = el('div', 'f');
+          f.appendChild(el('label', null, labels[ki]));
+          var inp = el('input');
+          inp.type = 'text';
+          inp.value = getV(it[k]);
+          inp.addEventListener('input', function () { setV(it, k, inp.value, isPh(it[k])); });
+          f.appendChild(inp);
+          row.appendChild(f);
+        });
+        var del = el('button', 'btn danger', 'حذف');
+        del.type = 'button';
+        del.addEventListener('click', function () { s.items.splice(i, 1); draw(); });
+        row.appendChild(del);
+        box.appendChild(row);
+      });
+      var add = el('button', 'btn ghost', 'إضافة صف');
+      add.type = 'button';
+      add.addEventListener('click', function () {
+        var o = {};
+        keys.forEach(function (k) { o[k] = ''; });
+        s.items = s.items || [];
+        s.items.push(o);
+        draw();
+      });
+      box.appendChild(add);
+    }
+    draw();
+    return box;
+  }
+
+  function renderProjects() {
+    var box = document.getElementById('projects');
+    box.innerHTML = '';
+    state.projects.forEach(function (p, pi) {
+      var card = el('details', 'card');
+      var head = el('summary', 'card-head');
+      head.appendChild(el('span', 'ttl', (pi + 1) + ' — ' + (getV(p.ar) || 'مشروع بلا اسم')));
+      var del = el('button', 'btn danger', 'حذف المشروع');
+      del.type = 'button';
+      del.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!confirm('حذف المشروع «' + getV(p.ar) + '»؟')) return;
+        state.projects.splice(pi, 1);
+        renderProjects();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+
+      var g = el('div', 'grid2');
+      g.appendChild(field('الاسم (عربي)', p, 'ar'));
+      g.appendChild(field('الاسم (إنجليزي)', p, 'en', { dir: 'ltr' }));
+      g.appendChild(field('النوع', p, 'kind'));
+      g.appendChild(field('السنة', p, 'year'));
+      card.appendChild(g);
+
+      card.appendChild(imageRow('الصورة الرئيسية', 'project:' + p.slug + ':hero', p.hero, false));
+      card.appendChild(field('سطر الوصف القصير', p, 'summary'));
+      card.appendChild(paragraphs('الوصف', p, 'body'));
+
+      // facts
+      var fh = el('div', 'f');
+      fh.appendChild(el('label', null, 'البيانات (تُعرض في بلوك اختياري، اتركه فارغًا لإخفائه)'));
+      card.appendChild(fh);
+      var factsBox = el('div', 'rows');
+      function drawFacts() {
+        factsBox.innerHTML = '';
+        (p.facts || []).forEach(function (f, i) {
+          var row = el('div', 'row-edit two');
+          ['k', 'v'].forEach(function (k, ki) {
+            var w = el('div', 'f');
+            w.appendChild(el('label', null, ki ? 'القيمة' : 'البند'));
+            var inp = el('input');
+            inp.type = 'text';
+            inp.value = getV(f[k]);
+            inp.addEventListener('input', function () { setV(f, k, inp.value, isPh(f[k])); });
+            w.appendChild(inp);
+            row.appendChild(w);
+          });
+          var d = el('button', 'btn danger', 'حذف');
+          d.type = 'button';
+          d.addEventListener('click', function () { p.facts.splice(i, 1); drawFacts(); });
+          row.appendChild(d);
+          factsBox.appendChild(row);
+        });
+        var add = el('button', 'btn ghost', 'إضافة بند');
+        add.type = 'button';
+        add.addEventListener('click', function () { p.facts = p.facts || []; p.facts.push({ k: '', v: '' }); drawFacts(); });
+        factsBox.appendChild(add);
+      }
+      drawFacts();
+      card.appendChild(factsBox);
+
+      // drawings
+      var dh = el('div', 'f');
+      dh.appendChild(el('label', null, 'الرسومات والصور (بالترتيب)'));
+      card.appendChild(dh);
+      var dBox = el('div', 'rows');
+      function drawDrawings() {
+        dBox.innerHTML = '';
+        (p.drawings || []).forEach(function (d, i) {
+          var wrap = el('div', 'card');
+          wrap.style.marginBlockEnd = '0.6rem';
+          var row = el('div', 'row-edit two');
+          ['kind', 'caption'].forEach(function (k, ki) {
+            var w = el('div', 'f');
+            w.appendChild(el('label', null, ki ? 'التعليق' : 'النوع (مسقط، واجهة، لوحة…)'));
+            var inp = el('input');
+            inp.type = 'text';
+            inp.value = getV(d[k]);
+            inp.addEventListener('input', function () { setV(d, k, inp.value, isPh(d[k])); });
+            w.appendChild(inp);
+            row.appendChild(w);
+          });
+          var del = el('button', 'btn danger', 'حذف');
+          del.type = 'button';
+          del.addEventListener('click', function () { p.drawings.splice(i, 1); drawDrawings(); });
+          row.appendChild(del);
+          wrap.appendChild(row);
+          wrap.appendChild(imageRow('الصورة', 'project:' + p.slug + ':d' + i, d.image, false));
+          dBox.appendChild(wrap);
+        });
+        var add = el('button', 'btn ghost', 'إضافة رسمة');
+        add.type = 'button';
+        add.addEventListener('click', function () {
+          p.drawings = p.drawings || [];
+          p.drawings.push({ kind: '', caption: '', image: null });
+          drawDrawings();
+        });
+        dBox.appendChild(add);
+      }
+      drawDrawings();
+      card.appendChild(dBox);
+
+      box.appendChild(card);
+    });
+  }
+
+  function renderCerts() {
+    var box = document.getElementById('certs');
+    box.innerHTML = '';
+    state.certs.forEach(function (c, i) {
+      var card = el('details', 'card');
+      card.open = true;
+      var head = el('summary', 'card-head');
+      head.appendChild(el('span', 'ttl', (i + 1) + ' — ' + (getV(c.title) || 'شهادة')));
+      var del = el('button', 'btn danger', 'حذف');
+      del.type = 'button';
+      del.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        state.certs.splice(i, 1); renderCerts();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+
+      var g = el('div', 'grid2');
+      g.appendChild(field('العنوان', c, 'title'));
+      g.appendChild(field('الجهة', c, 'issuer'));
+      g.appendChild(field('السنة', c, 'year'));
+      card.appendChild(g);
+      card.appendChild(imageRow('صورة الشهادة', 'cert:' + i, c.image, true));
+      box.appendChild(card);
+    });
+  }
+
+  function renderAll() {
+    renderSite();
+    renderSections();
+    renderProjects();
+    renderCerts();
+  }
+
+  /* ---- paths ------------------------------------------------------------ */
+
+  function setPath(key, path) {
+    var parts = key.split(':');
+    if (parts[0] === 'project') {
+      var p = state.projects.filter(function (x) { return x.slug === parts[1]; })[0];
+      if (!p) return;
+      if (parts[2] === 'hero') p.hero = path;
+      else if (parts[2][0] === 'd') {
+        var idx = parseInt(parts[2].slice(1), 10);
+        if (p.drawings && p.drawings[idx]) p.drawings[idx].image = path;
+      }
+    } else if (parts[0] === 'cert') {
+      var i = parseInt(parts[1], 10);
+      if (state.certs[i]) state.certs[i].image = path;
+    }
+  }
+
+  function pathFor(key) {
+    var stamp = Date.now().toString(36).slice(-5);
+    var parts = key.split(':');
+    if (parts[0] === 'project') {
+      return 'assets/img/projects/' + parts[1] + '-' + parts[2] + '-' + stamp + '.jpg';
+    }
+    return 'assets/cert/cert-' + parts[1] + '-' + stamp + '.jpg';
+  }
+
+  /* ---- github ----------------------------------------------------------- */
+
+  function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
+
+  function b64utf8(text) {
+    var bytes = new TextEncoder().encode(text);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  async function putFile(path, contentB64, message) {
+    var url = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + path;
+    var headers = {
+      Authorization: 'Bearer ' + token(),
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    var sha = null;
+    var g = await fetch(url + '?ref=' + BRANCH, { headers: headers });
+    if (g.ok) {
+      var j = await g.json();
+      sha = j.sha;
+    } else if (g.status !== 404) {
+      throw new Error('GitHub ' + g.status);
+    }
+    var body = { message: message, content: contentB64, branch: BRANCH };
+    if (sha) body.sha = sha;
+    var r = await fetch(url, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+    if (!r.ok) {
+      var t = await r.text();
+      throw new Error('GitHub ' + r.status + ' — ' + t.slice(0, 160));
+    }
+    return r.json();
+  }
+
+  async function publish() {
+    if (!token()) {
+      status('لا يوجد توكن محفوظ: احفظ التوكن أولًا، أو نزّل نسخة وارفعها بنفسك.', 'err');
+      return;
+    }
+    var btn = document.getElementById('publish');
+    btn.disabled = true;
+    try {
+      var keys = Object.keys(pendingImages);
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        status('رفع صورة ' + (i + 1) + ' من ' + keys.length + '…');
+        var path = pathFor(key);
+        await putFile(path, pendingImages[key].base64, 'صورة: ' + path);
+        setPath(key, path);
+        delete pendingImages[key];
+      }
+      status('كتابة المحتوى…');
+      await putFile('content.json', b64utf8(JSON.stringify(state, null, 2)), 'تحديث السيرة والأعمال');
+      status('تم النشر. يظهر على الموقع خلال دقيقة تقريبًا.', 'ok');
+      renderAll();
+    } catch (e) {
+      status('فشل النشر: ' + e.message, 'err');
+    }
+    btn.disabled = false;
+  }
+
+  function download() {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    var a = el('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'content.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  /* ---- boot ------------------------------------------------------------- */
+
+  fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      state = data;
+      renderAll();
+      document.getElementById('tok').value = token();
+      status('جاهز.');
+    })
+    .catch(function () { status('تعذّر تحميل content.json.', 'err'); });
+
+  document.getElementById('publish').addEventListener('click', publish);
+  document.getElementById('download').addEventListener('click', download);
+
+  document.getElementById('save-token').addEventListener('click', function () {
+    var v = document.getElementById('tok').value.trim();
+    if (!v) { status('اكتب التوكن أولًا.', 'err'); return; }
+    localStorage.setItem(TOKEN_KEY, v);
+    status('تم حفظ التوكن في هذا المتصفح.', 'ok');
+  });
+  document.getElementById('forget-token').addEventListener('click', function () {
+    localStorage.removeItem(TOKEN_KEY);
+    document.getElementById('tok').value = '';
+    status('تم حذف التوكن من هذا المتصفح.');
+  });
+
+  document.getElementById('add-project').addEventListener('click', function () {
+    var n = state.projects.length + 1;
+    state.projects.push({
+      slug: 'project-' + n + '-' + Date.now().toString(36).slice(-4),
+      ar: '', en: '', kind: '', year: '', hero: null, summary: '',
+      body: [''], facts: [], drawings: []
+    });
+    renderProjects();
+  });
+
+  document.getElementById('add-cert').addEventListener('click', function () {
+    state.certs.push({ title: '', issuer: '', year: '', image: null });
+    renderCerts();
+  });
+})();
+</script>
+</body>
+</html>

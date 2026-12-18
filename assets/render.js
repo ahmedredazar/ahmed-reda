@@ -1,0 +1,383 @@
+/* One renderer for the whole site. Every page is a shell; the content comes
+   from content.json, so the editor can change anything without touching code.
+   Fields written as {"v": "...", "ph": true} are placeholders and are marked. */
+
+(function () {
+  var V = function (x) { return x && typeof x === 'object' && 'v' in x ? x.v : (x == null ? '' : x); };
+  var isPh = function (x) { return !!(x && typeof x === 'object' && x.ph); };
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+
+  function mark(node, x) { if (isPh(x)) node.classList.add('ph'); return node; }
+
+  function field(tag, cls, x) { return mark(el(tag, cls, V(x)), x); }
+
+  function lockup(ar, en) {
+    var l = el('span', 'lockup');
+    l.appendChild(field('span', 'ar', ar));
+    var lt = el('span', 'lt');
+    lt.appendChild(el('span', 'bar'));
+    lt.appendChild(field('span', 'en', en));
+    l.appendChild(lt);
+    return l;
+  }
+
+
+  /* the headline: his name, then the title, the rule and the Latin line —
+     a name and a title, not a sentence */
+  function identity(site) {
+    var box = el('div', 'identity');
+    box.appendChild(field('span', 'name', site.name_ar));
+    var line = el('span', 'titleline');
+    line.appendChild(field('span', 'title', site.title_ar));
+    line.appendChild(el('span', 'bar'));
+    var en = el('span', 'en');
+    en.appendChild(el('span', null, V(site.name_en)));
+    if (V(site.role_en)) en.appendChild(el('span', null, ' · ' + V(site.role_en)));
+    line.appendChild(en);
+    box.appendChild(line);
+    return box;
+  }
+
+  function frame(image, label, cls, alt) {
+    var f;
+    if (image) {
+      f = el('div', cls || 'frame');
+      var img = el('img');
+      img.src = image;
+      img.alt = alt || '';
+      img.loading = 'lazy';
+      f.appendChild(img);
+    } else {
+      f = el('div', (cls ? cls + ' ' : '') + 'frame slot');
+      f.appendChild(el('span', 'slot-label', label || 'صورة — بانتظار الملف'));
+    }
+    return f;
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---- CV as a drawing sheet (direction A) -------------------------------- */
+
+  function renderSheet(data, app) {
+    var site = data.site;
+
+    var hero = el('section', 'cv-hero');
+    var left = el('div');
+    left.appendChild(identity(site));
+
+    var aside = el('div', 'aside');
+    if (site.hero_note_ar) aside.appendChild(field('p', null, site.hero_note_ar));
+    if (site.avail_ar) aside.appendChild(field('span', 'avail', site.avail_ar));
+    hero.appendChild(left);
+    hero.appendChild(aside);
+    app.appendChild(hero);
+
+    var grid = el('div', 'cv-grid');
+    var cols = [el('div'), el('div')];
+    var split = Math.ceil(data.sections.length / 2);
+    data.sections.forEach(function (s, i) { cols[i < split ? 0 : 1].appendChild(section(s, i)); });
+    grid.appendChild(cols[0]);
+    grid.appendChild(cols[1]);
+    app.appendChild(grid);
+
+    app.appendChild(worksCta(data));
+    app.appendChild(sheetFoot(site));
+  }
+
+  function section(s, i) {
+    var sec = el('section', 'sec');
+    sec.appendChild(el('span', 'n num', pad(i + 1)));
+    var box = el('div');
+    box.appendChild(el('h2', null, s.title));
+    var body = el('div', 'body');
+    if (s.id === 'contact') body.id = 'contact';
+
+    if (s.kind === 'text') {
+      (s.body || []).forEach(function (p) { body.appendChild(field('p', null, p)); });
+    } else if (s.kind === 'items') {
+      (s.items || []).forEach(function (it) {
+        var row = el('div', 'item');
+        row.appendChild(field('span', 'name', it.name));
+        if (it.when) row.appendChild(field('span', 'when', it.when));
+        if (it.note) row.appendChild(el('span', 'note', V(it.note)));
+        body.appendChild(row);
+      });
+    } else if (s.kind === 'pairs') {
+      var dl = el('dl');
+      (s.items || []).forEach(function (it) {
+        var row = el('div');
+        row.appendChild(field('dt', null, it.k));
+        row.appendChild(field('dd', null, it.v));
+        dl.appendChild(row);
+      });
+      body.appendChild(dl);
+    } else if (s.kind === 'certs') {
+      body.appendChild(certList());
+    } else if (s.kind === 'contact') {
+      body.appendChild(field('p', null, window.__content.site.email));
+    }
+    box.appendChild(body);
+    sec.appendChild(box);
+    return sec;
+  }
+
+  var _email = '';
+  function data_site_email() { return _email; }
+
+  function certList() {
+    var wrap = el('div', 'certs');
+    (window.__content.certs || []).forEach(function (c) {
+      var a = el('a', 'cert');
+      a.href = c.image || 'assets/cert/placeholder.svg';
+      a.setAttribute('data-cert', '');
+      a.setAttribute('data-img', c.image || 'assets/cert/placeholder.svg');
+      a.setAttribute('data-caption', V(c.title) + ' · ' + V(c.issuer) + ' · ' + V(c.year));
+      var thumb = el('span', 'thumb');
+      var img = el('img');
+      img.src = c.image || 'assets/cert/placeholder.svg';
+      img.alt = '';
+      thumb.appendChild(img);
+      a.appendChild(thumb);
+      a.appendChild(field('span', 't', c.title));
+      var m = el('span', 'm');
+      m.appendChild(field('span', null, c.issuer));
+      m.appendChild(document.createTextNode(' · '));
+      m.appendChild(field('span', null, c.year));
+      a.appendChild(m);
+      wrap.appendChild(a);
+    });
+    return wrap;
+  }
+
+  function worksCta(data) {
+    var a = el('a', 'works-cta');
+    a.href = 'work.html';
+    var lead = el('span', 'lead');
+    lead.appendChild(el('span', 't', 'الأعمال'));
+    lead.appendChild(el('span', 'c num', pad(data.projects.length)));
+    a.appendChild(lead);
+    a.appendChild(el('span', 'go', 'صفحة الأعمال ←'));
+    return a;
+  }
+
+  function sheetFoot(site) {
+    var f = el('footer', 'sheet-foot');
+    var c = el('div', 'contact');
+    c.appendChild(el('span', 'lbl', 'للعمل والاستفسار'));
+    c.appendChild(field('span', null, site.email));
+    f.appendChild(c);
+    var legal = el('div', 'legal');
+    legal.appendChild(el('div', null, '© 2026 ' + V(site.name_ar)));
+    var ln = el('div', 'latin');
+    ln.appendChild(el('span', null, V(site.name_en) + ' · '));
+    ln.appendChild(field('span', null, site.city_ar));
+    legal.appendChild(ln);
+    f.appendChild(legal);
+    return f;
+  }
+
+  /* ---- CV on the board (direction B) -------------------------------------- */
+
+  function renderBoard(data, app) {
+    var site = data.site;
+    var panel = el('section', 'cv-panel');
+    panel.appendChild(frame(null, 'صورة كبيرة — بانتظار ملفك'));
+    panel.appendChild(el('div', 'scrim'));
+
+    var inner = el('div', 'panel-inner');
+    var me = el('div', 'me');
+    me.appendChild(identity(site));
+    var avail = el('span', 'avail');
+    avail.appendChild(field('span', null, site.city_ar));
+    avail.appendChild(document.createTextNode(' · '));
+    avail.appendChild(field('span', null, site.avail_ar));
+    me.appendChild(avail);
+    inner.appendChild(me);
+
+    var right = el('div');
+    var mini = el('div', 'cv-mini');
+    data.sections.forEach(function (s) {
+      if (s.kind === 'text' || s.kind === 'certs') return;
+      var row = el('section');
+      row.appendChild(el('h2', null, s.title));
+      var p2 = el('p');
+      if (s.kind === 'items') {
+        p2.textContent = (s.items || []).map(function (i) { return V(i.name); }).join(' · ');
+      } else if (s.kind === 'pairs') {
+        p2.className = 'keys';
+        (s.items || []).forEach(function (i) { p2.appendChild(field('span', null, i.k)); });
+      } else if (s.kind === 'contact') {
+        p2.appendChild(field('span', null, site.email));
+        p2.id = 'contact';
+      }
+      row.appendChild(p2);
+      mini.appendChild(row);
+    });
+    if ((window.__content.certs || []).length) {
+      var crow = el('section');
+      crow.appendChild(el('h2', null, 'الشهادات'));
+      var cp = el('p');
+      window.__content.certs.forEach(function (c, i) {
+        if (i) cp.appendChild(document.createTextNode(' · '));
+        var a = el('a', 'cert-link', V(c.title));
+        a.href = c.image || 'assets/cert/placeholder.svg';
+        a.setAttribute('data-cert', '');
+        a.setAttribute('data-img', c.image || 'assets/cert/placeholder.svg');
+        a.setAttribute('data-caption', V(c.title) + ' · ' + V(c.issuer) + ' · ' + V(c.year));
+        cp.appendChild(a);
+      });
+      crow.appendChild(cp);
+      mini.appendChild(crow);
+    }
+    right.appendChild(mini);
+
+    var tw = el('a', 'to-works');
+    tw.href = 'work.html';
+    tw.appendChild(el('span', 't', 'الأعمال'));
+    tw.appendChild(el('span', 'num', pad(data.projects.length) + ' — افتح ←'));
+    right.appendChild(tw);
+    inner.appendChild(right);
+
+    panel.appendChild(inner);
+    app.appendChild(panel);
+  }
+
+  /* ---- the wall ----------------------------------------------------------- */
+
+  function renderWall(data, app) {
+    var intro = el('div', 'wall-intro');
+    intro.appendChild(el('h1', null, 'الأعمال'));
+    intro.appendChild(el('span', 'count num', pad(data.projects.length) + ' — ' + (V(data.site.works_note_ar) || 'اختر عملًا ليفتح كاملًا')));
+    app.appendChild(intro);
+
+    var wall = el('div', 'wall');
+    wall.id = 'wall';
+    data.projects.forEach(function (p, i) {
+      var a = el('a', 'plate');
+      a.href = 'project.html?p=' + encodeURIComponent(p.slug);
+      a.appendChild(frame(p.hero, 'صورة المشروع — بانتظار الملف', 'frame', V(p.ar)));
+      a.appendChild(el('div', 'veil'));
+      var meta = el('div', 'plate-meta');
+      meta.appendChild(lockup(p.ar, p.en));
+      meta.appendChild(el('span', 'idx num', pad(i + 1) + ' / ' + pad(data.projects.length)));
+      a.appendChild(meta);
+      wall.appendChild(a);
+    });
+    app.appendChild(wall);
+
+    var foot = el('footer', 'wall-foot');
+    foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    var lf = el('span', 'latin');
+    lf.appendChild(el('span', null, V(data.site.name_en) + ' · '));
+    lf.appendChild(field('span', null, data.site.city_ar));
+    foot.appendChild(lf);
+    app.appendChild(foot);
+  }
+
+  /* ---- one project -------------------------------------------------------- */
+
+  function renderProject(data, app) {
+    var slug = new URLSearchParams(location.search).get('p');
+    var p = data.projects.filter(function (x) { return x.slug === slug; })[0] || data.projects[0];
+    if (!p) {
+      app.appendChild(el('p', null, 'لا يوجد مشروع بهذا الاسم.'));
+      return;
+    }
+    document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
+
+    var head = el('div', 'proj-head');
+    var back = el('a', 'back', '→ كل الأعمال');
+    back.href = 'work.html';
+    head.appendChild(back);
+    head.appendChild(lockup(p.ar, p.en));
+    var meta = el('div', 'meta');
+    if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
+    if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
+    head.appendChild(meta);
+    app.appendChild(head);
+
+    var fig = el('figure', 'proj-figure');
+    fig.appendChild(frame(p.hero, 'الصورة الرئيسية — بانتظار الملف', 'frame', V(p.ar)));
+    if (V(p.summary)) fig.appendChild(el('figcaption', null, V(p.summary)));
+    app.appendChild(fig);
+
+    if ((p.body && p.body.length) || (p.facts && p.facts.length)) {
+      var bodyWrap = el('div', 'proj-body');
+      var text = el('div', 'text');
+      (p.body || []).forEach(function (par) { text.appendChild(field('p', null, par)); });
+      bodyWrap.appendChild(text);
+      if (p.facts && p.facts.length) {
+        var facts = el('div', 'facts');
+        var dl = el('dl');
+        p.facts.forEach(function (f) {
+          var row = el('div');
+          row.appendChild(el('dt', null, V(f.k)));
+          row.appendChild(field('dd', null, f.v));
+          dl.appendChild(row);
+        });
+        facts.appendChild(dl);
+        bodyWrap.appendChild(facts);
+      }
+      app.appendChild(bodyWrap);
+    }
+
+    if (p.drawings && p.drawings.length) {
+      var gal = el('div', 'gallery');
+      p.drawings.forEach(function (d) {
+        var f = el('figure');
+        f.appendChild(frame(d.image, V(d.caption) || 'رسمة — بانتظار الملف', 'frame drawing', V(d.caption)));
+        var cap = el('figcaption');
+        if (V(d.kind)) cap.appendChild(el('span', 'dkind', V(d.kind)));
+        cap.appendChild(el('span', null, V(d.caption)));
+        f.appendChild(cap);
+        gal.appendChild(f);
+      });
+      app.appendChild(gal);
+    }
+
+    var foot = el('footer', 'wall-foot');
+    foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    var next = el('a', null, '→ كل الأعمال');
+    next.href = 'work.html';
+    foot.appendChild(next);
+    app.appendChild(foot);
+  }
+
+  /* ---- run ---------------------------------------------------------------- */
+
+  fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      window.__content = data;
+      _email = V(data.site.email);
+
+      document.querySelectorAll('[data-bind]').forEach(function (n) {
+        var path = n.getAttribute('data-bind').split('.');
+        var x = data;
+        path.forEach(function (k) { x = x ? x[k] : null; });
+        n.textContent = V(x);
+        if (isPh(x)) n.classList.add('ph');
+      });
+
+      var app = document.getElementById('app');
+      var view = document.body.getAttribute('data-view');
+      if (view === 'cv') {
+        if (document.body.getAttribute('data-direction') === 'b') renderBoard(data, app);
+        else renderSheet(data, app);
+      } else if (view === 'wall') renderWall(data, app);
+      else if (view === 'project') renderProject(data, app);
+
+      document.dispatchEvent(new CustomEvent('content-ready'));
+    })
+    .catch(function (err) {
+      var app = document.getElementById('app');
+      if (app) app.appendChild(el('p', null, 'تعذّر تحميل المحتوى. حدّث الصفحة.'));
+      console.error(err);
+    });
+})();

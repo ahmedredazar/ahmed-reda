@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123" role="img" aria-label="نموذج مؤقت لصورة شهادة">
+  <rect width="794" height="1123" fill="#f5f2ea"/>
+  <rect x="40" y="40" width="714" height="1043" fill="none" stroke="#cbc4b4" stroke-width="2"/>
+  <rect x="58" y="58" width="678" height="1007" fill="none" stroke="#ded8ca" stroke-width="1"/>
+  <g fill="none" stroke="#cbc4b4" stroke-width="2">
+    <path d="M40 40h48M40 40v48"/><path d="M754 40h-48M754 40v48"/>
+    <path d="M40 1083h48M40 1083v-48"/><path d="M754 1083h-48M754 1083v-48"/>
+  </g>
+  <circle cx="397" cy="500" r="86" fill="none" stroke="#9c3b23" stroke-width="2" opacity="0.5"/>
+  <circle cx="397" cy="500" r="60" fill="none" stroke="#9c3b23" stroke-width="1" opacity="0.35"/>
+  <text x="397" y="660" text-anchor="middle" font-family="Noto Kufi Arabic, sans-serif" font-size="34" fill="#16181b">شهادة</text>
+  <text x="397" y="712" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="22" fill="#7c7f84">صورة الشهادة — بانتظار الملف</text>
+  <text x="397" y="1030" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="16" letter-spacing="4" fill="#9b9488">CERTIFICATE — PLACEHOLDER</text>
+</svg>

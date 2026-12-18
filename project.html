@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشروع — أحمد رضا</title>
+<meta name="description" content="مشروع معماري: بيانات، لوحات، ورسومات.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="مشروع — أحمد رضا">
+<meta property="og:description" content="مشروع معماري: بيانات، لوحات، ورسومات.">
+<meta name="theme-color" content="#f5f2ea">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="theme-a" data-view="project">
+<header class="wall-head wrap">
+  <div class="who">
+    <span class="ar" data-bind="site.name_ar"></span>
+    <span class="lt" data-bind="site.name_en"></span>
+  </div>
+  <nav>
+    <a href="index.html">السيرة</a>
+    <a href="work.html" aria-current="page">الأعمال</a>
+    <a href="index.html#contact">تواصل</a>
+  </nav>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<dialog class="lightbox" id="cert-view">
+  <figure>
+    <img src="assets/cert/placeholder.svg" alt="">
+    <figcaption>
+      <span class="cap"></span>
+      <button class="close" type="button">إغلاق</button>
+    </figcaption>
+  </figure>
+</dialog>
+<script src="assets/render.js" defer></script>
+<script src="assets/certs.js" defer></script>
+</body>
+</html>
