@@ -1125,6 +1125,11 @@ body[data-lang="en"] .identity .title {
   letter-spacing: 0;
   color: var(--accent);
 }
+body[data-lang="en"][data-view="cv"][data-direction="a"] .cv-hero .identity .title {
+  font-size: clamp(1.4rem, 3vw, 2.5rem);
+  font-size: clamp(1.3rem, 8cqi, 2.5rem);
+  line-height: 1.2;
+}
 body[data-lang="en"] .wall-intro h1,
 body[data-lang="en"] .links-head h1,
 body[data-lang="en"] .portrait-name,
