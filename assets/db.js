@@ -29,6 +29,7 @@ window.SB = (function () {
   /* placeholder values are stored as {v: '...', ph: true}; never let one reach the page */
   function plain(x) {
     if (x == null) return '';
+    if (typeof x === 'string') return x === '[object Object]' ? '' : x;
     if (typeof x !== 'object') return x;
     if ('v' in x) return plain(x.v);
     return '';
