@@ -417,19 +417,6 @@
     if (V(p.summary)) fig.appendChild(el('figcaption', null, V(p.summary)));
     app.appendChild(fig);
 
-    /* a video, when the project has one: the still image stays above it */
-    if (V(p.video)) {
-      var vfig = el('figure', 'proj-video');
-      var vid = el('video');
-      vid.controls = true;
-      vid.playsInline = true;
-      vid.preload = 'metadata';
-      if (V(p.hero)) vid.poster = V(p.hero);
-      vid.src = V(p.video);
-      vfig.appendChild(vid);
-      app.appendChild(vfig);
-    }
-
     /* extra images: one cell each, and each cell opens its own page */
     var shots = (p.images || []).filter(Boolean);
     if (shots.length) {
@@ -443,6 +430,19 @@
         grid.appendChild(a);
       });
       app.appendChild(grid);
+    }
+
+    /* the video comes last: under the hero and every extra image */
+    if (V(p.video)) {
+      var vfig = el('figure', 'proj-video');
+      var vid = el('video');
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = 'metadata';
+      if (V(p.hero)) vid.poster = V(p.hero);
+      vid.src = V(p.video);
+      vfig.appendChild(vid);
+      app.appendChild(vfig);
     }
 
     if ((p.body && p.body.length) || (p.facts && p.facts.length)) {
