@@ -189,7 +189,8 @@
           "caption": "الواجهة الرئيسية",
           "image": null
         }
-      ]
+      ],
+      "video": null
     },
     {
       "slug": "living-room",
@@ -241,7 +242,8 @@
           "caption": "تفصيلة الجدار",
           "image": null
         }
-      ]
+      ],
+      "video": null
     },
     {
       "slug": "project-3",
@@ -270,7 +272,8 @@
         }
       ],
       "facts": [],
-      "drawings": []
+      "drawings": [],
+      "video": null
     },
     {
       "slug": "project-4",
@@ -299,7 +302,8 @@
         }
       ],
       "facts": [],
-      "drawings": []
+      "drawings": [],
+      "video": null
     },
     {
       "slug": "project-5",
@@ -328,7 +332,8 @@
         }
       ],
       "facts": [],
-      "drawings": []
+      "drawings": [],
+      "video": null
     }
   ],
   "certs": [
@@ -594,7 +599,8 @@
             "t": "Elevation",
             "kind": ""
           }
-        ]
+        ],
+        "video": null
       },
       {
         "slug": "living-room",
@@ -634,7 +640,8 @@
             "t": "Render",
             "kind": ""
           }
-        ]
+        ],
+        "video": null
       },
       {
         "slug": "project-3",
@@ -650,7 +657,8 @@
           "Description — waiting for your text."
         ],
         "facts": [],
-        "drawings": []
+        "drawings": [],
+        "video": null
       },
       {
         "slug": "project-4",
@@ -663,7 +671,8 @@
           "Description — waiting for your text."
         ],
         "facts": [],
-        "drawings": []
+        "drawings": [],
+        "video": null
       },
       {
         "slug": "project-5",
@@ -676,7 +685,8 @@
           "Description — waiting for your text."
         ],
         "facts": [],
-        "drawings": []
+        "drawings": [],
+        "video": null
       }
     ],
     "certs": [
@@ -764,6 +774,5 @@
         "url": "mailto:ahmedredazark@gmail.com"
       }
     ]
-  },
-  "_rev": "merge-test-1"
+  }
 }

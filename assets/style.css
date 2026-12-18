@@ -886,6 +886,19 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
 .proj-figure img { width: 100%; height: auto; }
 .proj-figure .frame.slot { aspect-ratio: 16 / 9; }
 
+/* the project's video, under the still image */
+.proj-video {
+  margin: clamp(1rem, 2.5vw, 1.8rem) 0 0;
+}
+.proj-video video {
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #0f0e0c;
+}
+
 .gallery { display: grid; gap: clamp(1.1rem, 3vw, 2rem); }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; height: auto; }

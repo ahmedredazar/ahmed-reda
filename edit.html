@@ -6,7 +6,7 @@
 <title>صفحة النشر — أحمد رضا</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=bd89d623">
+<link rel="stylesheet" href="assets/style.css?v=d96c4b98">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -282,7 +282,7 @@
      publish, so one language can never go stale against the other. */
   var EDIT_LANG = 'ar';
   function R() { return (EDIT_LANG === 'en' && state && state.en) ? state.en : state; }
-  var pendingImages = {}; // key -> {base64, ext}
+  var pendingImages = {}; // key -> {b64, ext}
   var BASE_SHA = null;    // sha of content.json when this page loaded it
   var BASE_STATE = null;  // the content this page loaded, untouched
   var lastCommit = null;  // {sha, url} of the last successful publish
@@ -398,7 +398,7 @@
     var img = el('img');
     img.alt = '';
     var pending = pendingImages[key];
-    if (pending) img.src = 'data:image/' + (pending.ext === 'png' ? 'png' : 'jpeg') + ';base64,' + pending.base64;
+    if (pending) img.src = 'data:image/' + (pending.ext === 'png' ? 'png' : 'jpeg') + ';base64,' + pending.b64;
     else if (currentPath) img.src = currentPath;
     else img.style.display = 'none';
     prev.appendChild(img);
@@ -428,6 +428,66 @@
       delete pendingImages[key];
       setPath(key, null);
       img.style.display = 'none';
+    });
+    row.appendChild(clear);
+    return row;
+  }
+
+  /* Optional video: a project with none looks exactly as it does today. */
+  function videoRow(label, key, currentPath) {
+    var row = el('div', 'imgrow');
+    var prev = el('div', 'prev');
+    var vid = el('video');
+    vid.controls = true;
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.preload = 'metadata';
+    var pending = pendingImages[key];
+    if (pending && pending.objectUrl) vid.src = pending.objectUrl;
+    else if (currentPath) vid.src = currentPath;
+    else vid.style.display = 'none';
+    prev.appendChild(vid);
+    row.appendChild(prev);
+
+    var lab = el('div', 'f');
+    lab.appendChild(el('label', null, label));
+    var file = el('input');
+    file.type = 'file';
+    file.accept = 'video/*';
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0];
+      if (!f) return;
+      if (f.size > 45 * 1024 * 1024) {
+        status('الفيديو ' + Math.round(f.size / 1048576) + ' ميجا — الحد ٤٥ ميجا. اضغطه الأول أو ارفعه على يوتيوب وحط اللينك.', 'err');
+        file.value = '';
+        return;
+      }
+      status('بقرا الفيديو…', 'busy');
+      var reader = new FileReader();
+      reader.onload = function () {
+        var data = String(reader.result || '');
+        var b64 = data.split(',')[1] || '';
+        var ext = (f.name.split('.').pop() || 'mp4').toLowerCase();
+        if (['mp4', 'webm', 'mov', 'm4v'].indexOf(ext) < 0) ext = 'mp4';
+        pendingImages[key] = { b64: b64, ext: ext, objectUrl: URL.createObjectURL(f) };
+        vid.src = pendingImages[key].objectUrl;
+        vid.style.display = '';
+        status('الفيديو جاهز للنشر (' + Math.round(f.size / 1048576) + ' ميجا) — اضغط «نشر».', 'ok');
+      };
+      reader.onerror = function () { status('تعذّر قراءة الفيديو.', 'err'); };
+      reader.readAsDataURL(f);
+    });
+    lab.appendChild(file);
+    row.appendChild(lab);
+
+    var clear = el('button', 'btn ghost', 'مسح');
+    clear.type = 'button';
+    clear.addEventListener('click', function () {
+      delete pendingImages[key];
+      setPath(key, null);
+      vid.removeAttribute('src');
+      vid.style.display = 'none';
+      status('اتشال الفيديو — انشر لو عايز تشيله من الموقع.', 'ok');
     });
     row.appendChild(clear);
     return row;
@@ -591,6 +651,7 @@
       card.appendChild(g);
 
       card.appendChild(imageRow('الصورة الرئيسية', 'project:' + p.slug + ':hero', p.hero, false));
+      card.appendChild(videoRow('فيديو المشروع (اختياري)', 'project:' + p.slug + ':video', p.video || null));
       card.appendChild(field('سطر الوصف القصير', p, 'summary'));
       card.appendChild(paragraphs('الوصف', p, 'body'));
 
@@ -732,6 +793,7 @@
       var p = R().projects.filter(function (x) { return x.slug === parts[1]; })[0];
       if (!p) return;
       if (parts[2] === 'hero') p.hero = path;
+      else if (parts[2] === 'video') p.video = path;
       else if (parts[2][0] === 'd') {
         var idx = parseInt(parts[2].slice(1), 10);
         if (p.drawings && p.drawings[idx]) p.drawings[idx].image = path;
@@ -748,6 +810,7 @@
     var p = pendingImages[key];
     var ext = (p && p.ext) ? p.ext : 'jpg';
     if (parts[0] === 'project') {
+      if (parts[2] === 'video') return 'assets/video/' + parts[1] + '-' + stamp + '.' + ext;
       return 'assets/img/projects/' + parts[1] + '-' + parts[2] + '-' + stamp + '.' + ext;
     }
     return 'assets/cert/cert-' + parts[1] + '-' + stamp + '.' + ext;
@@ -778,8 +841,9 @@
   async function checkToken(t) {
     if (!t) return { ok: false, reason: 'empty' };
     try {
-      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {
-        headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' }
+      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '?ts=' + Date.now(), {
+        headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
       });
       if (r.status === 401) return { ok: false, reason: 'bad' };
       if (!r.ok) return { ok: false, reason: 'repo' };
@@ -821,22 +885,26 @@
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28'
     };
-    var sha = null;
-    var g = await fetch(url + '?ref=' + BRANCH, { headers: headers });
-    if (g.ok) {
-      var j = await g.json();
-      sha = j.sha;
-    } else if (g.status !== 404) {
-      throw new Error('GitHub ' + g.status);
-    }
-    var body = { message: message, content: contentB64, branch: BRANCH };
-    if (sha) body.sha = sha;
-    var r = await fetch(url, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
-    if (!r.ok) {
+    var lastErr = null;
+    for (var attempt = 0; attempt < 2; attempt++) {
+      var sha = null;
+      var g = await fetch(url + '?ref=' + BRANCH + '&ts=' + Date.now(), { headers: headers, cache: 'no-store' });
+      if (g.ok) {
+        var j = await g.json();
+        sha = j.sha;
+      } else if (g.status !== 404) {
+        throw new Error('GitHub ' + g.status);
+      }
+      var body = { message: message, content: contentB64, branch: BRANCH };
+      if (sha) body.sha = sha;
+      var r = await fetch(url, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+      if (r.ok) return r.json();
       var t = await r.text();
-      throw new Error('GitHub ' + r.status + ' — ' + t.slice(0, 160));
+      lastErr = new Error('GitHub ' + r.status + ' — ' + t.slice(0, 160));
+      /* 409 means the file moved between our read and our write: read again */
+      if (r.status !== 409) throw lastErr;
     }
-    return r.json();
+    throw lastErr;
   }
 
   /* Publish only what he changed. Anything that changed on GitHub since the
@@ -873,8 +941,9 @@
   /* the content.json GitHub holds right now, or null */
   async function remoteContent() {
     try {
-      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/content.json?ref=' + BRANCH, {
-        headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' }
+      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/content.json?ref=' + BRANCH + '&ts=' + Date.now(), {
+        headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
       });
       if (!r.ok) return null;
       var j = await r.json();
@@ -888,8 +957,9 @@
   /* the sha GitHub holds right now, or null when it cannot be read */
   async function remoteSha() {
     try {
-      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/content.json?ref=' + BRANCH, {
-        headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' }
+      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/content.json?ref=' + BRANCH + '&ts=' + Date.now(), {
+        headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
       });
       if (!r.ok) return null;
       var j = await r.json();
@@ -952,9 +1022,9 @@
       var keys = Object.keys(pendingImages);
       for (var i = 0; i < keys.length; i++) {
         var key = keys[i];
-        status('برفع صورة ' + (i + 1) + ' من ' + keys.length + '…', 'busy');
+        status('برفع ملف ' + (i + 1) + ' من ' + keys.length + '…', 'busy');
         var path = pathFor(key);
-        await putFile(path, pendingImages[key].base64, 'صورة: ' + path);
+        await putFile(path, pendingImages[key].b64, 'ملف: ' + path);
         setPath(key, path);
         delete pendingImages[key];
       }
@@ -1048,13 +1118,13 @@
     var n = state.projects.length + 1;
     var slug = 'project-' + n + '-' + Date.now().toString(36).slice(-4);
     state.projects.push({
-      slug: slug, ar: '', en: '', kind: '', year: '', hero: null, summary: '',
+      slug: slug, ar: '', en: '', kind: '', year: '', hero: null, video: null, summary: '',
       body: [''], facts: [], drawings: []
     });
     /* the English side gets the same slot, so the two languages always line up */
     if (state.en && state.en.projects) {
       state.en.projects.push({
-        slug: slug, ar: '', en: '', kind: '', year: '', hero: null, summary: '',
+        slug: slug, ar: '', en: '', kind: '', year: '', hero: null, video: null, summary: '',
         body: [''], facts: [], drawings: []
       });
     }
