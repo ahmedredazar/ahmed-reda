@@ -100,6 +100,32 @@
 
   .token { display: grid; gap: 0.4rem; grid-template-columns: minmax(0,1fr) auto auto; align-items: end; }
   @media (max-width: 760px) { .token { grid-template-columns: minmax(0,1fr); } }
+
+  .ed-lang {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.1rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--paper-2);
+    font-size: var(--step--1);
+  }
+  .ed-lang .lbl { color: var(--ink-2); }
+  .langbtn {
+    font: inherit;
+    font-size: var(--step--1);
+    padding: 0.28em 0.9em;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .langbtn.is-on { border-color: var(--accent); color: var(--accent); background: #fff; }
+  .langnote { color: var(--ink-3); }
 </style>
 </head>
 <body class="theme-a">
@@ -121,7 +147,15 @@
     <b>كل ما تعدّله هنا يُحفظ في الموقع نفسه.</b>
     عدّل ثم اضغط «نشر»: التعديل يُكتب في مستودع GitHub ويظهر على الموقع بعد دقيقة تقريبًا.
     النشر يحتاج توكن GitHub مرة واحدة، ويُحفظ في متصفحك فقط — لا يُرسل لأي مكان آخر.
+    الموقع بلغتين: العربية والإنجليزية. بدّل اللغة من الشريط أسفل هذه الفقرة، وكلتاهما تُنشران معًا في كل مرة.
   </p>
+
+  <div class="ed-lang" role="group" aria-label="لغة التحرير">
+    <span class="lbl">اللغة التي تعدّلها:</span>
+    <button class="langbtn is-on" type="button" data-edit-lang="ar">العربية</button>
+    <button class="langbtn" type="button" data-edit-lang="en">English</button>
+    <span class="langnote" id="langnote">تعدّل النسخة العربية. النسخة الإنجليزية محفوظة معها وتُنشر معها.</span>
+  </div>
 
   <div class="ed-bar">
     <button class="btn" id="publish">نشر</button>
@@ -187,6 +221,11 @@
   var TOKEN_KEY = 'ahmed-reda-gh-token';
 
   var state = null;
+  /* Which language is being edited. Arabic lives at the top level of
+     content.json; English lives under "en". Both are saved together on every
+     publish, so one language can never go stale against the other. */
+  var EDIT_LANG = 'ar';
+  function R() { return (EDIT_LANG === 'en' && state && state.en) ? state.en : state; }
   var pendingImages = {}; // key -> {base64, ext}
   var statusEl = document.getElementById('status');
   document.getElementById('repo-name').textContent = OWNER + '/' + REPO;
@@ -347,14 +386,14 @@
     var box = document.getElementById('site-fields');
     box.innerHTML = '';
     SITE_FIELDS.forEach(function (f) {
-      box.appendChild(field(f[1], state.site, f[0], f[2]));
+      box.appendChild(field(f[1], R().site, f[0], f[2]));
     });
   }
 
   function renderSections() {
     var box = document.getElementById('sections');
     box.innerHTML = '';
-    state.sections.forEach(function (s, si) {
+    R().sections.forEach(function (s, si) {
       var card = el('details', 'card');
       card.open = true;
       var head = el('summary', 'card-head');
@@ -425,7 +464,7 @@
   function renderProjects() {
     var box = document.getElementById('projects');
     box.innerHTML = '';
-    state.projects.forEach(function (p, pi) {
+    R().projects.forEach(function (p, pi) {
       var card = el('details', 'card');
       var head = el('summary', 'card-head');
       head.appendChild(el('span', 'ttl', (pi + 1) + ' — ' + (getV(p.ar) || 'مشروع بلا اسم')));
@@ -436,6 +475,7 @@
         ev.stopPropagation();
         if (!confirm('حذف المشروع «' + getV(p.ar) + '»؟')) return;
         state.projects.splice(pi, 1);
+        if (state.en && state.en.projects) state.en.projects.splice(pi, 1);
         renderProjects();
       });
       head.appendChild(del);
@@ -533,7 +573,7 @@
   function renderCerts() {
     var box = document.getElementById('certs');
     box.innerHTML = '';
-    state.certs.forEach(function (c, i) {
+    R().certs.forEach(function (c, i) {
       var card = el('details', 'card');
       card.open = true;
       var head = el('summary', 'card-head');
@@ -542,7 +582,9 @@
       del.type = 'button';
       del.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
-        state.certs.splice(i, 1); renderCerts();
+        state.certs.splice(i, 1);
+        if (state.en && state.en.certs) state.en.certs.splice(i, 1);
+        renderCerts();
       });
       head.appendChild(del);
       card.appendChild(head);
@@ -557,6 +599,22 @@
     });
   }
 
+  function setEditLang(lang) {
+    if (lang === 'en' && !(state && state.en)) return;
+    EDIT_LANG = lang;
+    document.querySelectorAll('[data-edit-lang]').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-edit-lang') === lang);
+    });
+    var note = document.getElementById('langnote');
+    if (note) {
+      note.textContent = lang === 'en'
+        ? 'You are editing the English version. Arabic is kept beside it and both are published together.'
+        : 'تعدّل النسخة العربية. النسخة الإنجليزية محفوظة معها وتُنشر معها.';
+    }
+    document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+    renderAll();
+  }
+
   function renderAll() {
     renderSite();
     renderSections();
@@ -569,7 +627,7 @@
   function setPath(key, path) {
     var parts = key.split(':');
     if (parts[0] === 'project') {
-      var p = state.projects.filter(function (x) { return x.slug === parts[1]; })[0];
+      var p = R().projects.filter(function (x) { return x.slug === parts[1]; })[0];
       if (!p) return;
       if (parts[2] === 'hero') p.hero = path;
       else if (parts[2][0] === 'd') {
@@ -578,7 +636,7 @@
       }
     } else if (parts[0] === 'cert') {
       var i = parseInt(parts[1], 10);
-      if (state.certs[i]) state.certs[i].image = path;
+      if (R().certs[i]) R().certs[i].image = path;
     }
   }
 
@@ -670,6 +728,9 @@
     .then(function (data) {
       state = data;
       renderAll();
+      document.querySelectorAll('[data-edit-lang]').forEach(function (b) {
+        b.addEventListener('click', function () { setEditLang(b.getAttribute('data-edit-lang')); });
+      });
       document.getElementById('tok').value = token();
       status('جاهز.');
     })
@@ -692,16 +753,24 @@
 
   document.getElementById('add-project').addEventListener('click', function () {
     var n = state.projects.length + 1;
+    var slug = 'project-' + n + '-' + Date.now().toString(36).slice(-4);
     state.projects.push({
-      slug: 'project-' + n + '-' + Date.now().toString(36).slice(-4),
-      ar: '', en: '', kind: '', year: '', hero: null, summary: '',
+      slug: slug, ar: '', en: '', kind: '', year: '', hero: null, summary: '',
       body: [''], facts: [], drawings: []
     });
+    /* the English side gets the same slot, so the two languages always line up */
+    if (state.en && state.en.projects) {
+      state.en.projects.push({
+        slug: slug, ar: '', en: '', kind: '', year: '', hero: null, summary: '',
+        body: [''], facts: [], drawings: []
+      });
+    }
     renderProjects();
   });
 
   document.getElementById('add-cert').addEventListener('click', function () {
     state.certs.push({ title: '', issuer: '', year: '', image: null });
+    if (state.en && state.en.certs) state.en.certs.push({ title: '', issuer: '', year: '', image: null });
     renderCerts();
   });
 })();

@@ -3,6 +3,32 @@
    Fields written as {"v": "...", "ph": true} are placeholders and are marked. */
 
 (function () {
+  /* Arabic is the site's first language; every page declares which one it is
+     on <body data-lang>, and the English pages read the mirrored content
+     under content.json -> "en". */
+  var LANG = (document.body.getAttribute('data-lang') === 'en') ? 'en' : 'ar';
+  var EN = LANG === 'en';
+  var T = EN ? {
+    works: 'Work', allLinks: 'All accounts →', workFor: 'For work and enquiries',
+    open: 'Open →', chooseProject: 'Choose a project to open it in full',
+    imageSlot: 'Image — awaiting file', projectImage: 'Project image — awaiting file',
+    bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
+    drawing: 'Drawing — awaiting file', portrait: 'Your portrait — awaiting file',
+    temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
+    backAll: '← All work', loadError: 'Could not load the content. Reload the page.',
+    contactTitle: 'Contact', projectsTitle: 'Work'
+  } : {
+    works: 'الأعمال', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
+    open: 'افتح ←', chooseProject: 'اختر عملًا ليفتح كاملًا',
+    imageSlot: 'صورة — بانتظار الملف', projectImage: 'صورة المشروع — بانتظار الملف',
+    bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
+    drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
+    temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
+    backAll: '→ كل الأعمال', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
+    contactTitle: 'تواصل', projectsTitle: 'الأعمال'
+  };
+  /* every internal link keeps the reader in the language they are reading */
+  function page(name) { return EN ? name.replace('.html', '-en.html') : name; }
   var V = function (x) { return x && typeof x === 'object' && 'v' in x ? x.v : (x == null ? '' : x); };
   var isPh = function (x) { return !!(x && typeof x === 'object' && x.ph); };
 
@@ -55,7 +81,7 @@
       f.appendChild(img);
     } else {
       f = el('div', (cls ? cls + ' ' : '') + 'frame slot');
-      f.appendChild(el('span', 'slot-label', label || 'صورة — بانتظار الملف'));
+      f.appendChild(el('span', 'slot-label', label || T.imageSlot));
     }
     return f;
   }
@@ -132,8 +158,8 @@
   function data_site_email() { return _email; }
 
   function moreLinks() {
-    var a = el('a', 'more-links', 'كل الحسابات ←');
-    a.href = 'links.html';
+    var a = el('a', 'more-links', T.allLinks);
+    a.href = page('links.html');
     return a;
   }
 
@@ -164,9 +190,9 @@
 
   function worksCta(data) {
     var a = el('a', 'works-cta');
-    a.href = 'work.html';
+    a.href = page('work.html');
     var lead = el('span', 'lead');
-    lead.appendChild(el('span', 't', 'الأعمال'));
+    lead.appendChild(el('span', 't', T.works));
     lead.appendChild(el('span', 'c num', pad(data.projects.length)));
     a.appendChild(lead);
     a.appendChild(el('span', 'go', 'صفحة الأعمال ←'));
@@ -176,7 +202,7 @@
   function sheetFoot(site) {
     var f = el('footer', 'sheet-foot');
     var c = el('div', 'contact');
-    c.appendChild(el('span', 'lbl', 'للعمل والاستفسار'));
+    c.appendChild(el('span', 'lbl', T.workFor));
     c.appendChild(field('span', null, site.email));
     c.appendChild(moreLinks());
     f.appendChild(c);
@@ -195,7 +221,7 @@
   function renderBoard(data, app) {
     var site = data.site;
     var panel = el('section', 'cv-panel');
-    panel.appendChild(frame(null, 'صورة كبيرة — بانتظار ملفك'));
+    panel.appendChild(frame(null, T.bigImage));
     panel.appendChild(el('div', 'scrim'));
 
     var inner = el('div', 'panel-inner');
@@ -230,7 +256,7 @@
     });
     if ((window.__content.certs || []).length) {
       var crow = el('section');
-      crow.appendChild(el('h2', null, 'الشهادات'));
+      crow.appendChild(el('h2', null, T.certs));
       var cp = el('p');
       window.__content.certs.forEach(function (c, i) {
         if (i) cp.appendChild(document.createTextNode(' · '));
@@ -247,9 +273,9 @@
     right.appendChild(mini);
 
     var tw = el('a', 'to-works');
-    tw.href = 'work.html';
-    tw.appendChild(el('span', 't', 'الأعمال'));
-    tw.appendChild(el('span', 'num', pad(data.projects.length) + ' — افتح ←'));
+    tw.href = page('work.html');
+    tw.appendChild(el('span', 't', T.works));
+    tw.appendChild(el('span', 'num', pad(data.projects.length) + ' — ' + T.open));
     right.appendChild(tw);
     inner.appendChild(right);
 
@@ -261,16 +287,16 @@
 
   function renderWall(data, app) {
     var intro = el('div', 'wall-intro');
-    intro.appendChild(el('h1', null, 'الأعمال'));
-    intro.appendChild(el('span', 'count num', pad(data.projects.length) + ' — ' + (V(data.site.works_note_ar) || 'اختر عملًا ليفتح كاملًا')));
+    intro.appendChild(el('h1', null, T.projectsTitle));
+    intro.appendChild(el('span', 'count num', pad(data.projects.length) + ' — ' + (V(data.site.works_note_ar) || T.chooseProject)));
     app.appendChild(intro);
 
     var wall = el('div', 'wall');
     wall.id = 'wall';
     data.projects.forEach(function (p, i) {
       var a = el('a', 'plate');
-      a.href = 'project.html?p=' + encodeURIComponent(p.slug);
-      a.appendChild(frame(p.hero, 'صورة المشروع — بانتظار الملف', 'frame', V(p.ar)));
+      a.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
+      a.appendChild(frame(p.hero, T.projectImage, 'frame', V(p.ar)));
       a.appendChild(el('div', 'veil'));
       var meta = el('div', 'plate-meta');
       meta.appendChild(lockup(p.ar, p.en));
@@ -293,14 +319,13 @@
 
   function renderLinks(data, app) {
     var head = el('div', 'links-head');
-    head.appendChild(el('h1', null, 'تواصل'));
+    head.appendChild(el('h1', null, T.contactTitle));
     head.appendChild(el('p', 'links-note', V(data.site.links_note_ar) || 'كل زر يفتح الحساب في نافذة جديدة.'));
     app.appendChild(head);
 
     /* his portrait above the accounts, with the name under it */
     var por = el('div', 'links-portrait');
-    var face = frame(V(data.site.portrait) || null, 'صورتك — بانتظار الملف', 'portrait');
-    if (!V(data.site.portrait)) face.appendChild(el('span', 'slot-tag', 'مؤقت'));
+    var face = frame(V(data.site.portrait) || null, T.portrait, 'portrait');
     por.appendChild(face);
     por.appendChild(el('span', 'portrait-name', V(data.site.portrait_name_ar) || 'مهندس أحمد رضا'));
     app.appendChild(por);
@@ -340,14 +365,14 @@
     var slug = new URLSearchParams(location.search).get('p');
     var p = data.projects.filter(function (x) { return x.slug === slug; })[0] || data.projects[0];
     if (!p) {
-      app.appendChild(el('p', null, 'لا يوجد مشروع بهذا الاسم.'));
+      app.appendChild(el('p', null, T.noProject));
       return;
     }
     document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
 
     var head = el('div', 'proj-head');
-    var back = el('a', 'back', '→ كل الأعمال');
-    back.href = 'work.html';
+    var back = el('a', 'back', T.backAll);
+    back.href = page('work.html');
     head.appendChild(back);
     head.appendChild(lockup(p.ar, p.en));
     var meta = el('div', 'meta');
@@ -357,7 +382,7 @@
     app.appendChild(head);
 
     var fig = el('figure', 'proj-figure');
-    fig.appendChild(frame(p.hero, 'الصورة الرئيسية — بانتظار الملف', 'frame', V(p.ar)));
+    fig.appendChild(frame(p.hero, T.hero, 'frame', V(p.ar)));
     if (V(p.summary)) fig.appendChild(el('figcaption', null, V(p.summary)));
     app.appendChild(fig);
 
@@ -385,7 +410,7 @@
       var gal = el('div', 'gallery');
       p.drawings.forEach(function (d) {
         var f = el('figure');
-        f.appendChild(frame(d.image, V(d.caption) || 'رسمة — بانتظار الملف', 'frame drawing', V(d.caption)));
+        f.appendChild(frame(d.image, V(d.caption) || T.drawing, 'frame drawing', V(d.caption)));
         var cap = el('figcaption');
         if (V(d.kind)) cap.appendChild(el('span', 'dkind', V(d.kind)));
         cap.appendChild(el('span', null, V(d.caption)));
@@ -397,8 +422,8 @@
 
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
-    var next = el('a', null, '→ كل الأعمال');
-    next.href = 'work.html';
+    var next = el('a', null, T.backAll);
+    next.href = page('work.html');
     foot.appendChild(next);
     app.appendChild(foot);
   }
@@ -408,6 +433,7 @@
   fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
+      if (EN && data.en) data = data.en;   /* the English mirror */
       window.__content = data;
       _email = V(data.site.email);
 
@@ -432,7 +458,7 @@
     })
     .catch(function (err) {
       var app = document.getElementById('app');
-      if (app) app.appendChild(el('p', null, 'تعذّر تحميل المحتوى. حدّث الصفحة.'));
+      if (app) app.appendChild(el('p', null, T.loadError));
       console.error(err);
     });
 })();

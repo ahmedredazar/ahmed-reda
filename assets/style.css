@@ -162,31 +162,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ---- placeholder marking -------------------------------------------------- */
-/* Anything whose real value is not in hand yet carries .ph: a dashed marker and
-   the small "مؤقت" tag, so nothing invented can pass for final copy. */
+/* The content still records which values are provisional ({"ph": true}) and the
+   publishing page shows it, but the page itself no longer draws a mark: the CV
+   has to read as a finished document. */
 .ph {
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
-  border-bottom: 1px dashed var(--accent);
-  padding-bottom: 0.05em;
-}
-
-.ph::after {
-  content: "مؤقت";
-  display: inline-block;
-  margin-inline-start: 0.45em;
-  font-family: var(--font-body);
-  font-size: 0.6em;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 2px;
-  padding: 0.24em 0.34em 0.28em;
-  vertical-align: 0.14em;
-  white-space: nowrap;
+  /* presentation only: nothing drawn */
 }
 
 /* An image slot standing in for work that has not been sent yet. */
@@ -910,7 +890,6 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
   .sheet-head { padding-block: 0 0.6rem; }
   .sec { break-inside: avoid; }
   .cv-grid > div + div { border-inline-start-color: #999; }
-  .ph::after { color: #555; border-color: #999; }
   a { text-decoration: none; }
   a[href^="http"]::after { content: " — " attr(href); font-size: 0.75em; color: #444; }
 }
@@ -1028,19 +1007,72 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
   max-width: 9ch;
   line-height: 1.5;
 }
-.links-portrait .portrait.slot .slot-tag {
-  position: absolute;
-  inset-block-start: 8px;
-  inset-inline-start: 8px;
-  font-size: 0.6rem;
-  color: var(--accent);
-  border: 1px dashed currentColor;
-  padding: 0.1em 0.35em;
-  background: var(--paper);
-}
 .portrait-name {
   font-family: var(--font-display);
   font-size: var(--step-1);
   color: var(--ink);
 }
 .links-foot { margin-block-start: clamp(2.2rem, 6vw, 3.6rem); }
+
+/* ==========================================================================
+   English — the same design read left to right
+   The layout already uses logical properties, so direction flips on its own.
+   What changes here is the type: Latin set for reading, tighter tracking,
+   and the Latin echo of the name dropped where it would repeat the name.
+   ========================================================================== */
+
+body[data-lang="en"] {
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+}
+
+body[data-lang="en"] .identity .name,
+body[data-lang="en"] .sheet-head .who,
+body[data-lang="en"] .board-head .who,
+body[data-lang="en"] .wall-head .who {
+  letter-spacing: -0.02em;
+}
+
+/* the name is already Latin here: no echo line, no rule left dangling */
+body[data-lang="en"] .identity .en,
+body[data-lang="en"] .identity .bar,
+body[data-lang="en"] .who .lt { display: none; }
+
+body[data-lang="en"] .identity .title { font-family: var(--font-body); font-weight: 500; }
+body[data-lang="en"] .lockup .en,
+body[data-lang="en"] .lockup .lt { font-family: var(--font-body); }
+body[data-lang="en"] h1,
+body[data-lang="en"] h2,
+body[data-lang="en"] .links-head h1,
+body[data-lang="en"] .portrait-name { letter-spacing: -0.01em; }
+body[data-lang="en"] .links-head h1,
+body[data-lang="en"] .portrait-name { font-weight: 600; }
+
+/* the language switch, in the header of every page */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1em;
+  padding: 0.18em 0.5em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+.lang:hover,
+.lang:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--paper-2);
+}
+.lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.theme-b .lang { border-color: #3a3633; color: var(--ink-2); }
+body.theme-b .lang:hover { border-color: #d8734f; color: #d8734f; background: transparent; }
+@media print { .lang { display: none; } }
