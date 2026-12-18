@@ -70,10 +70,11 @@ window.SB = (function () {
   }
 
   /* the whole site, or null when the database has nothing to say */
-  function content() {
+  function content(opts) {
+    var readHeaders = opts && opts.publicRead ? headers({ Authorization: 'Bearer ' + KEY }) : headers();
     return Promise.all([
-      fetch(URL + '/rest/v1/site_content?id=eq.main&select=data', { headers: headers(), cache: 'no-store' }),
-      fetch(URL + '/rest/v1/projects?select=*&published=eq.true&order=sort_order.asc', { headers: headers(), cache: 'no-store' })
+      fetch(URL + '/rest/v1/site_content?id=eq.main&select=data', { headers: readHeaders, cache: 'no-store' }),
+      fetch(URL + '/rest/v1/projects?select=*&published=eq.true&order=sort_order.asc', { headers: readHeaders, cache: 'no-store' })
     ]).then(function (res) {
       if (!res[0].ok || !res[1].ok) return null;
       return Promise.all([res[0].json(), res[1].json()]);

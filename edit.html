@@ -377,7 +377,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=22dc21b1"></script>
+<script src="assets/db.js?v=515e715a"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -415,7 +415,7 @@
     clearTimeout(draftTimer);
     draftTimer = setTimeout(function () {
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({ at: Date.now(), state: state, base: BASE_STATE }));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ at: Date.now(), state: state, base: BASE_STATE, db: hydrated }));
       } catch (e) { /* storage full or blocked: nothing else to do */ }
     }, 500);
   }
@@ -439,6 +439,10 @@
     text.textContent = 'عندك تعديلات محفوظة من آخر مرة (' + when.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ').';
     banner.hidden = false;
     document.getElementById('draft-restore').onclick = function () {
+      if (currentUser && (!hydrated || !d.db || !sameDbSnapshot(d.base, BASE_STATE))) {
+        status('المسودة من نسخة أقدم. سيبها محفوظة عشان ما تكتبش فوق تعديلات الموقع.', 'warn');
+        return;
+      }
       state = d.state;
       banner.hidden = true;
       dirty = true;
@@ -455,8 +459,14 @@
   var lastCommit = null;  // {sha, url} of the last successful publish
   var statusEl = document.getElementById('status');
 
-  document.addEventListener('input', function () { dirty = true; updateChip('dirty'); saveDraftSoon(); });
-  document.addEventListener('change', function () { dirty = true; updateChip('dirty'); saveDraftSoon(); });
+  function trackEditorChange(ev) {
+    if (!document.getElementById('editor').contains(ev.target)) return;
+    dirty = true;
+    updateChip('dirty');
+    saveDraftSoon();
+  }
+  document.addEventListener('input', trackEditorChange);
+  document.addEventListener('change', trackEditorChange);
 
   /* any error anywhere shows on screen instead of leaving the page mute */
   window.addEventListener('error', function (ev) {
@@ -1218,22 +1228,24 @@
   /* the database is what the site shows, so it is what the editor edits:
      content.json is only the fallback. Runs on every way into the editor. */
   var hydrated = false;
-  function hydrateFromDb() {
-    if (hydrated || dirty || !window.SB || !window.SB.content) return;
-    window.SB.content().then(function (db) {
-      if (!db || !db.site || dirty || hydrated) return;
+  async function openEditor() {
+    if (currentUser && !hydrated) {
+      var gateStatus = document.getElementById('lock-status');
+      gateStatus.textContent = 'بحمّل آخر نسخة من الموقع…';
+      var db = await window.SB.content();
+      if (!db || !db.site || dirty) {
+        gateStatus.textContent = 'مقدرتش أحمّل آخر نسخة من الموقع. مفيش حاجة اتنشرت. حدّث الصفحة وحاول تاني.';
+        return false;
+      }
       hydrated = true;
       state = db;
       BASE_STATE = JSON.parse(JSON.stringify(db));
       renderAll();
       updateChip('live');
-    }).catch(function () { /* offline: content.json stays */ });
-  }
-
-  function openEditor() {
+    }
     document.getElementById('lock').hidden = true;
     document.getElementById('editor').hidden = false;
-    hydrateFromDb();
+    return true;
   }
 
   function closeEditor() {
@@ -1366,8 +1378,40 @@
     return new Blob([bytes], { type: type || 'application/octet-stream' });
   }
 
+  function sortedJson(value) {
+    if (Array.isArray(value)) return value.map(sortedJson);
+    if (!value || typeof value !== 'object') return value;
+    var out = Object.create(null);
+    Object.keys(value).sort().forEach(function (key) { out[key] = sortedJson(value[key]); });
+    return out;
+  }
+
+  function sameDbSnapshot(a, b) {
+    return !!(a && b) && sameJSON(sortedJson(a), sortedJson(b));
+  }
+
+  async function requireCurrentDb() {
+    var latest = hydrated && await window.SB.content();
+    if (!sameDbSnapshot(latest, BASE_STATE)) {
+      var issue = new Error(latest
+        ? 'في نسخة أحدث منشورة. تعديلاتك لسه هنا؛ ما عملناش نشر عشان ما نمسحش اللي اتغيّر.'
+        : 'مقدرتش أتأكد من آخر نسخة. تعديلاتك لسه هنا، جرّب تاني لما الاتصال يرجع.');
+      issue.noWrite = true;
+      throw issue;
+    }
+  }
+
+  function mediaSnapshot(projects) {
+    return projects.map(function (p) {
+      return [p.slug, p.hero || null, p.plan || null,
+        (p.images || []).filter(Boolean), p.video || null,
+        (p.drawings || []).map(function (d) { return (d && d.image) || null; })];
+    });
+  }
+
   /* publish through the database account: files to storage, rows to Postgres */
   async function publishToDb() {
+    await requireCurrentDb();
     var keys = Object.keys(pendingImages);
     for (var i = 0; i < keys.length; i++) {
       var key = keys[i];
@@ -1418,6 +1462,8 @@
       }
     }
 
+    await requireCurrentDb();
+    var expectedMedia = mediaSnapshot(state.projects);
     status('بحفظ المشاريع…', 'busy');
     await window.SB.upsertProjects(state.projects);
     status('بحفظ بيانات السيرة…', 'busy');
@@ -1426,15 +1472,20 @@
     renderAll();
 
     status('اتحفظ ✓ — بتأكد إن الموقع بيقرا من القاعدة…', 'ok');
-    var back = null;
-    for (var t = 1; t <= 12; t++) {
-      await sleep(3000);
-      back = await window.SB.content();
-      if (back && back.projects && back.projects.length === state.projects.length) break;
-      back = null;
+    var back = await window.SB.content({ publicRead: true });
+    if (back && Array.isArray(back.projects) && sameJSON(mediaSnapshot(back.projects), expectedMedia)) {
+      state = back;
+      BASE_STATE = JSON.parse(JSON.stringify(back));
+      clearTimeout(draftTimer);
+      clearDraft();
+      dirty = false;
+      renderAll();
+      updateChip('live');
+      status('اتحفظ ✓ واتأكدت إن الصور والفيديو على النسخة المنشورة.', 'ok');
+    } else {
+      updateChip('dirty');
+      status('الحفظ اترد عليه، لكن النسخة اللي قدام الزوار مختلفة أو ما رجعتش. تعديلاتك لسه هنا. ما تنشرش تاني قبل المراجعة.', 'warn');
     }
-    if (back) { clearDraft(); dirty = false; updateChip('live'); status('اتحفظ ✓ والموقع بيقرا النسخة الجديدة دلوقتي. اعمل تحديث للصفحة عشان تشوفها.', 'ok'); }
-    else status('اتحفظ ✓ في القاعدة، لكن التأكيد ما رجعش. افتح الصفحة بعد شوية؛ لو ما ظهرش قوللي.', 'warn');
   }
 
   async function publish() {
@@ -1452,7 +1503,8 @@
       try {
         await publishToDb();
       } catch (e) {
-        status('فشل النشر: ' + (e.message || e) + ' — مفيش حاجة اتغيّرت على الموقع.', 'err');
+        updateChip('dirty');
+        status(e.noWrite ? e.message : 'النشر ما اتأكدش. تعديلاتك لسه قدامك. راجع حالة الموقع قبل ما تجرّب تاني.', 'err');
       }
       if (btn) btn.disabled = false;
       return;
