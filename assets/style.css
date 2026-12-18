@@ -562,12 +562,32 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .plate { display: block; position: relative; isolation: isolate; }
 
+/* the name of the project sits above its image, not over it */
+.plate .plate-meta {
+  position: static;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0 clamp(0.5rem, 1.2vw, 0.9rem);
+  color: var(--ink);
+  border-block-end: 1px solid var(--rule-soft);
+  margin-block-end: clamp(0.5rem, 1.2vw, 0.9rem);
+  transition: color 260ms ease, border-color 260ms ease;
+}
+.plate:hover .plate-meta,
+.plate:focus-visible .plate-meta { color: var(--accent); border-block-end-color: var(--accent); }
+
 .plate .frame {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--paper-2);
 }
+
+/* a real image keeps whatever transparency it came with */
+.frame:not(.slot) { background: transparent; }
+.plate .frame:not(.slot) { background: transparent; }
 
 .plate .frame img {
   width: 100%;
@@ -588,38 +608,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   pointer-events: none;
 }
 
-.plate .plate-meta {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: clamp(0.9rem, 2.4vw, 2rem);
-  color: #fbf7ee;
-  pointer-events: none;
-}
-
-.plate .plate-meta::before {
-  content: "";
-  position: absolute;
-  inset: -40% 0 0;
-  background: linear-gradient(to top, rgba(10,9,8,0.62), rgba(10,9,8,0));
-  z-index: -1;
-}
-
 .plate .lockup {
-  --lk-size: clamp(1.15rem, 3vw, 2.35rem);
-  --lk-ink: #f6f1e7;
-  --lk-ink-2: rgba(246,241,231,0.72);
-  --lk-bar: clamp(1.6rem, 3.4vw, 3rem);
+  --lk-size: clamp(1.05rem, 2.6vw, 1.9rem);
+  --lk-ink: var(--ink);
+  --lk-ink-2: var(--ink-3);
+  --lk-bar: clamp(1.4rem, 3vw, 2.4rem);
 }
+
+.plate:hover .lockup,
+.plate:focus-visible .lockup { --lk-ink: var(--accent); --lk-ink-2: var(--accent); }
 
 .plate .plate-meta .idx {
   font-size: var(--step--1);
   letter-spacing: 0.16em;
-  color: rgba(246,241,231,0.66);
+  color: var(--ink-3);
   white-space: nowrap;
 }
 
@@ -1037,7 +1039,8 @@ body[data-lang="en"] .wall-head .who {
 /* the name is already Latin here: no echo line, no rule left dangling */
 body[data-lang="en"] .identity .en,
 body[data-lang="en"] .identity .bar,
-body[data-lang="en"] .who .lt { display: none; }
+body[data-lang="en"] .who .lt,
+body[data-lang="en"] .lockup .lt { display: none; }
 
 body[data-lang="en"] .identity .title { font-family: var(--font-body); font-weight: 500; }
 body[data-lang="en"] .lockup .en,

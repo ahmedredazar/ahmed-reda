@@ -296,12 +296,15 @@
     data.projects.forEach(function (p, i) {
       var a = el('a', 'plate');
       a.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
-      a.appendChild(frame(p.hero, T.projectImage, 'frame', V(p.ar)));
-      a.appendChild(el('div', 'veil'));
+      /* the name is set above the image, the image below it */
       var meta = el('div', 'plate-meta');
       meta.appendChild(lockup(p.ar, p.en));
       meta.appendChild(el('span', 'idx num', pad(i + 1) + ' / ' + pad(data.projects.length)));
       a.appendChild(meta);
+      var shot = frame(p.hero, T.projectImage, 'frame', V(p.ar));
+      a.appendChild(shot);
+      var veil = el('div', 'veil');
+      shot.appendChild(veil);
       wall.appendChild(a);
     });
     app.appendChild(wall);

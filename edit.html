@@ -126,6 +126,22 @@
   }
   .langbtn.is-on { border-color: var(--accent); color: var(--accent); background: #fff; }
   .langnote { color: var(--ink-3); }
+
+  .lock {
+    max-width: 44rem;
+    margin-block: clamp(1.5rem, 5vw, 3rem);
+    padding: clamp(1.1rem, 3vw, 1.8rem);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--paper-2);
+  }
+  .lock h1 { font-family: var(--font-display); font-size: var(--step-2); margin: 0 0 0.6rem; }
+  .lock-lede { color: var(--ink-2); margin: 0 0 1.1rem; }
+  .lock-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .lock-row label { font-size: var(--step--1); color: var(--ink-2); }
+  .lock-row input { flex: 1 1 18rem; }
+  .lock-status { min-height: 1.4em; font-size: var(--step--1); color: var(--accent); margin: 0.7rem 0 0; }
+  .lock-hint { font-size: var(--step--1); color: var(--ink-3); margin: 0.8rem 0 0; }
 </style>
 </head>
 <body class="theme-a">
@@ -142,6 +158,32 @@
 </header>
 
 <main class="wrap">
+
+  <!-- The page itself is public: it is a static file. What protects the site is
+       that nothing here can be published without his own GitHub token, which
+       stays in this browser. Until a token with write access to the repo is
+       present, the editor stays closed. -->
+  <section class="lock" id="lock">
+    <h1>الدخول للنشر</h1>
+    <p class="lock-lede">
+      صفحة النشر مفتوحة لأي زائر، لكن لا شيء يُنشر منها بدون توكن GitHub الخاص بك.
+      التوكن يُخزَّن في هذا المتصفح وحده، ولا يُرسل إلا إلى <span dir="ltr">api.github.com</span>.
+      من لا يملك توكنًا يكتب صلاحية على المستودع لا يستطيع تغيير حرف واحد على الموقع.
+    </p>
+    <div class="lock-row">
+      <label for="tok-gate">توكن GitHub</label>
+      <input type="password" id="tok-gate" dir="ltr" autocomplete="off" placeholder="github_pat_…">
+      <button class="btn" id="unlock" type="button">فتح</button>
+    </div>
+    <p class="lock-status" id="lock-status"></p>
+    <p class="lock-hint">
+      التوكن من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens،
+      بصلاحية <b>Contents: Read and write</b> على مستودع <span dir="ltr" id="repo-name-gate"></span>.
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء توكن</a>
+    </p>
+  </section>
+
+  <div id="editor" hidden>
 
   <p class="how">
     <b>كل ما تعدّله هنا يُحفظ في الموقع نفسه.</b>
@@ -210,6 +252,7 @@
     </p>
   </section>
 
+  </div>
 </main>
 
 <script>
@@ -314,7 +357,7 @@
     var img = el('img');
     img.alt = '';
     var pending = pendingImages[key];
-    if (pending) img.src = 'data:image/jpeg;base64,' + pending.base64;
+    if (pending) img.src = 'data:image/' + (pending.ext === 'png' ? 'png' : 'jpeg') + ';base64,' + pending.base64;
     else if (currentPath) img.src = currentPath;
     else img.style.display = 'none';
     prev.appendChild(img);
@@ -328,9 +371,9 @@
     file.addEventListener('change', function () {
       var f = file.files && file.files[0];
       if (!f) return;
-      downscale(f).then(function (b64) {
-        pendingImages[key] = { base64: b64 };
-        img.src = 'data:image/jpeg;base64,' + b64;
+      downscale(f).then(function (out) {
+        pendingImages[key] = out;
+        img.src = 'data:image/' + (out.ext === 'png' ? 'png' : 'jpeg') + ';base64,' + out.b64;
         img.style.display = '';
         status('صورة جاهزة للنشر — اضغط «نشر».');
       }).catch(function () { status('تعذّر قراءة الصورة.', 'err'); });
@@ -349,6 +392,18 @@
     return row;
   }
 
+  /* Downscale for the web without ever flattening a transparent image:
+     anything with real transparency is written as PNG and keeps its alpha,
+     everything else goes out as a smaller JPEG. */
+  function hasAlpha(ctx, w, h) {
+    try {
+      var d = ctx.getImageData(0, 0, w, h).data;
+      var step = Math.max(4, Math.floor((w * h) / 40000) * 4);
+      for (var i = 3; i < d.length; i += step) { if (d[i] < 250) return true; }
+    } catch (e) { /* tainted canvas — assume opaque */ }
+    return false;
+  }
+
   function downscale(file) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file);
@@ -360,9 +415,15 @@
         var c = document.createElement('canvas');
         c.width = Math.round(w * s);
         c.height = Math.round(h * s);
-        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        var ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);   /* keep the canvas transparent */
+        ctx.drawImage(im, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url);
-        resolve(c.toDataURL('image/jpeg', 0.86).split(',')[1]);
+        var alpha = hasAlpha(ctx, c.width, c.height);
+        var data = alpha
+          ? c.toDataURL('image/png')
+          : c.toDataURL('image/jpeg', 0.86);
+        resolve({ b64: data.split(',')[1], ext: alpha ? 'png' : 'jpg' });
       };
       im.onerror = reject;
       im.src = url;
@@ -643,15 +704,51 @@
   function pathFor(key) {
     var stamp = Date.now().toString(36).slice(-5);
     var parts = key.split(':');
+    var p = pendingImages[key];
+    var ext = (p && p.ext) ? p.ext : 'jpg';
     if (parts[0] === 'project') {
-      return 'assets/img/projects/' + parts[1] + '-' + parts[2] + '-' + stamp + '.jpg';
+      return 'assets/img/projects/' + parts[1] + '-' + parts[2] + '-' + stamp + '.' + ext;
     }
-    return 'assets/cert/cert-' + parts[1] + '-' + stamp + '.jpg';
+    return 'assets/cert/cert-' + parts[1] + '-' + stamp + '.' + ext;
   }
 
   /* ---- github ----------------------------------------------------------- */
 
   function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
+
+  /* Ask GitHub whether this token can actually write to the repo. A token
+     that cannot push keeps the editor closed, so the page never half-works. */
+  async function checkToken(t) {
+    if (!t) return { ok: false, reason: 'empty' };
+    try {
+      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {
+        headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' }
+      });
+      if (r.status === 401) return { ok: false, reason: 'bad' };
+      if (!r.ok) return { ok: false, reason: 'repo' };
+      var j = await r.json();
+      var push = j.permissions && j.permissions.push;
+      return push ? { ok: true } : { ok: false, reason: 'readonly' };
+    } catch (e) { return { ok: false, reason: 'network' }; }
+  }
+
+  function lockMessage(res) {
+    if (res.reason === 'empty') return 'اكتب التوكن أولًا.';
+    if (res.reason === 'bad') return 'التوكن غير صالح أو منتهي.';
+    if (res.reason === 'readonly') return 'التوكن يقرأ فقط: يحتاج صلاحية Contents: Read and write على هذا المستودع.';
+    if (res.reason === 'repo') return 'التوكن لا يصل إلى المستودع ' + OWNER + '/' + REPO + '.';
+    return 'تعذّر الوصول إلى GitHub. تحقق من الاتصال.';
+  }
+
+  function openEditor() {
+    document.getElementById('lock').hidden = true;
+    document.getElementById('editor').hidden = false;
+  }
+
+  function closeEditor() {
+    document.getElementById('lock').hidden = false;
+    document.getElementById('editor').hidden = true;
+  }
 
   function b64utf8(text) {
     var bytes = new TextEncoder().encode(text);
@@ -686,6 +783,7 @@
   }
 
   async function publish() {
+    if (!token()) { status('لا يوجد توكن: لا يمكن النشر. افتح الصفحة بالتوكن أولًا.', 'err'); closeEditor(); return; }
     if (!token()) {
       status('لا يوجد توكن محفوظ: احفظ التوكن أولًا، أو نزّل نسخة وارفعها بنفسك.', 'err');
       return;
@@ -732,9 +830,32 @@
         b.addEventListener('click', function () { setEditLang(b.getAttribute('data-edit-lang')); });
       });
       document.getElementById('tok').value = token();
+      var rg = document.getElementById('repo-name-gate');
+      if (rg) rg.textContent = OWNER + '/' + REPO;
+      checkToken(token()).then(function (res) {
+        if (res.ok) openEditor();
+        else {
+          closeEditor();
+          document.getElementById('lock-status').textContent = token() ? lockMessage(res) : '';
+        }
+      });
       status('جاهز.');
     })
     .catch(function () { status('تعذّر تحميل content.json.', 'err'); });
+
+  document.getElementById('unlock').addEventListener('click', function () {
+    var t = document.getElementById('tok-gate').value.trim();
+    var st = document.getElementById('lock-status');
+    st.textContent = 'جارٍ التحقق…';
+    checkToken(t).then(function (res) {
+      if (!res.ok) { st.textContent = lockMessage(res); return; }
+      localStorage.setItem(TOKEN_KEY, t);
+      document.getElementById('tok').value = t;
+      st.textContent = '';
+      openEditor();
+      status('تم الفتح. التعديلات تُنشر بتوكنك.');
+    });
+  });
 
   document.getElementById('publish').addEventListener('click', publish);
   document.getElementById('download').addEventListener('click', download);
