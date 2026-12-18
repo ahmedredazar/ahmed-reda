@@ -79,7 +79,9 @@
   .lock { width: 100%; }
   .fld { display: block; margin-block-end: .7rem; }
   .fld > span { display: block; font-size: var(--step--1); color: var(--ink-3); margin-block-end: .3rem; }
-  .fld input { width: 100%; box-sizing: border-box; }
+  .fld input { width: 100%; box-sizing: border-box; font: inherit; font-size: var(--step-0); color: var(--ink);
+    background: var(--paper-2); border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent); border-radius: 6px; padding: .6rem .7rem; }
+  .fld input:focus { border-color: var(--ink); outline: none; }
   .btn.wide { width: 100%; }
   .linklike { background: none; border: 0; padding: .2rem 0; color: var(--ink-3); text-decoration: underline; font: inherit; cursor: pointer; }
   .ed-top { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-start; margin-block-end: .8rem; }
@@ -90,8 +92,10 @@
   .alt summary { cursor: pointer; padding-block: .4rem; }
   .alt .lock-hint { margin-block-start: .6rem; }
   .signin { margin-block: 1rem 1.4rem; padding-block-end: 1.2rem; border-bottom: 1px solid var(--rule); }
+  .lock .row-inline { flex-direction: column; align-items: stretch; }
   .row-inline { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
-  .row-inline input { flex: 1 1 16rem; padding: .6rem .7rem; border: 1px solid var(--rule); border-radius: 8px; font: inherit; background: var(--paper); }
+  .row-inline input { flex: 1 1 16rem; padding: .6rem .7rem; border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent); border-radius: 6px; font: inherit; background: var(--paper-2); color: var(--ink); }
+  .row-inline input:focus { border-color: var(--ink); outline: none; }
   .status a { color: inherit; text-decoration: underline; margin-inline-start: .4rem; }
   .status.busy::after {
     content: '';
@@ -117,11 +121,13 @@
 
   .f { display: grid; gap: 0.28rem; }
   .f > label { font-size: 0.74rem; color: var(--ink-3); letter-spacing: 0.02em; }
-  .f input[type=text], .f input[type=password], .f textarea, .f select {
+  .f input[type=text], .f input[type=password], .f input[type=email], .f textarea, .f select {
     font: inherit; font-size: var(--step-0); color: var(--ink);
-    background: #fffdf7; border: 1px solid var(--rule); border-radius: 2px;
-    padding: 0.45em 0.6em; width: 100%;
+    background: var(--paper-2); border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+    border-radius: 6px; padding: 0.55em 0.7em; width: 100%;
+    transition: border-color 0.15s ease;
   }
+  .f input:focus, .f textarea:focus, .f select:focus { border-color: var(--ink); outline: none; }
   .f textarea { min-height: 5.2rem; line-height: 1.7; resize: vertical; }
   .f .ph-toggle {
     display: inline-flex; align-items: center; gap: 0.35rem;
@@ -186,14 +192,15 @@
   .langnote { color: var(--ink-3); }
 
   .lock {
-    max-width: 44rem;
+    max-width: 26rem;
     margin-block: clamp(1.5rem, 5vw, 3rem);
-    padding: clamp(1.1rem, 3vw, 1.8rem);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    padding: clamp(1.6rem, 5vw, 2.6rem) clamp(1.4rem, 4.5vw, 2.2rem);
+    border: 1px solid color-mix(in srgb, var(--rule) 60%, transparent);
+    border-radius: 18px;
     background: var(--paper-2);
+    box-shadow: 0 24px 60px -42px rgba(0, 0, 0, 0.55);
   }
-  .lock h1 { font-family: var(--font-display); font-size: var(--step-2); margin: 0 0 0.6rem; }
+  .lock h1 { font-family: var(--font-display); font-size: var(--step-2); font-weight: 400; letter-spacing: 0; margin: 0 0 1.2rem; }
   .lock-lede { color: var(--ink-2); margin: 0 0 1.1rem; }
   .lock-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
   .lock-row label { font-size: var(--step--1); color: var(--ink-2); }
