@@ -9,7 +9,8 @@
     "city_ar": "الدقهلية، مصر",
     "email": "ahmedredazark@gmail.com",
     "portrait": "assets/img/portrait-2.jpg",
-    "portrait_name_ar": "مهندس أحمد رضا"
+    "portrait_name_ar": "مهندس أحمد رضا",
+    "bg": null
   },
   "sections": [
     {
@@ -463,7 +464,8 @@
       "city_ar": "Dakahlia, Egypt",
       "email": "ahmedredazark@gmail.com",
       "portrait": "assets/img/portrait-2.jpg",
-      "portrait_name_ar": "Ahmed Reda — Architect"
+      "portrait_name_ar": "Ahmed Reda — Architect",
+      "bg": null
     },
     "sections": [
       {

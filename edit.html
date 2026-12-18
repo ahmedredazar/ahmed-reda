@@ -6,7 +6,7 @@
 <title>صفحة النشر — أحمد رضا</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=b96d7ec4">
+<link rel="stylesheet" href="assets/style.css?v=61baef4c">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -325,6 +325,7 @@
     <h2>بياناتك</h2>
     <p class="hint2">الاسم، السطر تحت الاسم، الجملة الكبيرة، البريد. تُستخدم في كل الصفحات.</p>
     <div class="grid2" id="site-fields"></div>
+    <div id="bg-row"></div>
   </section>
 
   <section class="group">
@@ -721,6 +722,13 @@
     SITE_FIELDS.forEach(function (f) {
       box.appendChild(field(f[1], R().site, f[0], f[2]));
     });
+    var bgBox = document.getElementById('bg-row');
+    if (bgBox) {
+      bgBox.innerHTML = '';
+      var note = el('p', 'hint2', 'خلفية الموقع — صورة أو نقش خفيف. لو مفيش صورة، الموقع بيفضل زي ما هو.');
+      bgBox.appendChild(note);
+      bgBox.appendChild(imageRow('صورة الخلفية', 'site:bg', R().site.bg, false));
+    }
   }
 
   /* every address the site shows, both languages, plus the contact row */
@@ -1148,6 +1156,8 @@
         var idx = parseInt(parts[2].slice(1), 10);
         if (p.drawings && p.drawings[idx]) p.drawings[idx].image = path;
       }
+    } else if (parts[0] === 'site') {
+      if (parts[1] === 'bg') R().site.bg = path;
     } else if (parts[0] === 'cert') {
       var i = parseInt(parts[1], 10);
       if (R().certs[i]) R().certs[i].image = path;
@@ -1360,6 +1370,10 @@
         bucket = 'site-video';
         path = parts[1] + '/clip-' + stamp + '.' + (item.ext || 'mp4');
         type = 'video/mp4';
+      } else if (parts[0] === 'site') {
+        bucket = 'site-media';
+        path = 'site/bg-' + stamp + '.' + (item.ext || 'jpg');
+        type = item.ext === 'png' ? 'image/png' : 'image/jpeg';
       } else if (parts[0] === 'project') {
         bucket = 'site-media';
         path = 'projects/' + parts[1] + '/' + parts[2] + '-' + stamp + '.' + (item.ext || 'jpg');

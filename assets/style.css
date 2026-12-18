@@ -1194,3 +1194,30 @@ body.theme-b .lang:hover { border-color: #d8734f; color: #d8734f; background: tr
 @media (max-width: 640px) {
   .proj-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* ==========================================================================
+   Optional background image — a photograph or a light pattern behind the
+   sheet. The paper veil sits on top of it, so body text keeps its contrast
+   and the layout reads exactly as it does without it.
+   ========================================================================== */
+
+body.has-bg {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--paper) 90%, transparent),
+      color-mix(in srgb, var(--paper) 90%, transparent)
+    ),
+    var(--bg-image);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: fixed, fixed;
+}
+
+/* the tinted panels keep their own fill so nothing turns muddy on top */
+body.has-bg .card,
+body.has-bg .lock,
+body.has-bg .proj-body,
+body.has-bg .wall figure { background-color: var(--paper); }

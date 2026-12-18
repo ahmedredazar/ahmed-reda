@@ -505,6 +505,13 @@
     .then(function (data) {
       if (EN && data.en) data = data.en;   /* the English mirror */
       window.__content = data;
+
+      /* a background image, when the site has one: the paper veil keeps the
+         text at full contrast, so this never costs readability */
+      if (data.site && data.site.bg) {
+        document.body.style.setProperty('--bg-image', 'url("' + data.site.bg + '")');
+        document.body.classList.add('has-bg');
+      }
       _email = V(data.site.email);
 
       document.querySelectorAll('[data-bind]').forEach(function (n) {
