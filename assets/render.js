@@ -330,6 +330,8 @@
     });
     app.appendChild(wall);
 
+    app.appendChild(signatureBlock());
+
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
     var lf = el('span', 'latin');
@@ -521,6 +523,8 @@
     endBack.href = page('work.html');
     end.appendChild(endBack);
     app.appendChild(end);
+
+    app.appendChild(signatureBlock());
 
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
