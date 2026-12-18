@@ -325,7 +325,6 @@
     <h2>بياناتك</h2>
     <p class="hint2">الاسم، السطر تحت الاسم، الجملة الكبيرة، البريد. تُستخدم في كل الصفحات.</p>
     <div class="grid2" id="site-fields"></div>
-    <div id="bg-row"></div>
   </section>
 
   <section class="group">
@@ -378,7 +377,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=10a8a4d4"></script>
+<script src="assets/db.js?v=c428c005"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -722,13 +721,6 @@
     SITE_FIELDS.forEach(function (f) {
       box.appendChild(field(f[1], R().site, f[0], f[2]));
     });
-    var bgBox = document.getElementById('bg-row');
-    if (bgBox) {
-      bgBox.innerHTML = '';
-      var note = el('p', 'hint2', 'خلفية الموقع — صورة أو نقش خفيف. لو مفيش صورة، الموقع بيفضل زي ما هو.');
-      bgBox.appendChild(note);
-      bgBox.appendChild(imageRow('صورة الخلفية', 'site:bg', R().site.bg, false));
-    }
   }
 
   /* every address the site shows, both languages, plus the contact row */

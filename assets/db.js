@@ -26,18 +26,37 @@ window.SB = (function () {
     } catch (e) { /* private mode: keep it in memory only */ }
   }
 
+  /* placeholder values are stored as {v: '...', ph: true}; never let one reach the page */
+  function plain(x) {
+    if (x == null) return '';
+    if (typeof x !== 'object') return x;
+    if ('v' in x) return plain(x.v);
+    return '';
+  }
+  function plainList(list, keys) {
+    return (list || []).map(function (item) {
+      if (item == null) return item;
+      if (typeof item !== 'object') return plain(item);
+      var out = {};
+      Object.keys(item).forEach(function (k) {
+        out[k] = keys.indexOf(k) >= 0 ? plain(item[k]) : item[k];
+      });
+      return out;
+    });
+  }
+
   /* the row shape the renderer wants, built from a projects row */
   function toProject(r) {
     return {
       slug: r.slug,
       ar: r.title_ar || '',
       en: r.title_en || '',
-      kind: r.kind || '',
-      year: r.year || '',
-      summary: r.summary || '',
-      body: r.body || [],
-      facts: r.facts || [],
-      drawings: r.drawings || [],
+      kind: plain(r.kind) || '',
+      year: plain(r.year) || '',
+      summary: plain(r.summary) || '',
+      body: plainList(r.body, []),
+      facts: plainList(r.facts, ['k', 'v']),
+      drawings: plainList(r.drawings, ['kind', 'caption']),
       images: r.images || [],
       hero: r.hero_url || null,
       video: r.video_url || null,
@@ -184,12 +203,12 @@ window.SB = (function () {
         slug: p.slug,
         title_ar: typeof p.ar === 'string' ? p.ar : (p.ar && p.ar.v) || '',
         title_en: typeof p.en === 'string' ? p.en : (p.en && p.en.v) || '',
-        kind: typeof p.kind === 'string' ? p.kind : '',
-        year: String(p.year || ''),
-        summary: typeof p.summary === 'string' ? p.summary : '',
-        body: p.body || [],
-        facts: p.facts || [],
-        drawings: p.drawings || [],
+        kind: String(plain(p.kind) || ''),
+        year: String(plain(p.year) || ''),
+        summary: String(plain(p.summary) || ''),
+        body: plainList(p.body, []),
+        facts: plainList(p.facts, ['k', 'v']),
+        drawings: plainList(p.drawings, ['kind', 'caption']),
         images: (p.images || []).filter(Boolean),
         hero_url: p.hero || null,
         video_url: p.video || null,
