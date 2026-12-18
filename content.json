@@ -6,10 +6,7 @@
     "role_en": "Architect",
     "hero_note_ar": "أشتغل على المشروع من الفكرة إلى اللوحة: تخطيط الموقع، المساقط والواجهات، ثم موديل ثلاثي الأبعاد وإضاءة وإخراج.",
     "avail_ar": "متاح لعمل حر: نمذجة، رسم، وإخراج.",
-    "city_ar": {
-      "v": "القاهرة، مصر",
-      "ph": true
-    },
+    "city_ar": "الدقهلية، مصر",
     "email": {
       "v": "ahmedredazark@gmail.com",
       "ph": true
@@ -451,7 +448,7 @@
       "role_en": "Architect",
       "hero_note_ar": "I take a project from the first idea to the drawing sheet: site planning, plans and elevations, then a 3D model, lighting and a final render.",
       "avail_ar": "Available for freelance work: modelling, drafting and rendering.",
-      "city_ar": "Cairo, Egypt",
+      "city_ar": "Dakahlia, Egypt",
       "email": {
         "v": "ahmedredazark@gmail.com",
         "ph": true

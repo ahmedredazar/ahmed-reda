@@ -993,7 +993,7 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
   margin-block-start: clamp(0.7rem, 2vw, 1.1rem);
 }
 .links-portrait .portrait {
-  width: clamp(104px, 30vw, 150px);
+  width: clamp(220px, 24vw, 280px);
   aspect-ratio: 3 / 4;
   border: 1px solid var(--rule);
   border-radius: 12px;
@@ -1018,6 +1018,11 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
   color: var(--ink);
 }
 .links-foot { margin-block-start: clamp(2.2rem, 6vw, 3.6rem); }
+
+@media (max-width: 640px) {
+  .links-portrait { margin-block-start: 0.6rem; }
+  .links-portrait .portrait { width: min(64vw, 240px); }
+}
 
 /* ==========================================================================
    English — the same design read left to right
