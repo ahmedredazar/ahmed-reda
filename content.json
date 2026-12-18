@@ -1,793 +1,803 @@
 {
+ "site": {
+  "name_ar": "أحمد رضا",
+  "title_ar": "مهندس معماري",
+  "name_en": "Ahmed Reda",
+  "role_en": "Architect",
+  "hero_note_ar": "أشتغل على المشروع من الفكرة إلى اللوحة: تخطيط الموقع، المساقط والواجهات، ثم موديل ثلاثي الأبعاد وإضاءة وإخراج.",
+  "avail_ar": "متاح لعمل حر: نمذجة، رسم، وإخراج.",
+  "city_ar": "الدقهلية، مصر",
+  "email": "ahmedredazark@gmail.com",
+  "portrait": "assets/img/portrait-2.jpg",
+  "portrait_name_ar": "مهندس أحمد رضا",
+  "bg": null
+ },
+ "sections": [
+  {
+   "id": "about",
+   "title": "نبذة",
+   "kind": "text",
+   "body": [
+    "أعمل على المشروع من الفكرة إلى اللوحة: تخطيط الموقع، المساقط والواجهات، ثم موديل ثلاثي الأبعاد وإضاءة وإخراج. أهتم بأن يخرج المشروع مرسومًا بدقة ومُقدَّمًا بصورة واضحة.",
+    "أستخدم Revit للرسم والتوثيق، و3ds Max مع V-Ray للإضاءة والإخراج، وأستعين بالذكاء الاصطناعي في تحسين صورة الإخراج."
+   ]
+  },
+  {
+   "id": "education",
+   "title": "التعليم",
+   "kind": "items",
+   "items": [
+    {
+     "name": {
+      "v": "المعهد العالي للهندسة — قسم الهندسة المعمارية",
+      "ph": true
+     },
+     "when": {
+      "v": "2022 — 2027",
+      "ph": true
+     },
+     "note": "مقررات حديثة: إدارة مشروعات، تنفيذ، تصميم معماري."
+    },
+    {
+     "name": "مشروع التخرج — تقدير",
+     "when": "B+",
+     "note": "مركز أبحاث وإنتاج السيارات الكهربائية"
+    }
+   ]
+  },
+  {
+   "id": "services",
+   "title": "الخدمات",
+   "kind": "items",
+   "items": [
+    {
+     "name": "نمذجة Revit",
+     "when": "من المساقط",
+     "note": "ملف RVT ولوحات PDF جاهزة للطبع."
+    },
+    {
+     "name": "مساقط وواجهات وقطاعات",
+     "when": "رسم معماري",
+     "note": "من سكتش أو من الصفر."
+    },
+    {
+     "name": "إخراج داخلي وخارجي",
+     "when": "3ds Max وV-Ray",
+     "note": "إضاءة نهارية ونسخة ليلية."
+    }
+   ]
+  },
+  {
+   "id": "certs",
+   "title": "الشهادات",
+   "kind": "certs"
+  },
+  {
+   "id": "tools",
+   "title": "البرامج",
+   "kind": "pairs",
+   "items": [
+    {
+     "k": "Revit",
+     "v": "نمذجة ولوحات"
+    },
+    {
+     "k": "3ds Max + V-Ray 7",
+     "v": "موديل وإضاءة وإخراج"
+    },
+    {
+     "k": "إخراج مدعوم بالذكاء الاصطناعي",
+     "v": "تحسين اللون والإضاءة"
+    },
+    {
+     "k": {
+      "v": "AutoCAD",
+      "ph": true
+     },
+     "v": {
+      "v": "مساقط وقطاعات",
+      "ph": true
+     }
+    },
+    {
+     "k": {
+      "v": "Photoshop",
+      "ph": true
+     },
+     "v": {
+      "v": "معالجة الصور",
+      "ph": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "langs",
+   "title": "اللغات",
+   "kind": "pairs",
+   "items": [
+    {
+     "k": "العربية",
+     "v": "اللغة الأم"
+    },
+    {
+     "k": "الإنجليزية",
+     "v": {
+      "v": "جيد",
+      "ph": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "title": "تواصل",
+   "kind": "contact"
+  }
+ ],
+ "projects": [
+  {
+   "slug": "crafts-complex",
+   "ar": "مجمع الحرف والورش",
+   "en": "Crafts complex",
+   "kind": "مشروع جامعي · تخطيط وإخراج",
+   "year": {
+    "v": "2025",
+    "ph": true
+   },
+   "hero": "assets/img/projects/crafts-complex-hero-a6w23.jpg",
+   "summary": "مجمع للورش الحرفية وقاعات العرض على أرض ١٠٠×٢٠٠ متر.",
+   "body": [
+    "مشروع جامعي على أرض ١٠٠×٢٠٠ متر، برنامجه ورش حرفية وقاعات عرض. اشتغلت على تخطيط الموقع أولًا: توزيع الورش حول فراغ عرض مركزي، ثم المساقط والواجهات، وأخيرًا أخرجت اللوحة على Revit.",
+    {
+     "v": "فقرة الوصف التفصيلي — تنتظر نصك: القرار التصميمي، والمواد، ونقطة القوة التي تريد إبرازها.",
+     "ph": true
+    }
+   ],
+   "facts": [
+    {
+     "k": "النوع",
+     "v": "مشروع جامعي"
+    },
+    {
+     "k": "الأرض",
+     "v": "١٠٠ × ٢٠٠ م"
+    },
+    {
+     "k": "البرنامج",
+     "v": "ورش وقاعات عرض"
+    },
+    {
+     "k": "البرامج",
+     "v": "Revit"
+    },
+    {
+     "k": "السنة",
+     "v": {
+      "v": "2025",
+      "ph": true
+     }
+    }
+   ],
+   "drawings": [
+    {
+     "kind": "تحليل موقع",
+     "caption": "مخطط الموقع",
+     "image": null
+    },
+    {
+     "kind": "مسقط",
+     "caption": "مسقط أفقي للدور الأرضي",
+     "image": null
+    },
+    {
+     "kind": "واجهة",
+     "caption": "الواجهة الرئيسية",
+     "image": "assets/img/projects/crafts-complex-d2-a6y2d.png"
+    },
+    {
+     "kind": "",
+     "caption": "",
+     "image": null
+    }
+   ],
+   "video": null,
+   "images": []
+  },
+  {
+   "slug": "living-room",
+   "ar": "غرفة معيشة، سكن خاص",
+   "en": "Living room",
+   "kind": "تصميم داخلي · موديل وإخراج",
+   "year": {
+    "v": "2025",
+    "ph": true
+   },
+   "hero": "assets/img/projects/living-room-hero-an85b.jpg",
+   "summary": "موديل داخلي لغرفة معيشة، مخرج بـ V-Ray في نسختين نهارية وليلية.",
+   "body": [
+    "غرفة معيشة في سكن خاص: جدار تلفزيون بالرخام، وإضاءة مخفية، وطاولة وسط. بنيت الموديل في 3ds Max، وضبطت الإضاءة والمواد، وأخرجت الصورة بـ V-Ray في نسختين: نهارية وليلية.",
+    {
+     "v": "فقرة الوصف — تنتظر نصك: المقاس، والمواد المستخدمة، والعميل.",
+     "ph": true
+    }
+   ],
+   "facts": [
+    {
+     "k": "النوع",
+     "v": "داخلي · سكن خاص"
+    },
+    {
+     "k": "النطاق",
+     "v": "موديل وإخراج"
+    },
+    {
+     "k": "البرامج",
+     "v": "3ds Max · V-Ray 7"
+    },
+    {
+     "k": "السنة",
+     "v": {
+      "v": "2025",
+      "ph": true
+     }
+    }
+   ],
+   "drawings": [
+    {
+     "kind": "إخراج",
+     "caption": "الإخراج الليلي",
+     "image": null
+    },
+    {
+     "kind": "إخراج",
+     "caption": "تفصيلة الجدار",
+     "image": null
+    }
+   ],
+   "video": null,
+   "images": []
+  },
+  {
+   "slug": "project-3",
+   "ar": {
+    "v": "اسم المشروع",
+    "ph": true
+   },
+   "en": {
+    "v": "Project name",
+    "ph": true
+   },
+   "kind": {
+    "v": "النوع",
+    "ph": true
+   },
+   "year": {
+    "v": "—",
+    "ph": true
+   },
+   "hero": null,
+   "summary": null,
+   "body": [
+    {
+     "v": "الوصف — ينتظر نصك.",
+     "ph": true
+    }
+   ],
+   "facts": [],
+   "drawings": [],
+   "video": null,
+   "images": []
+  },
+  {
+   "slug": "project-4",
+   "ar": {
+    "v": "اسم المشروع",
+    "ph": true
+   },
+   "en": {
+    "v": "Project name",
+    "ph": true
+   },
+   "kind": {
+    "v": "النوع",
+    "ph": true
+   },
+   "year": {
+    "v": "—",
+    "ph": true
+   },
+   "hero": null,
+   "summary": null,
+   "body": [
+    {
+     "v": "الوصف — ينتظر نصك.",
+     "ph": true
+    }
+   ],
+   "facts": [],
+   "drawings": [],
+   "video": null,
+   "images": []
+  },
+  {
+   "slug": "project-5",
+   "ar": {
+    "v": "اسم المشروع",
+    "ph": true
+   },
+   "en": {
+    "v": "Project name",
+    "ph": true
+   },
+   "kind": {
+    "v": "النوع",
+    "ph": true
+   },
+   "year": {
+    "v": "—",
+    "ph": true
+   },
+   "hero": null,
+   "summary": null,
+   "body": [
+    {
+     "v": "الوصف — ينتظر نصك.",
+     "ph": true
+    }
+   ],
+   "facts": [],
+   "drawings": [],
+   "video": null,
+   "images": []
+  }
+ ],
+ "certs": [
+  {
+   "title": "شهادة BIM — Revit",
+   "issuer": {
+    "v": "الجهة",
+    "ph": true
+   },
+   "year": {
+    "v": "2025",
+    "ph": true
+   },
+   "image": "assets/cert/cert-0-aiknm.jpg"
+  },
+  {
+   "title": "شهادة التخرج",
+   "issuer": {
+    "v": "الجهة",
+    "ph": true
+   },
+   "year": {
+    "v": "2022",
+    "ph": true
+   },
+   "image": null
+  },
+  {
+   "title": {
+    "v": "اسم الشهادة",
+    "ph": true
+   },
+   "issuer": {
+    "v": "الجهة",
+    "ph": true
+   },
+   "year": {
+    "v": "—",
+    "ph": true
+   },
+   "image": null
+  }
+ ],
+ "links": [
+  {
+   "id": "instagram",
+   "name": "Instagram",
+   "handle": "@ahmedredaza",
+   "icon": "instagram",
+   "url": "https://www.instagram.com/ahmedredaza/"
+  },
+  {
+   "id": "threads",
+   "name": "Threads",
+   "handle": "@ahmedredaza",
+   "icon": "threads",
+   "url": "https://www.threads.com/@ahmedredaza"
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "handle": "01148200023",
+   "icon": "whatsapp",
+   "url": "https://wa.me/201148200023"
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram",
+   "handle": "@ahmedredazar",
+   "icon": "telegram",
+   "url": "https://t.me/ahmedredazar"
+  },
+  {
+   "id": "behance",
+   "name": "Behance",
+   "handle": "ahmedelzarkawy",
+   "icon": "behance",
+   "url": "https://www.behance.net/ahmedelzarkawy"
+  },
+  {
+   "id": "bluesky",
+   "name": "Bluesky",
+   "handle": "@ahmedredazar.bsky.social",
+   "icon": "bluesky",
+   "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "handle": "ahmed-reda-18a0151b4",
+   "icon": "linkedin",
+   "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
+  },
+  {
+   "id": "snapchat",
+   "name": "Snapchat",
+   "handle": "ahmedreda.zar",
+   "icon": "snapchat",
+   "url": "https://www.snapchat.com/add/ahmedreda.zar"
+  },
+  {
+   "id": "email",
+   "name": "البريد",
+   "handle": "ahmedredazark@gmail.com",
+   "icon": "gmail",
+   "url": "mailto:ahmedredazark@gmail.com"
+  }
+ ],
+ "en": {
   "site": {
-    "name_ar": "أحمد رضا",
-    "title_ar": "مهندس معماري",
-    "name_en": "Ahmed Reda",
-    "role_en": "Architect",
-    "hero_note_ar": "أشتغل على المشروع من الفكرة إلى اللوحة: تخطيط الموقع، المساقط والواجهات، ثم موديل ثلاثي الأبعاد وإضاءة وإخراج.",
-    "avail_ar": "متاح لعمل حر: نمذجة، رسم، وإخراج.",
-    "city_ar": "الدقهلية، مصر",
-    "email": "ahmedredazark@gmail.com",
-    "portrait": "assets/img/portrait-2.jpg",
-    "portrait_name_ar": "مهندس أحمد رضا",
-    "bg": null
+   "name_ar": "Ahmed Reda",
+   "title_ar": "Architect",
+   "name_en": "Ahmed Reda",
+   "role_en": "Architect",
+   "hero_note_ar": "I take a project from the first idea to the drawing sheet: site planning, plans and elevations, then a 3D model, lighting and a final render.",
+   "avail_ar": "Available for freelance work: modelling, drafting and rendering.",
+   "city_ar": "Dakahlia, Egypt",
+   "email": "ahmedredazark@gmail.com",
+   "portrait": "assets/img/portrait-2.jpg",
+   "portrait_name_ar": "Ahmed Reda — Architect",
+   "bg": null
   },
   "sections": [
-    {
-      "id": "about",
-      "title": "نبذة",
-      "kind": "text",
-      "body": [
-        "أعمل على المشروع من الفكرة إلى اللوحة: تخطيط الموقع، المساقط والواجهات، ثم موديل ثلاثي الأبعاد وإضاءة وإخراج. أهتم بأن يخرج المشروع مرسومًا بدقة ومُقدَّمًا بصورة واضحة.",
-        "أستخدم Revit للرسم والتوثيق، و3ds Max مع V-Ray للإضاءة والإخراج، وأستعين بالذكاء الاصطناعي في تحسين صورة الإخراج."
-      ]
-    },
-    {
-      "id": "education",
-      "title": "التعليم",
-      "kind": "items",
-      "items": [
-        {
-          "name": {
-            "v": "المعهد العالي للهندسة — قسم الهندسة المعمارية",
-            "ph": true
-          },
-          "when": {
-            "v": "2022 — 2027",
-            "ph": true
-          },
-          "note": "مقررات حديثة: إدارة مشروعات، تنفيذ، تصميم معماري."
-        }
-      ]
-    },
-    {
-      "id": "services",
-      "title": "الخدمات",
-      "kind": "items",
-      "items": [
-        {
-          "name": "نمذجة Revit",
-          "when": "من المساقط",
-          "note": "ملف RVT ولوحات PDF جاهزة للطبع."
-        },
-        {
-          "name": "مساقط وواجهات وقطاعات",
-          "when": "رسم معماري",
-          "note": "من سكتش أو من الصفر."
-        },
-        {
-          "name": "إخراج داخلي وخارجي",
-          "when": "3ds Max وV-Ray",
-          "note": "إضاءة نهارية ونسخة ليلية."
-        }
-      ]
-    },
-    {
-      "id": "certs",
-      "title": "الشهادات",
-      "kind": "certs"
-    },
-    {
-      "id": "tools",
-      "title": "البرامج",
-      "kind": "pairs",
-      "items": [
-        {
-          "k": "Revit",
-          "v": "نمذجة ولوحات"
-        },
-        {
-          "k": "3ds Max + V-Ray 7",
-          "v": "موديل وإضاءة وإخراج"
-        },
-        {
-          "k": "إخراج مدعوم بالذكاء الاصطناعي",
-          "v": "تحسين اللون والإضاءة"
-        },
-        {
-          "k": {
-            "v": "AutoCAD",
-            "ph": true
-          },
-          "v": {
-            "v": "مساقط وقطاعات",
-            "ph": true
-          }
-        },
-        {
-          "k": {
-            "v": "Photoshop",
-            "ph": true
-          },
-          "v": {
-            "v": "معالجة الصور",
-            "ph": true
-          }
-        }
-      ]
-    },
-    {
-      "id": "langs",
-      "title": "اللغات",
-      "kind": "pairs",
-      "items": [
-        {
-          "k": "العربية",
-          "v": "اللغة الأم"
-        },
-        {
-          "k": "الإنجليزية",
-          "v": {
-            "v": "جيد",
-            "ph": true
-          }
-        }
-      ]
-    },
-    {
-      "id": "contact",
-      "title": "تواصل",
-      "kind": "contact"
-    }
+   {
+    "id": "about",
+    "title": "About",
+    "kind": "text",
+    "body": [
+     "I work on a project from idea to sheet: site planning, plans and elevations, then a 3D model with lighting and a final render. What matters to me is that the project comes out drawn precisely and presented clearly.",
+     "I use Revit for drafting and documentation, 3ds Max with V-Ray for lighting and rendering, and AI to refine the final image."
+    ]
+   },
+   {
+    "id": "education",
+    "title": "Education",
+    "kind": "items",
+    "items": [
+     {
+      "name": "Higher Institute of Engineering — Department of Architecture",
+      "when": "2022 — 2027",
+      "note": "Coursework: project management, construction, architectural design."
+     },
+     {
+      "name": "Graduation project — grade",
+      "when": "B+",
+      "note": "Electric Vehicle Research & Production Center"
+     }
+    ]
+   },
+   {
+    "id": "services",
+    "title": "Services",
+    "kind": "items",
+    "items": [
+     {
+      "name": "Revit modelling",
+      "when": "From drawings",
+      "note": "RVT model and print-ready PDF sheets."
+     },
+     {
+      "name": "Plans, elevations, sections",
+      "when": "Architectural drafting",
+      "note": "From a sketch or from scratch."
+     },
+     {
+      "name": "Interior and exterior rendering",
+      "when": "3ds Max and V-Ray",
+      "note": "Daylight, plus a night version."
+     }
+    ]
+   },
+   {
+    "id": "certs",
+    "title": "Certificates",
+    "kind": "certs"
+   },
+   {
+    "id": "tools",
+    "title": "Software",
+    "kind": "pairs",
+    "items": [
+     {
+      "k": "Revit",
+      "v": "Modelling and sheets"
+     },
+     {
+      "k": "3ds Max + V-Ray 7",
+      "v": "Model, light, render"
+     },
+     {
+      "k": "AI-assisted rendering",
+      "v": "Colour and light refinement"
+     },
+     {
+      "k": "AutoCAD",
+      "v": "Plans and sections"
+     },
+     {
+      "k": "Photoshop",
+      "v": "Image finishing"
+     }
+    ]
+   },
+   {
+    "id": "langs",
+    "title": "Languages",
+    "kind": "pairs",
+    "items": [
+     {
+      "k": "Arabic",
+      "v": "Native"
+     },
+     {
+      "k": "English",
+      "v": "Good"
+     }
+    ]
+   },
+   {
+    "id": "contact",
+    "title": "Contact",
+    "kind": "contact"
+   }
   ],
   "projects": [
-    {
-      "slug": "crafts-complex",
-      "ar": "مجمع الحرف والورش",
-      "en": "Crafts complex",
-      "kind": "مشروع جامعي · تخطيط وإخراج",
-      "year": {
-        "v": "2025",
-        "ph": true
-      },
-      "hero": "assets/img/projects/crafts-complex-hero-a6w23.jpg",
-      "summary": "مجمع للورش الحرفية وقاعات العرض على أرض ١٠٠×٢٠٠ متر.",
-      "body": [
-        "مشروع جامعي على أرض ١٠٠×٢٠٠ متر، برنامجه ورش حرفية وقاعات عرض. اشتغلت على تخطيط الموقع أولًا: توزيع الورش حول فراغ عرض مركزي، ثم المساقط والواجهات، وأخيرًا أخرجت اللوحة على Revit.",
-        {
-          "v": "فقرة الوصف التفصيلي — تنتظر نصك: القرار التصميمي، والمواد، ونقطة القوة التي تريد إبرازها.",
-          "ph": true
-        }
-      ],
-      "facts": [
-        {
-          "k": "النوع",
-          "v": "مشروع جامعي"
-        },
-        {
-          "k": "الأرض",
-          "v": "١٠٠ × ٢٠٠ م"
-        },
-        {
-          "k": "البرنامج",
-          "v": "ورش وقاعات عرض"
-        },
-        {
-          "k": "البرامج",
-          "v": "Revit"
-        },
-        {
-          "k": "السنة",
-          "v": {
-            "v": "2025",
-            "ph": true
-          }
-        }
-      ],
-      "drawings": [
-        {
-          "kind": "تحليل موقع",
-          "caption": "مخطط الموقع",
-          "image": null
-        },
-        {
-          "kind": "مسقط",
-          "caption": "مسقط أفقي للدور الأرضي",
-          "image": null
-        },
-        {
-          "kind": "واجهة",
-          "caption": "الواجهة الرئيسية",
-          "image": "assets/img/projects/crafts-complex-d2-a6y2d.png"
-        },
-        {
-          "kind": "",
-          "caption": "",
-          "image": null
-        }
-      ],
-      "video": null,
-      "images": []
+   {
+    "slug": "crafts-complex",
+    "ar": "Crafts complex",
+    "en": "Crafts complex",
+    "kind": "University project · Planning and rendering",
+    "year": "2025",
+    "summary": "A complex of craft workshops and exhibition halls on a 100 × 200 m site.",
+    "body": [
+     "A university project on a 100 × 200 m site, programmed as craft workshops and exhibition halls. I started with the site plan: workshops arranged around a central exhibition court, then the plans and elevations, and finally set out the sheet in Revit.",
+     "Detailed description — waiting for your text: the design decision, the materials, and the strength you want to bring forward."
+    ],
+    "facts": [
+     {
+      "k": "Type",
+      "v": "University project"
+     },
+     {
+      "k": "Site",
+      "v": "100 × 200 m"
+     },
+     {
+      "k": "Programme",
+      "v": "Workshops and exhibition halls"
+     },
+     {
+      "k": "Software",
+      "v": "Revit"
+     },
+     {
+      "k": "Year",
+      "v": "2025"
+     }
+    ],
+    "drawings": [
+     {
+      "t": "Site analysis",
+      "kind": ""
+     },
+     {
+      "t": "Plan",
+      "kind": ""
+     },
+     {
+      "t": "Elevation",
+      "kind": ""
+     }
+    ],
+    "video": null
+   },
+   {
+    "slug": "living-room",
+    "ar": "Living room",
+    "en": "Living room",
+    "kind": "Interior design · Model and render",
+    "year": "2025",
+    "summary": "An interior model of a living room, rendered in V-Ray in day and night versions.",
+    "body": [
+     "A living room in a private home: marble television wall, concealed lighting, a centre table. I built the model in 3ds Max, set the lighting and materials, and rendered it in V-Ray in two versions, day and night.",
+     "Description — waiting for your text: the size, the materials used, and the client."
+    ],
+    "facts": [
+     {
+      "k": "Type",
+      "v": "Interior · private home"
+     },
+     {
+      "k": "Scope",
+      "v": "Model and render"
+     },
+     {
+      "k": "Software",
+      "v": "3ds Max · V-Ray 7"
+     },
+     {
+      "k": "Year",
+      "v": "2025"
+     }
+    ],
+    "drawings": [
+     {
+      "t": "Render",
+      "kind": ""
+     },
+     {
+      "t": "Render",
+      "kind": ""
+     }
+    ],
+    "video": null
+   },
+   {
+    "slug": "project-3",
+    "ar": {
+     "v": "اسم المشروع",
+     "ph": true
     },
-    {
-      "slug": "living-room",
-      "ar": "غرفة معيشة، سكن خاص",
-      "en": "Living room",
-      "kind": "تصميم داخلي · موديل وإخراج",
-      "year": {
-        "v": "2025",
-        "ph": true
-      },
-      "hero": "assets/img/projects/living-room-hero-an85b.jpg",
-      "summary": "موديل داخلي لغرفة معيشة، مخرج بـ V-Ray في نسختين نهارية وليلية.",
-      "body": [
-        "غرفة معيشة في سكن خاص: جدار تلفزيون بالرخام، وإضاءة مخفية، وطاولة وسط. بنيت الموديل في 3ds Max، وضبطت الإضاءة والمواد، وأخرجت الصورة بـ V-Ray في نسختين: نهارية وليلية.",
-        {
-          "v": "فقرة الوصف — تنتظر نصك: المقاس، والمواد المستخدمة، والعميل.",
-          "ph": true
-        }
-      ],
-      "facts": [
-        {
-          "k": "النوع",
-          "v": "داخلي · سكن خاص"
-        },
-        {
-          "k": "النطاق",
-          "v": "موديل وإخراج"
-        },
-        {
-          "k": "البرامج",
-          "v": "3ds Max · V-Ray 7"
-        },
-        {
-          "k": "السنة",
-          "v": {
-            "v": "2025",
-            "ph": true
-          }
-        }
-      ],
-      "drawings": [
-        {
-          "kind": "إخراج",
-          "caption": "الإخراج الليلي",
-          "image": null
-        },
-        {
-          "kind": "إخراج",
-          "caption": "تفصيلة الجدار",
-          "image": null
-        }
-      ],
-      "video": null,
-      "images": []
+    "en": "Project name",
+    "kind": "Type",
+    "year": "—",
+    "summary": null,
+    "body": [
+     "Description — waiting for your text."
+    ],
+    "facts": [],
+    "drawings": [],
+    "video": null
+   },
+   {
+    "slug": "project-4",
+    "ar": {
+     "v": "اسم المشروع",
+     "ph": true
     },
-    {
-      "slug": "project-3",
-      "ar": {
-        "v": "اسم المشروع",
-        "ph": true
-      },
-      "en": {
-        "v": "Project name",
-        "ph": true
-      },
-      "kind": {
-        "v": "النوع",
-        "ph": true
-      },
-      "year": {
-        "v": "—",
-        "ph": true
-      },
-      "hero": null,
-      "summary": null,
-      "body": [
-        {
-          "v": "الوصف — ينتظر نصك.",
-          "ph": true
-        }
-      ],
-      "facts": [],
-      "drawings": [],
-      "video": null,
-      "images": []
-    },
-    {
-      "slug": "project-4",
-      "ar": {
-        "v": "اسم المشروع",
-        "ph": true
-      },
-      "en": {
-        "v": "Project name",
-        "ph": true
-      },
-      "kind": {
-        "v": "النوع",
-        "ph": true
-      },
-      "year": {
-        "v": "—",
-        "ph": true
-      },
-      "hero": null,
-      "summary": null,
-      "body": [
-        {
-          "v": "الوصف — ينتظر نصك.",
-          "ph": true
-        }
-      ],
-      "facts": [],
-      "drawings": [],
-      "video": null,
-      "images": []
-    },
-    {
-      "slug": "project-5",
-      "ar": {
-        "v": "اسم المشروع",
-        "ph": true
-      },
-      "en": {
-        "v": "Project name",
-        "ph": true
-      },
-      "kind": {
-        "v": "النوع",
-        "ph": true
-      },
-      "year": {
-        "v": "—",
-        "ph": true
-      },
-      "hero": null,
-      "summary": null,
-      "body": [
-        {
-          "v": "الوصف — ينتظر نصك.",
-          "ph": true
-        }
-      ],
-      "facts": [],
-      "drawings": [],
-      "video": null,
-      "images": []
-    }
+    "en": "Project name",
+    "kind": "Type",
+    "year": "—",
+    "summary": null,
+    "body": [
+     "Description — waiting for your text."
+    ],
+    "facts": [],
+    "drawings": [],
+    "video": null
+   },
+   {
+    "slug": "project-5",
+    "ar": "Project name",
+    "en": "Project name",
+    "kind": "Type",
+    "year": "—",
+    "summary": null,
+    "body": [
+     "Description — waiting for your text."
+    ],
+    "facts": [],
+    "drawings": [],
+    "video": null
+   }
   ],
   "certs": [
-    {
-      "title": "شهادة BIM — Revit",
-      "issuer": {
-        "v": "الجهة",
-        "ph": true
-      },
-      "year": {
-        "v": "2025",
-        "ph": true
-      },
-      "image": "assets/cert/cert-0-aiknm.jpg"
-    },
-    {
-      "title": "شهادة التخرج",
-      "issuer": {
-        "v": "الجهة",
-        "ph": true
-      },
-      "year": {
-        "v": "2022",
-        "ph": true
-      },
-      "image": null
-    },
-    {
-      "title": {
-        "v": "اسم الشهادة",
-        "ph": true
-      },
-      "issuer": {
-        "v": "الجهة",
-        "ph": true
-      },
-      "year": {
-        "v": "—",
-        "ph": true
-      },
-      "image": null
-    }
+   {
+    "title": "BIM certificate — Revit",
+    "issuer": "Institution",
+    "year": "2025",
+    "image": null
+   },
+   {
+    "title": "Graduation certificate",
+    "issuer": "Institution",
+    "year": "2022",
+    "image": null
+   },
+   {
+    "title": "Certificate name",
+    "issuer": "Institution",
+    "year": "—",
+    "image": null
+   }
   ],
   "links": [
-    {
-      "id": "instagram",
-      "name": "Instagram",
-      "handle": "@ahmedredaza",
-      "icon": "instagram",
-      "url": "https://www.instagram.com/ahmedredaza/"
-    },
-    {
-      "id": "threads",
-      "name": "Threads",
-      "handle": "@ahmedredaza",
-      "icon": "threads",
-      "url": "https://www.threads.com/@ahmedredaza"
-    },
-    {
-      "id": "whatsapp",
-      "name": "WhatsApp",
-      "handle": "01148200023",
-      "icon": "whatsapp",
-      "url": "https://wa.me/201148200023"
-    },
-    {
-      "id": "telegram",
-      "name": "Telegram",
-      "handle": "@ahmedredazar",
-      "icon": "telegram",
-      "url": "https://t.me/ahmedredazar"
-    },
-    {
-      "id": "behance",
-      "name": "Behance",
-      "handle": "ahmedelzarkawy",
-      "icon": "behance",
-      "url": "https://www.behance.net/ahmedelzarkawy"
-    },
-    {
-      "id": "bluesky",
-      "name": "Bluesky",
-      "handle": "@ahmedredazar.bsky.social",
-      "icon": "bluesky",
-      "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
-    },
-    {
-      "id": "linkedin",
-      "name": "LinkedIn",
-      "handle": "ahmed-reda-18a0151b4",
-      "icon": "linkedin",
-      "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
-    },
-    {
-      "id": "snapchat",
-      "name": "Snapchat",
-      "handle": "ahmedreda.zar",
-      "icon": "snapchat",
-      "url": "https://www.snapchat.com/add/ahmedreda.zar"
-    },
-    {
-      "id": "email",
-      "name": "البريد",
-      "handle": "ahmedredazark@gmail.com",
-      "icon": "gmail",
-      "url": "mailto:ahmedredazark@gmail.com"
-    }
-  ],
-  "en": {
-    "site": {
-      "name_ar": "Ahmed Reda",
-      "title_ar": "Architect",
-      "name_en": "Ahmed Reda",
-      "role_en": "Architect",
-      "hero_note_ar": "I take a project from the first idea to the drawing sheet: site planning, plans and elevations, then a 3D model, lighting and a final render.",
-      "avail_ar": "Available for freelance work: modelling, drafting and rendering.",
-      "city_ar": "Dakahlia, Egypt",
-      "email": "ahmedredazark@gmail.com",
-      "portrait": "assets/img/portrait-2.jpg",
-      "portrait_name_ar": "Ahmed Reda — Architect",
-      "bg": null
-    },
-    "sections": [
-      {
-        "id": "about",
-        "title": "About",
-        "kind": "text",
-        "body": [
-          "I work on a project from idea to sheet: site planning, plans and elevations, then a 3D model with lighting and a final render. What matters to me is that the project comes out drawn precisely and presented clearly.",
-          "I use Revit for drafting and documentation, 3ds Max with V-Ray for lighting and rendering, and AI to refine the final image."
-        ]
-      },
-      {
-        "id": "education",
-        "title": "Education",
-        "kind": "items",
-        "items": [
-          {
-            "name": "Higher Institute of Engineering — Department of Architecture",
-            "when": "2022 — 2027",
-            "note": "Coursework: project management, construction, architectural design."
-          }
-        ]
-      },
-      {
-        "id": "services",
-        "title": "Services",
-        "kind": "items",
-        "items": [
-          {
-            "name": "Revit modelling",
-            "when": "From drawings",
-            "note": "RVT model and print-ready PDF sheets."
-          },
-          {
-            "name": "Plans, elevations, sections",
-            "when": "Architectural drafting",
-            "note": "From a sketch or from scratch."
-          },
-          {
-            "name": "Interior and exterior rendering",
-            "when": "3ds Max and V-Ray",
-            "note": "Daylight, plus a night version."
-          }
-        ]
-      },
-      {
-        "id": "certs",
-        "title": "Certificates",
-        "kind": "certs"
-      },
-      {
-        "id": "tools",
-        "title": "Software",
-        "kind": "pairs",
-        "items": [
-          {
-            "k": "Revit",
-            "v": "Modelling and sheets"
-          },
-          {
-            "k": "3ds Max + V-Ray 7",
-            "v": "Model, light, render"
-          },
-          {
-            "k": "AI-assisted rendering",
-            "v": "Colour and light refinement"
-          },
-          {
-            "k": "AutoCAD",
-            "v": "Plans and sections"
-          },
-          {
-            "k": "Photoshop",
-            "v": "Image finishing"
-          }
-        ]
-      },
-      {
-        "id": "langs",
-        "title": "Languages",
-        "kind": "pairs",
-        "items": [
-          {
-            "k": "Arabic",
-            "v": "Native"
-          },
-          {
-            "k": "English",
-            "v": "Good"
-          }
-        ]
-      },
-      {
-        "id": "contact",
-        "title": "Contact",
-        "kind": "contact"
-      }
-    ],
-    "projects": [
-      {
-        "slug": "crafts-complex",
-        "ar": "Crafts complex",
-        "en": "Crafts complex",
-        "kind": "University project · Planning and rendering",
-        "year": "2025",
-        "summary": "A complex of craft workshops and exhibition halls on a 100 × 200 m site.",
-        "body": [
-          "A university project on a 100 × 200 m site, programmed as craft workshops and exhibition halls. I started with the site plan: workshops arranged around a central exhibition court, then the plans and elevations, and finally set out the sheet in Revit.",
-          "Detailed description — waiting for your text: the design decision, the materials, and the strength you want to bring forward."
-        ],
-        "facts": [
-          {
-            "k": "Type",
-            "v": "University project"
-          },
-          {
-            "k": "Site",
-            "v": "100 × 200 m"
-          },
-          {
-            "k": "Programme",
-            "v": "Workshops and exhibition halls"
-          },
-          {
-            "k": "Software",
-            "v": "Revit"
-          },
-          {
-            "k": "Year",
-            "v": "2025"
-          }
-        ],
-        "drawings": [
-          {
-            "t": "Site analysis",
-            "kind": ""
-          },
-          {
-            "t": "Plan",
-            "kind": ""
-          },
-          {
-            "t": "Elevation",
-            "kind": ""
-          }
-        ],
-        "video": null
-      },
-      {
-        "slug": "living-room",
-        "ar": "Living room",
-        "en": "Living room",
-        "kind": "Interior design · Model and render",
-        "year": "2025",
-        "summary": "An interior model of a living room, rendered in V-Ray in day and night versions.",
-        "body": [
-          "A living room in a private home: marble television wall, concealed lighting, a centre table. I built the model in 3ds Max, set the lighting and materials, and rendered it in V-Ray in two versions, day and night.",
-          "Description — waiting for your text: the size, the materials used, and the client."
-        ],
-        "facts": [
-          {
-            "k": "Type",
-            "v": "Interior · private home"
-          },
-          {
-            "k": "Scope",
-            "v": "Model and render"
-          },
-          {
-            "k": "Software",
-            "v": "3ds Max · V-Ray 7"
-          },
-          {
-            "k": "Year",
-            "v": "2025"
-          }
-        ],
-        "drawings": [
-          {
-            "t": "Render",
-            "kind": ""
-          },
-          {
-            "t": "Render",
-            "kind": ""
-          }
-        ],
-        "video": null
-      },
-      {
-        "slug": "project-3",
-        "ar": {
-          "v": "اسم المشروع",
-          "ph": true
-        },
-        "en": "Project name",
-        "kind": "Type",
-        "year": "—",
-        "summary": null,
-        "body": [
-          "Description — waiting for your text."
-        ],
-        "facts": [],
-        "drawings": [],
-        "video": null
-      },
-      {
-        "slug": "project-4",
-        "ar": {
-          "v": "اسم المشروع",
-          "ph": true
-        },
-        "en": "Project name",
-        "kind": "Type",
-        "year": "—",
-        "summary": null,
-        "body": [
-          "Description — waiting for your text."
-        ],
-        "facts": [],
-        "drawings": [],
-        "video": null
-      },
-      {
-        "slug": "project-5",
-        "ar": "Project name",
-        "en": "Project name",
-        "kind": "Type",
-        "year": "—",
-        "summary": null,
-        "body": [
-          "Description — waiting for your text."
-        ],
-        "facts": [],
-        "drawings": [],
-        "video": null
-      }
-    ],
-    "certs": [
-      {
-        "title": "BIM certificate — Revit",
-        "issuer": "Institution",
-        "year": "2025",
-        "image": null
-      },
-      {
-        "title": "Graduation certificate",
-        "issuer": "Institution",
-        "year": "2022",
-        "image": null
-      },
-      {
-        "title": "Certificate name",
-        "issuer": "Institution",
-        "year": "—",
-        "image": null
-      }
-    ],
-    "links": [
-      {
-        "id": "instagram",
-        "name": "Instagram",
-        "handle": "@ahmedredaza",
-        "icon": "instagram",
-        "url": "https://www.instagram.com/ahmedredaza/"
-      },
-      {
-        "id": "threads",
-        "name": "Threads",
-        "handle": "@ahmedredaza",
-        "icon": "threads",
-        "url": "https://www.threads.com/@ahmedredaza"
-      },
-      {
-        "id": "whatsapp",
-        "name": "WhatsApp",
-        "handle": "01148200023",
-        "icon": "whatsapp",
-        "url": "https://wa.me/201148200023"
-      },
-      {
-        "id": "telegram",
-        "name": "Telegram",
-        "handle": "@ahmedredazar",
-        "icon": "telegram",
-        "url": "https://t.me/ahmedredazar"
-      },
-      {
-        "id": "behance",
-        "name": "Behance",
-        "handle": "ahmedelzarkawy",
-        "icon": "behance",
-        "url": "https://www.behance.net/ahmedelzarkawy"
-      },
-      {
-        "id": "bluesky",
-        "name": "Bluesky",
-        "handle": "@ahmedredazar.bsky.social",
-        "icon": "bluesky",
-        "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
-      },
-      {
-        "id": "linkedin",
-        "name": "LinkedIn",
-        "handle": "ahmed-reda-18a0151b4",
-        "icon": "linkedin",
-        "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
-      },
-      {
-        "id": "snapchat",
-        "name": "Snapchat",
-        "handle": "ahmedreda.zar",
-        "icon": "snapchat",
-        "url": "https://www.snapchat.com/add/ahmedreda.zar"
-      },
-      {
-        "id": "email",
-        "name": "Email",
-        "handle": "ahmedredazark@gmail.com",
-        "icon": "gmail",
-        "url": "mailto:ahmedredazark@gmail.com"
-      }
-    ]
-  }
+   {
+    "id": "instagram",
+    "name": "Instagram",
+    "handle": "@ahmedredaza",
+    "icon": "instagram",
+    "url": "https://www.instagram.com/ahmedredaza/"
+   },
+   {
+    "id": "threads",
+    "name": "Threads",
+    "handle": "@ahmedredaza",
+    "icon": "threads",
+    "url": "https://www.threads.com/@ahmedredaza"
+   },
+   {
+    "id": "whatsapp",
+    "name": "WhatsApp",
+    "handle": "01148200023",
+    "icon": "whatsapp",
+    "url": "https://wa.me/201148200023"
+   },
+   {
+    "id": "telegram",
+    "name": "Telegram",
+    "handle": "@ahmedredazar",
+    "icon": "telegram",
+    "url": "https://t.me/ahmedredazar"
+   },
+   {
+    "id": "behance",
+    "name": "Behance",
+    "handle": "ahmedelzarkawy",
+    "icon": "behance",
+    "url": "https://www.behance.net/ahmedelzarkawy"
+   },
+   {
+    "id": "bluesky",
+    "name": "Bluesky",
+    "handle": "@ahmedredazar.bsky.social",
+    "icon": "bluesky",
+    "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
+   },
+   {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "handle": "ahmed-reda-18a0151b4",
+    "icon": "linkedin",
+    "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
+   },
+   {
+    "id": "snapchat",
+    "name": "Snapchat",
+    "handle": "ahmedreda.zar",
+    "icon": "snapchat",
+    "url": "https://www.snapchat.com/add/ahmedreda.zar"
+   },
+   {
+    "id": "email",
+    "name": "Email",
+    "handle": "ahmedredazark@gmail.com",
+    "icon": "gmail",
+    "url": "mailto:ahmedredazark@gmail.com"
+   }
+  ]
+ }
 }
