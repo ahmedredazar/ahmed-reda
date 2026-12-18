@@ -913,6 +913,8 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
   margin-block: clamp(1.6rem, 4vw, 3.2rem) 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 0.5rem;
 }
 .links-head h1 {
@@ -921,12 +923,6 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
   font-size: var(--step-3);
   margin: 0;
   line-height: 1.2;
-}
-.links-note {
-  margin: 0;
-  color: var(--ink-3);
-  font-size: var(--step--1);
-  max-width: 42ch;
 }
 
 .social-grid {
@@ -994,11 +990,11 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
-  margin-block-start: clamp(1.4rem, 4vw, 2.2rem);
+  margin-block-start: clamp(0.7rem, 2vw, 1.1rem);
 }
 .links-portrait .portrait {
   width: clamp(104px, 30vw, 150px);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   border: 1px solid var(--rule);
   border-radius: 12px;
   overflow: hidden;
@@ -1065,8 +1061,7 @@ body[data-lang="en"] .links-head h1,
 body[data-lang="en"] .portrait-name,
 body[data-lang="en"] .proj-head .lockup .ar,
 body[data-lang="en"] .wall .lockup .ar { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
-body[data-lang="en"] .wall-intro .count,
-body[data-lang="en"] .links-note { font-family: var(--font-body); }
+body[data-lang="en"] .wall-intro .count { font-family: var(--font-body); }
 body[data-lang="en"] .lockup .en,
 body[data-lang="en"] .lockup .lt { font-family: var(--font-body); }
 body[data-lang="en"] h1,

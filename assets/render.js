@@ -10,7 +10,7 @@
   var EN = LANG === 'en';
   var T = EN ? {
     works: 'Work', allLinks: 'All accounts →', workFor: 'For work and enquiries',
-    open: 'Open →', chooseProject: 'Choose a project to open it in full',
+    open: 'Open →',
     imageSlot: 'Image — awaiting file', projectImage: 'Project image — awaiting file',
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
     drawing: 'Drawing — awaiting file', portrait: 'Your portrait — awaiting file',
@@ -19,7 +19,7 @@
     contactTitle: 'Contact', projectsTitle: 'Work'
   } : {
     works: 'الأعمال', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
-    open: 'افتح ←', chooseProject: 'اختر عملًا ليفتح كاملًا',
+    open: 'افتح ←',
     imageSlot: 'صورة — بانتظار الملف', projectImage: 'صورة المشروع — بانتظار الملف',
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
     drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
@@ -288,7 +288,7 @@
   function renderWall(data, app) {
     var intro = el('div', 'wall-intro');
     intro.appendChild(el('h1', null, T.projectsTitle));
-    intro.appendChild(el('span', 'count num', pad(data.projects.length) + ' — ' + (V(data.site.works_note_ar) || T.chooseProject)));
+    intro.appendChild(el('span', 'count num', pad(data.projects.length)));
     app.appendChild(intro);
     app.classList.add('wall-page');
 
@@ -320,7 +320,6 @@
   function renderLinks(data, app) {
     var head = el('div', 'links-head');
     head.appendChild(el('h1', null, T.contactTitle));
-    head.appendChild(el('p', 'links-note', V(data.site.links_note_ar) || 'كل زر يفتح الحساب في نافذة جديدة.'));
     app.appendChild(head);
 
     /* his portrait above the accounts, with the name under it */
