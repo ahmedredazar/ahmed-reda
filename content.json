@@ -152,7 +152,7 @@
         "v": "2025",
         "ph": true
       },
-      "hero": null,
+      "hero": "assets/img/projects/demo-test.jpg",
       "summary": "مجمع للورش الحرفية وقاعات العرض على أرض ١٠٠×٢٠٠ متر.",
       "body": [
         "مشروع جامعي على أرض ١٠٠×٢٠٠ متر، برنامجه ورش حرفية وقاعات عرض. اشتغلت على تخطيط الموقع أولًا: توزيع الورش حول فراغ عرض مركزي، ثم المساقط والواجهات، وأخيرًا أخرجت اللوحة على Revit.",
@@ -213,7 +213,7 @@
         "v": "2025",
         "ph": true
       },
-      "hero": null,
+      "hero": "assets/img/projects/demo-test.jpg",
       "summary": "موديل داخلي لغرفة معيشة، مخرج بـ V-Ray في نسختين نهارية وليلية.",
       "body": [
         "غرفة معيشة في سكن خاص: جدار تلفزيون بالرخام، وإضاءة مخفية، وطاولة وسط. بنيت الموديل في 3ds Max، وضبطت الإضاءة والمواد، وأخرجت الصورة بـ V-Ray في نسختين: نهارية وليلية.",
@@ -274,7 +274,7 @@
         "v": "—",
         "ph": true
       },
-      "hero": null,
+      "hero": "assets/img/projects/demo-test.jpg",
       "summary": null,
       "body": [
         {
@@ -303,7 +303,7 @@
         "v": "—",
         "ph": true
       },
-      "hero": null,
+      "hero": "assets/img/projects/demo-test.jpg",
       "summary": null,
       "body": [
         {
@@ -332,7 +332,7 @@
         "v": "—",
         "ph": true
       },
-      "hero": null,
+      "hero": "assets/img/projects/demo-test.jpg",
       "summary": null,
       "body": [
         {

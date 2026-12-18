@@ -290,21 +290,18 @@
     intro.appendChild(el('h1', null, T.projectsTitle));
     intro.appendChild(el('span', 'count num', pad(data.projects.length) + ' — ' + (V(data.site.works_note_ar) || T.chooseProject)));
     app.appendChild(intro);
+    app.classList.add('wall-page');
 
     var wall = el('div', 'wall');
     wall.id = 'wall';
     data.projects.forEach(function (p, i) {
       var a = el('a', 'plate');
       a.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
-      /* the name is set above the image, the image below it */
-      var meta = el('div', 'plate-meta');
-      meta.appendChild(lockup(p.ar, p.en));
-      meta.appendChild(el('span', 'idx num', pad(i + 1) + ' / ' + pad(data.projects.length)));
-      a.appendChild(meta);
+      /* the wall carries the image alone; the name belongs to the project page */
+      a.setAttribute('aria-label', V(p.ar));
       var shot = frame(p.hero, T.projectImage, 'frame', V(p.ar));
       a.appendChild(shot);
-      var veil = el('div', 'veil');
-      shot.appendChild(veil);
+      a.appendChild(el('div', 'veil'));
       wall.appendChild(a);
     });
     app.appendChild(wall);
