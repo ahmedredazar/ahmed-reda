@@ -43,7 +43,7 @@
   .btn.ghost:hover { border-color: var(--ink); }
   .btn.danger { background: transparent; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
   .btn:disabled { opacity: 0.5; cursor: default; }
-  .status { font-size: var(--step--1); color: var(--ink-3); }
+  .status { transition: opacity .35s ease; font-size: var(--step--1); color: var(--ink-3); }
   .status.ok { color: #2f6b3a; }
   .status.err { color: var(--accent); }
   .status.warn { color: #8a5a00; }
@@ -1463,7 +1463,12 @@
     currentUser = null;
     closeEditor();
     var st = document.getElementById('sb-status');
-    if (st) { st.className = 'status'; st.textContent = 'خرجت.'; }
+    if (st) {
+      st.className = 'status';
+      st.textContent = 'خرجت.';
+      clearTimeout(window.__outTimer);
+      window.__outTimer = setTimeout(function () { st.textContent = ''; }, 2500);
+    }
     var ls = document.getElementById('lock-status');
     if (ls) ls.textContent = '';
     document.getElementById('sb-pass').value = '';
