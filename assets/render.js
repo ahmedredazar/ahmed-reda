@@ -487,10 +487,6 @@
     app.appendChild(foot);
   }
 
-  /* a temporary hook so a scratch page can render test data */
-  window.__renderProject = renderProject;
-  window.__renderImage = renderImage;
-
   /* ---- run ---------------------------------------------------------------- */
 
   /* the database is the source of truth; the file in the repo is the safety
