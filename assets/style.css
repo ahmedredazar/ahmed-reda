@@ -187,8 +187,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border: 1px solid var(--rule);
   z-index: 2;
 }
-.slot::before { inset-block-start: 10px; inset-inline-start: 10px; border-width: 1px 0 0 1px; }
-.slot::after { inset-block-end: 10px; inset-inline-end: 10px; border-width: 0 1px 1px 0; }
+.slot::before {
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  border-width: 0;
+  border-block-start-width: 1px;
+  border-inline-start-width: 1px;
+}
+.slot::after {
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  border-width: 0;
+  border-block-end-width: 1px;
+  border-inline-end-width: 1px;
+}
 
 .slot .slot-label {
   position: absolute;
