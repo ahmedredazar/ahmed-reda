@@ -306,6 +306,19 @@
     });
     app.appendChild(wall);
 
+    /* the video comes last: under the hero and every extra image */
+    if (V(p.video)) {
+      var vfig = el('figure', 'proj-video');
+      var vid = el('video');
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = 'metadata';
+      if (V(p.hero)) vid.poster = V(p.hero);
+      vid.src = V(p.video);
+      vfig.appendChild(vid);
+      app.appendChild(vfig);
+    }
+
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
     var lf = el('span', 'latin');
@@ -430,19 +443,6 @@
         grid.appendChild(a);
       });
       app.appendChild(grid);
-    }
-
-    /* the video comes last: under the hero and every extra image */
-    if (V(p.video)) {
-      var vfig = el('figure', 'proj-video');
-      var vid = el('video');
-      vid.controls = true;
-      vid.playsInline = true;
-      vid.preload = 'metadata';
-      if (V(p.hero)) vid.poster = V(p.hero);
-      vid.src = V(p.video);
-      vfig.appendChild(vid);
-      app.appendChild(vfig);
     }
 
     if ((p.body && p.body.length) || (p.facts && p.facts.length)) {
