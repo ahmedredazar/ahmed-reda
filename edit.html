@@ -1521,6 +1521,23 @@
     });
   });
 
+  /* every failure gets one plain sentence; nothing raw ever reaches the page */
+  function plainError(res) {
+    var raw = String((res && res.message) || '');
+    var body = {};
+    if (raw.charAt(0) === '{') { try { body = JSON.parse(raw); } catch (e) { body = {}; } }
+    var code = (res && res.code) || body.code || 0;
+    var errCode = body.error_code || (res && res.error_code) || '';
+    var msg = String(body.msg || body.error_description || body.message || raw);
+    if (code === 429 || /rate_limit|rate limit|too many/i.test(errCode + ' ' + msg)) {
+      if (/email/i.test(errCode + ' ' + msg)) return 'الإيميلات محدودة مرتين في الساعة. جرب بعد شوية.';
+      return 'محاولات كتير، استنى دقيقة وجرب تاني.';
+    }
+    if (/invalid_grant|invalid login|Invalid login credentials/i.test(errCode + ' ' + msg)) return 'الإيميل أو كلمة السر غلط.';
+    if (/failed to fetch|networkerror|network error|load failed/i.test(msg)) return 'مش قادر أوصل، اتأكد من النت وجرب تاني.';
+    return 'حصلت مشكلة، جرب تاني.';
+  }
+
   /* password: the main way in — no email, no wait */
   var sbGo = document.getElementById('sb-go');
   if (sbGo) sbGo.addEventListener('click', function () {
@@ -1533,7 +1550,7 @@
     window.SB.signInPassword(email, pw).then(function (res) {
       if (!res.ok) {
         st.className = 'status err';
-        st.textContent = /invalid|grant/i.test(res.message) ? 'الإيميل أو كلمة السر مش مظبوطة.' : 'تعذّر الدخول: ' + res.message;
+        st.textContent = plainError(res);
         return;
       }
       window.SB.currentUser().then(function (u) {
@@ -1570,7 +1587,7 @@
     if (a !== b) { st.className = 'status err'; st.textContent = 'الكلمتين مش زي بعض.'; return; }
     st.className = 'status busy'; st.textContent = 'بحفظ…';
     window.SB.updatePassword(email, a).then(function (res) {
-      if (!res.ok) { st.className = 'status err'; st.textContent = 'تعذّر الحفظ: ' + res.message; return; }
+      if (!res.ok) { st.className = 'status err'; st.textContent = plainError(res); return; }
       st.className = 'status ok';
       st.textContent = 'اتحفظت. تدخل بيها من المرة الجاية — الإيميل ' + email + '.';
       document.getElementById('pw-new').value = '';
@@ -1639,7 +1656,7 @@
         st.className = 'status ok';
         tickSendButton();
       } else {
-        st.textContent = 'تعذّر إرسال اللينك: ' + res.message; st.className = 'status err';
+        st.textContent = plainError(res); st.className = 'status err';
       }
     });
   });
