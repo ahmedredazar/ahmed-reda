@@ -1246,3 +1246,33 @@ body.has-bg .card,
 body.has-bg .lock,
 body.has-bg .proj-body,
 body.has-bg .wall figure { background-color: var(--paper); }
+
+/* ==========================================================================
+   SIGNATURE — his own hand, set once at the end of the sheet and once on the
+   foot of the wall. Ink only, no frame, no caption: a signature, not a logo.
+   ========================================================================== */
+.signature-block {
+  display: flex;
+  justify-content: flex-start;
+  padding-block: clamp(1.6rem, 3.6vw, 2.6rem) 0;
+}
+.signature-block .signature {
+  width: clamp(8.5rem, 15vw, 12rem);
+  height: auto;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+.wall-foot .signature-line {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+.wall-foot .signature-line .signature {
+  width: clamp(5.5rem, 10vw, 7.5rem);
+  height: auto;
+  opacity: 0.72;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 640px) {
+  .signature-block .signature { width: 8rem; }
+}
