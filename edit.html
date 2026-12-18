@@ -1562,6 +1562,18 @@
           currentUser = user;
           openEditor();
           status('مسجل الدخول كـ ' + user.email + ' — النشر يحفظ في قاعدة البيانات.');
+          /* the database is what the site shows, so it is what the editor edits:
+             loading content.json here would publish its old copy back over
+             anything that only lives in the database (the gallery images) */
+          if (!dirty) {
+            window.SB.content().then(function (db) {
+              if (!db || !db.site || dirty) return;
+              state = db;
+              BASE_STATE = JSON.parse(JSON.stringify(db));
+              renderAll();
+              updateChip('live');
+            });
+          }
           var sb = document.getElementById('sb-status');
           if (sb) sb.textContent = 'مسجل الدخول كـ ' + user.email;
           return;
