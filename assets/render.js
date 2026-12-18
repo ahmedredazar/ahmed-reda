@@ -67,20 +67,22 @@
      a name and a title, not a sentence */
   function identity(site, withMark) {
     var box = el('div', 'identity');
-    /* his own hand, over the name: the mark is set to the name block, never
-       bigger than it, and reads as a signature rather than a logo */
+    /* the name line: his name at the reading edge, his own hand at the far
+       edge of the same line, level with the name and never above or below it */
+    var row = el('span', 'name-line');
+    row.appendChild(field('span', 'name', site.name_ar));
     if (withMark) {
-      var sm = el('span', 'signature-mark');
+      /* signed across the printed name: the mark lies over the name line, in
+         the accent ink, so the name still reads under it */
       var sg = el('img', 'signature');
-      sg.src = 'assets/signature.svg';
+      sg.src = 'assets/signature-accent.svg';
       sg.alt = '';
       sg.width = 1074;
       sg.height = 467;
       sg.decoding = 'async';
-      sm.appendChild(sg);
-      box.appendChild(sm);
+      row.appendChild(sg);
     }
-    box.appendChild(field('span', 'name', site.name_ar));
+    box.appendChild(row);
     var line = el('span', 'titleline');
     line.appendChild(field('span', 'title', site.title_ar));
     line.appendChild(el('span', 'bar'));
