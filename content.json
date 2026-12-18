@@ -195,7 +195,8 @@
           "image": null
         }
       ],
-      "video": null
+      "video": null,
+      "images": []
     },
     {
       "slug": "living-room",
@@ -248,7 +249,8 @@
           "image": null
         }
       ],
-      "video": null
+      "video": null,
+      "images": []
     },
     {
       "slug": "project-3",
@@ -278,7 +280,8 @@
       ],
       "facts": [],
       "drawings": [],
-      "video": null
+      "video": null,
+      "images": []
     },
     {
       "slug": "project-4",
@@ -308,7 +311,8 @@
       ],
       "facts": [],
       "drawings": [],
-      "video": null
+      "video": null,
+      "images": []
     },
     {
       "slug": "project-5",
@@ -338,7 +342,8 @@
       ],
       "facts": [],
       "drawings": [],
-      "video": null
+      "video": null,
+      "images": []
     }
   ],
   "certs": [

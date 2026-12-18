@@ -6,7 +6,7 @@
 <title>صفحة النشر — أحمد رضا</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=d96c4b98">
+<link rel="stylesheet" href="assets/style.css?v=eff96427">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -161,6 +161,12 @@
   .imgrow .prev img { width: 100%; height: 100%; object-fit: cover; }
   .imgrow .prev.tall { aspect-ratio: 3/4; width: 5rem; }
   .imgrow input[type=file] { font-size: 0.78rem; max-width: 15rem; }
+  .gbox { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .8rem; margin-block: .4rem 1.2rem; }
+  .gcell { border: 1px solid var(--rule); border-radius: 6px; padding: .6rem; background: var(--paper-2); }
+  .gcell .prev { aspect-ratio: 4 / 3; overflow: clip; background: color-mix(in srgb, var(--paper-2) 80%, var(--rule)); border-radius: 4px; display: grid; place-items: center; margin-block-end: .5rem; }
+  .gcell .prev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gbar { display: flex; gap: .35rem; margin-block-start: .4rem; }
+  .gbar .btn { padding: .3rem .6rem; font-size: .8rem; }
 
   .token { display: grid; gap: 0.4rem; grid-template-columns: minmax(0,1fr) auto auto; align-items: end; }
   @media (max-width: 760px) { .token { grid-template-columns: minmax(0,1fr); } }
@@ -352,7 +358,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=0e700562"></script>
+<script src="assets/db.js?v=10a8a4d4"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -368,6 +374,7 @@
   var EDIT_LANG = 'ar';
   function R() { return (EDIT_LANG === 'en' && state && state.en) ? state.en : state; }
   var pendingImages = {}; // key -> {b64, ext}
+  var galleryPending = {}; // slug -> [ {b64, ext} | null ] parallel to p.images
   var BASE_SHA = null;    // sha of content.json when this page loaded it
   var BASE_STATE = null;  // the content this page loaded, untouched
   var currentUser = null; // the signed-in database account, when there is one
@@ -835,6 +842,103 @@
       card.appendChild(g);
 
       card.appendChild(imageRow('الصورة الرئيسية', 'project:' + p.slug + ':hero', p.hero, false));
+
+      /* extra images: any number, ordered, each opens its own page */
+      var gh = el('div', 'f');
+      gh.appendChild(el('label', null, 'صور إضافية (كل صورة بتفتح لوحدها)'));
+      card.appendChild(gh);
+      var gBox = el('div', 'gbox');
+      var gPending = {};                     /* index -> {b64, ext}, per project */
+      function galPend() { galleryPending[p.slug] = galleryPending[p.slug] || []; return galleryPending[p.slug]; }
+      function drawGallery() {
+        gBox.innerHTML = '';
+        var pend = galPend();
+        (p.images || []).forEach(function (src, i) {
+          var wrap = el('div', 'gcell');
+          var prev = el('div', 'prev');
+          var img = el('img');
+          img.alt = '';
+          if (pend[i]) img.src = 'data:image/' + (pend[i].ext === 'png' ? 'png' : 'jpeg') + ';base64,' + pend[i].b64;
+          else if (src) img.src = src;
+          else img.style.display = 'none';
+          prev.appendChild(img);
+          wrap.appendChild(prev);
+
+          var lab = el('div', 'f');
+          lab.appendChild(el('label', null, 'صورة ' + (i + 1)));
+          var file = el('input');
+          file.type = 'file';
+          file.accept = 'image/*';
+          file.addEventListener('change', function () {
+            var f = file.files && file.files[0];
+            if (!f) return;
+            downscale(f).then(function (out) {
+              galPend()[i] = out;
+              p.images[i] = null;
+              img.src = 'data:image/' + (out.ext === 'png' ? 'png' : 'jpeg') + ';base64,' + out.b64;
+              img.style.display = '';
+              status('صورة جاهزة للنشر — اضغط «نشر».');
+            }).catch(function () { status('تعذّر قراءة الصورة.', 'err'); });
+          });
+          lab.appendChild(file);
+          wrap.appendChild(lab);
+
+          var bar = el('div', 'gbar');
+          function mover(dir) {
+            var b = el('button', 'btn ghost', dir < 0 ? '↑' : '↓');
+            b.type = 'button';
+            b.addEventListener('click', function () {
+              var to = i + dir;
+              if (to < 0 || to >= p.images.length) return;
+              var arr = p.images, pe = galPend();
+              var t = arr[i]; arr[i] = arr[to]; arr[to] = t;
+              var q = pe[i]; pe[i] = pe[to]; pe[to] = q;
+              drawGallery();
+            });
+            return b;
+          }
+          var del = el('button', 'btn danger', 'حذف');
+          del.type = 'button';
+          del.addEventListener('click', function () {
+            p.images.splice(i, 1);
+            galPend().splice(i, 1);
+            drawGallery();
+          });
+          bar.appendChild(mover(-1));
+          bar.appendChild(mover(1));
+          bar.appendChild(del);
+          wrap.appendChild(bar);
+          gBox.appendChild(wrap);
+        });
+
+        var addBtn = el('button', 'btn ghost', 'إضافة صور');
+        addBtn.type = 'button';
+        var multi = el('input');
+        multi.type = 'file';
+        multi.accept = 'image/*';
+        multi.multiple = true;
+        multi.style.display = 'none';
+        addBtn.addEventListener('click', function () { multi.click(); });
+        multi.addEventListener('change', function () {
+          var files = Array.prototype.slice.call(multi.files || []);
+          if (!files.length) return;
+          var done = 0;
+          files.forEach(function (f) {
+            downscale(f).then(function (out) {
+              p.images = p.images || [];
+              p.images.push(null);
+              galPend()[p.images.length - 1] = out;
+              done++;
+              if (done === files.length) { drawGallery(); status(done + ' صور جاهزة للنشر — اضغط «نشر».'); }
+            }).catch(function () { done++; if (done === files.length) drawGallery(); });
+          });
+        });
+        gBox.appendChild(addBtn);
+        gBox.appendChild(multi);
+      }
+      p.images = p.images || [];
+      drawGallery();
+      card.appendChild(gBox);
       card.appendChild(videoRow('فيديو المشروع (اختياري)', 'project:' + p.slug + ':video', p.video || null));
       card.appendChild(field('سطر الوصف القصير', p, 'summary'));
       card.appendChild(paragraphs('الوصف', p, 'body'));
@@ -1206,6 +1310,26 @@
       var url = await window.SB.upload(bucket, path, b64ToBlob(item.b64, type), type);
       setPath(key, url);
       delete pendingImages[key];
+    }
+
+    /* the gallery: every new image goes to site-media under projects/<slug>/ */
+    var slugs = Object.keys(galleryPending);
+    for (var gi = 0; gi < slugs.length; gi++) {
+      var proj = state.projects.filter(function (x) { return x.slug === slugs[gi]; })[0];
+      var arr = galleryPending[slugs[gi]] || [];
+      if (!proj) continue;
+      for (var k = 0; k < arr.length; k++) {
+        if (!arr[k]) continue;
+        var it = arr[k];
+        var st2 = Date.now().toString(36).slice(-5);
+        var path2 = 'projects/' + slugs[gi] + '/img-' + (k + 1) + '-' + st2 + '.' + (it.ext || 'jpg');
+        var t2 = it.ext === 'png' ? 'image/png' : 'image/jpeg';
+        status('برفع صورة ' + (k + 1) + ' من ' + arr.length + '…', 'busy');
+        var url2 = await window.SB.upload('site-media', path2, b64ToBlob(it.b64, t2), t2);
+        proj.images = proj.images || [];
+        proj.images[k] = url2;
+        arr[k] = null;
+      }
     }
 
     status('بحفظ المشاريع…', 'busy');

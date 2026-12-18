@@ -1142,3 +1142,42 @@ body[data-lang="en"] .portrait-name { font-weight: 600; }
 body.theme-b .lang { border-color: #3a3633; color: var(--ink-2); }
 body.theme-b .lang:hover { border-color: #d8734f; color: #d8734f; background: transparent; }
 @media print { .lang { display: none; } }
+
+
+/* ==========================================================================
+   Project gallery — one cell per extra image, each one a page of its own
+   ========================================================================== */
+
+.proj-gal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(0.7rem, 1.6vw, 1.1rem);
+  padding-block: clamp(1.2rem, 3vw, 2rem);
+  border-top: 1px solid var(--rule);
+}
+
+.proj-gal .gal-cell { display: block; overflow: clip; border-radius: 2px; }
+
+.proj-gal figure { margin: 0; }
+
+.proj-gal .frame {
+  aspect-ratio: 4 / 3;
+  background: var(--paper-2);
+}
+
+.proj-gal .frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.proj-gal .gal-cell:hover .frame img,
+.proj-gal .gal-cell:focus-visible .frame img { transform: scale(1.03); }
+
+.proj-figure.img-page img { width: 100%; height: auto; display: block; }
+
+@media (max-width: 640px) {
+  .proj-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

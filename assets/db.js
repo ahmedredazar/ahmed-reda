@@ -38,6 +38,7 @@ window.SB = (function () {
       body: r.body || [],
       facts: r.facts || [],
       drawings: r.drawings || [],
+      images: r.images || [],
       hero: r.hero_url || null,
       video: r.video_url || null,
       sort_order: r.sort_order
@@ -189,6 +190,7 @@ window.SB = (function () {
         body: p.body || [],
         facts: p.facts || [],
         drawings: p.drawings || [],
+        images: (p.images || []).filter(Boolean),
         hero_url: p.hero || null,
         video_url: p.video || null,
         sort_order: i,
@@ -206,6 +208,13 @@ window.SB = (function () {
       if (r.ok) return true;
       return r.text().then(function (t) {
         /* the table may not have a video column yet: save the rest, and say so */
+        if (r.status === 400 && t.indexOf('images') >= 0 && t.indexOf('video_url') < 0) {
+          var noImg = rows.map(function (row) { var c = {}; Object.keys(row).forEach(function (k) { if (k !== 'images') c[k] = row[k]; }); return c; });
+          return post(noImg).then(function (ri) {
+            if (!ri.ok) return ri.text().then(function (ti) { throw new Error('حفظ المشاريع: ' + ri.status + ' ' + ti.slice(0, 160)); });
+            return true;
+          });
+        }
         if (r.status === 400 && t.indexOf('video_url') >= 0) {
           var stripped = rows.map(function (row) { var c = {}; Object.keys(row).forEach(function (k) { if (k !== 'video_url') c[k] = row[k]; }); return c; });
           return post(stripped).then(function (r2) {

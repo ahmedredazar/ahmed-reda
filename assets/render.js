@@ -358,6 +358,38 @@
     app.appendChild(foot);
   }
 
+  /* ---- one image, on its own page ---------------------------------------- */
+
+  function renderImage(data, app) {
+    var q = new URLSearchParams(location.search);
+    var slug = q.get('p');
+    var idx = parseInt(q.get('i') || '0', 10) || 0;
+    var p = data.projects.filter(function (x) { return x.slug === slug; })[0];
+    var list = p ? (p.images || []).filter(Boolean) : [];
+    if (!p || !list[idx]) {
+      app.appendChild(el('p', null, T.noProject));
+      return;
+    }
+    document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
+    var head = el('div', 'proj-head');
+    var back = el('a', 'back', T.backProject);
+    back.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
+    head.appendChild(back);
+    app.appendChild(head);
+    var fig = el('figure', 'proj-figure img-page');
+    var img = el('img');
+    img.src = list[idx];
+    img.alt = V(p.ar);
+    fig.appendChild(img);
+    app.appendChild(fig);
+    var foot = el('footer', 'wall-foot');
+    foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    var next = el('a', null, T.backProject);
+    next.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
+    foot.appendChild(next);
+    app.appendChild(foot);
+  }
+
   /* ---- one project -------------------------------------------------------- */
 
   function renderProject(data, app) {
@@ -396,6 +428,21 @@
       vid.src = V(p.video);
       vfig.appendChild(vid);
       app.appendChild(vfig);
+    }
+
+    /* extra images: one cell each, and each cell opens its own page */
+    var shots = (p.images || []).filter(Boolean);
+    if (shots.length) {
+      var grid = el('div', 'proj-gal');
+      shots.forEach(function (src, i) {
+        var a = el('a', 'gal-cell');
+        a.href = page('image.html') + '?p=' + encodeURIComponent(p.slug) + '&i=' + i;
+        var f = el('figure');
+        f.appendChild(frame(src, T.projectImage, 'frame', ''));
+        a.appendChild(f);
+        grid.appendChild(a);
+      });
+      app.appendChild(grid);
     }
 
     if ((p.body && p.body.length) || (p.facts && p.facts.length)) {
@@ -476,6 +523,7 @@
       } else if (view === 'wall') renderWall(data, app);
       else if (view === 'links') renderLinks(data, app);
       else if (view === 'project') renderProject(data, app);
+      else if (view === 'image') renderImage(data, app);
 
       document.dispatchEvent(new CustomEvent('content-ready'));
     })
