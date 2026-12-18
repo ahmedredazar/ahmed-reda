@@ -47,6 +47,9 @@
   .status.ok { color: #2f6b3a; }
   .status.err { color: var(--accent); }
   .status.warn { color: #8a5a00; }
+  .signin { margin-block: 1rem 1.4rem; padding-block-end: 1.2rem; border-bottom: 1px solid var(--rule); }
+  .row-inline { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .row-inline input { flex: 1 1 16rem; padding: .6rem .7rem; border: 1px solid var(--rule); border-radius: 8px; font: inherit; background: var(--paper); }
   .status a { color: inherit; text-decoration: underline; margin-inline-start: .4rem; }
   .status.busy::after {
     content: '';
@@ -178,6 +181,16 @@
        present, the editor stays closed. -->
   <section class="lock" id="lock">
     <h1>الدخول للنشر</h1>
+    <div class="signin">
+      <p class="how"><b>الدخول بالإيميل:</b> اكتب إيميلك، هيوصلك لينك، افتحه وهترجع هنا مسجل الدخول.
+        بعد كده النشر يشتغل من غير أي توكن.</p>
+      <div class="row-inline">
+        <input type="email" id="sb-email" dir="ltr" placeholder="you@example.com" autocomplete="email">
+        <button class="btn" id="sb-send" type="button">أرسل لي لينك الدخول</button>
+      </div>
+      <p class="status" id="sb-status"></p>
+    </div>
+
     <p class="lock-lede">
       صفحة النشر مفتوحة لأي زائر، لكن لا شيء يُنشر منها بدون توكن GitHub الخاص بك.
       التوكن يُخزَّن في هذا المتصفح وحده، ولا يُرسل إلا إلى <span dir="ltr">api.github.com</span>.
@@ -268,6 +281,7 @@
   </div>
 </main>
 
+<script src="assets/db.js?v=46670c55"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -285,6 +299,7 @@
   var pendingImages = {}; // key -> {b64, ext}
   var BASE_SHA = null;    // sha of content.json when this page loaded it
   var BASE_STATE = null;  // the content this page loaded, untouched
+  var currentUser = null; // the signed-in database account, when there is one
   var lastCommit = null;  // {sha, url} of the last successful publish
   var statusEl = document.getElementById('status');
 
@@ -989,12 +1004,77 @@
     });
   }
 
+  function b64ToBlob(b64, type) {
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: type || 'application/octet-stream' });
+  }
+
+  /* publish through the database account: files to storage, rows to Postgres */
+  async function publishToDb() {
+    var keys = Object.keys(pendingImages);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      var item = pendingImages[key];
+      var parts = key.split(':');
+      status('برفع ملف ' + (i + 1) + ' من ' + keys.length + '…', 'busy');
+      var stamp = Date.now().toString(36).slice(-5);
+      var path, bucket, type;
+      if (parts[0] === 'project' && parts[2] === 'video') {
+        bucket = 'site-video';
+        path = parts[1] + '/clip-' + stamp + '.' + (item.ext || 'mp4');
+        type = 'video/mp4';
+      } else if (parts[0] === 'project') {
+        bucket = 'site-media';
+        path = 'projects/' + parts[1] + '/' + parts[2] + '-' + stamp + '.' + (item.ext || 'jpg');
+        type = item.ext === 'png' ? 'image/png' : 'image/jpeg';
+      } else {
+        bucket = 'site-media';
+        path = 'certificates/cert-' + parts[1] + '-' + stamp + '.' + (item.ext || 'jpg');
+        type = item.ext === 'png' ? 'image/png' : 'image/jpeg';
+      }
+      var url = await window.SB.upload(bucket, path, b64ToBlob(item.b64, type), type);
+      setPath(key, url);
+      delete pendingImages[key];
+    }
+
+    status('بحفظ المشاريع…', 'busy');
+    await window.SB.upsertProjects(state.projects);
+    status('بحفظ بيانات السيرة…', 'busy');
+    await window.SB.saveSite(state);
+    lastCommit = null;
+    renderAll();
+
+    status('اتحفظ ✓ — بتأكد إن الموقع بيقرا من القاعدة…', 'ok');
+    var back = null;
+    for (var t = 1; t <= 12; t++) {
+      await sleep(3000);
+      back = await window.SB.content();
+      if (back && back.projects && back.projects.length === state.projects.length) break;
+      back = null;
+    }
+    if (back) status('اتحفظ ✓ والموقع بيقرا النسخة الجديدة دلوقتي. اعمل تحديث للصفحة عشان تشوفها.', 'ok');
+    else status('اتحفظ ✓ في القاعدة، لكن التأكيد ما رجعش. افتح الصفحة بعد شوية؛ لو ما ظهرش قوللي.', 'warn');
+  }
+
   async function publish() {
     var btn = document.getElementById('publish');
     status('بدأت النشر…', 'busy');
     if (btn) btn.disabled = true;
+
+    if (currentUser && window.SB && window.SB.session()) {
+      try {
+        await publishToDb();
+      } catch (e) {
+        status('فشل النشر: ' + (e.message || e) + ' — مفيش حاجة اتغيّرت على الموقع.', 'err');
+      }
+      if (btn) btn.disabled = false;
+      return;
+    }
+
     if (!token()) {
-      status('لا يوجد توكن في هذا المتصفح: النشر محتاج توكن GitHub. اكتبه في خانة التوكن تحت واضغط «حفظ التوكن»، وبعدين انشر تاني.', 'err');
+      status('مش مسجل دخول: اكتب إيميلك فوق واضغط «أرسل لي لينك الدخول»، أو استخدم توكن GitHub تحت. وبعدين انشر تاني.', 'err');
       if (btn) btn.disabled = false;
       return;
     }
@@ -1070,14 +1150,28 @@
         b.addEventListener('click', function () { setEditLang(b.getAttribute('data-edit-lang')); });
       });
       document.getElementById('tok').value = token();
+      /* a magic link comes back with the tokens in the URL */
+      var fromLink = window.SB ? window.SB.takeHashSession() : null;
+      if (fromLink) status('تم تسجيل الدخول ✓');
       var rg = document.getElementById('repo-name-gate');
       if (rg) rg.textContent = OWNER + '/' + REPO;
-      checkToken(token()).then(function (res) {
-        if (res.ok) openEditor();
-        else {
-          closeEditor();
-          document.getElementById('lock-status').textContent = token() ? lockMessage(res) : '';
+      /* signed in with the database account: no token needed at all */
+      (window.SB ? window.SB.currentUser() : Promise.resolve(null)).then(function (user) {
+        if (user) {
+          currentUser = user;
+          openEditor();
+          status('مسجل الدخول كـ ' + user.email + ' — النشر يحفظ في قاعدة البيانات.');
+          var sb = document.getElementById('sb-status');
+          if (sb) sb.textContent = 'مسجل الدخول كـ ' + user.email;
+          return;
         }
+        checkToken(token()).then(function (res) {
+          if (res.ok) openEditor();
+          else {
+            closeEditor();
+            document.getElementById('lock-status').textContent = token() ? lockMessage(res) : '';
+          }
+        });
       });
       status('جاهز.');
     })
@@ -1096,6 +1190,18 @@
       if (!storeOk) status('المتصفح ده مش بيحفظ التوكن — هيفضل في الذاكرة لحد ما تقفل الصفحة.', 'warn');
       remoteSha().then(function (sh) { BASE_SHA = sh; });
       status('تم الفتح. التعديلات تُنشر بتوكنك.');
+    });
+  });
+
+  var sbSend = document.getElementById('sb-send');
+  if (sbSend) sbSend.addEventListener('click', function () {
+    var email = (document.getElementById('sb-email').value || '').trim();
+    var st = document.getElementById('sb-status');
+    if (!email || email.indexOf('@') < 0) { st.textContent = 'اكتب إيميل صحيح.'; st.className = 'status err'; return; }
+    st.textContent = 'ببعت اللينك…'; st.className = 'status busy';
+    window.SB.sendLink(email).then(function (res) {
+      if (res.ok) { st.textContent = 'وصلك لينك على ' + email + ' — افتحه من نفس المتصفح وهترجع هنا مسجل الدخول.'; st.className = 'status ok'; }
+      else { st.textContent = 'تعذّر إرسال اللينك: ' + res.message; st.className = 'status err'; }
     });
   });
 

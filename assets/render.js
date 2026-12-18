@@ -442,8 +442,19 @@
 
   /* ---- run ---------------------------------------------------------------- */
 
-  fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+  /* the database is the source of truth; the file in the repo is the safety
+     net for when it is paused, empty or unreachable */
+  function loadContent() {
+    var fromDb = (window.SB && window.SB.content) ? window.SB.content() : Promise.resolve(null);
+    return fromDb.then(function (db) {
+      if (db && db.site) return db;
+      return fetch('content.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); });
+    }).catch(function () {
+      return fetch('content.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); });
+    });
+  }
+
+  loadContent()
     .then(function (data) {
       if (EN && data.en) data = data.en;   /* the English mirror */
       window.__content = data;

@@ -1,0 +1,193 @@
+/* Supabase: the site's live database. Reads are public (RLS allows published
+   rows and the site content); writes need a signed-in user.
+   Everything here fails soft: if the database is asleep, empty or unreachable,
+   the caller falls back to content.json in the repo. */
+window.SB = (function () {
+  var URL = 'https://bbvfqbecfpmhcjbazjar.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJidmZxYmVjZnBtaGNqYmF6amFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MTExNTgsImV4cCI6MjExMzE4NzE1OH0.ZegzETyOzx6CRB48KWmnFplQpY2GD83RW_4uDufUaHg';
+  var SESSION_KEY = 'sb-session';
+
+  function headers(extra) {
+    var h = { apikey: KEY, 'Content-Type': 'application/json' };
+    h.Authorization = 'Bearer ' + (session() ? session().access_token : KEY);
+    if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
+    return h;
+  }
+
+  function session() {
+    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+    catch (e) { return null; }
+  }
+
+  function saveSession(s) {
+    try {
+      if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* private mode: keep it in memory only */ }
+  }
+
+  /* the row shape the renderer wants, built from a projects row */
+  function toProject(r) {
+    return {
+      slug: r.slug,
+      ar: r.title_ar || '',
+      en: r.title_en || '',
+      kind: r.kind || '',
+      year: r.year || '',
+      summary: r.summary || '',
+      body: r.body || [],
+      facts: r.facts || [],
+      drawings: r.drawings || [],
+      hero: r.hero_url || null,
+      video: r.video_url || null,
+      sort_order: r.sort_order
+    };
+  }
+
+  /* the whole site, or null when the database has nothing to say */
+  function content() {
+    return Promise.all([
+      fetch(URL + '/rest/v1/site_content?id=eq.main&select=data', { headers: headers(), cache: 'no-store' }),
+      fetch(URL + '/rest/v1/projects?select=*&published=eq.true&order=sort_order.asc', { headers: headers(), cache: 'no-store' })
+    ]).then(function (res) {
+      if (!res[0].ok || !res[1].ok) return null;
+      return Promise.all([res[0].json(), res[1].json()]);
+    }).then(function (out) {
+      if (!out) return null;
+      var rows = out[0] || [];
+      var projects = out[1] || [];
+      if (!rows.length && !projects.length) return null;   /* nothing stored yet */
+      var data = (rows[0] && rows[0].data) ? rows[0].data : {};
+      if (!data.site) return null;
+      data.projects = projects.map(toProject);
+      if (!data.en) data.en = {};
+      data.en.projects = projects.map(toProject);
+      return data;
+    }).catch(function () { return null; });
+  }
+
+  /* ---- sign-in with a magic link ---------------------------------------- */
+  function sendLink(email) {
+    return fetch(URL + '/auth/v1/otp', {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, create_user: true })
+    }).then(function (r) {
+      if (r.ok) return { ok: true };
+      return r.text().then(function (t) { return { ok: false, message: t.slice(0, 200) }; });
+    }).catch(function (e) { return { ok: false, message: String(e.message || e) }; });
+  }
+
+  /* a magic link comes back with the tokens in the hash */
+  function takeHashSession() {
+    if (!location.hash || location.hash.indexOf('access_token') < 0) return null;
+    var p = {};
+    location.hash.slice(1).split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
+    });
+    if (!p.access_token) return null;
+    var s = { access_token: p.access_token, refresh_token: p.refresh_token, expires_at: Date.now() + (parseInt(p.expires_in, 10) || 3600) * 1000 };
+    saveSession(s);
+    history.replaceState(null, '', location.pathname + location.search);
+    return s;
+  }
+
+  function refresh() {
+    var s = session();
+    if (!s || !s.refresh_token) return Promise.resolve(null);
+    return fetch(URL + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j) { saveSession(null); return null; }
+        var n = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000 };
+        saveSession(n);
+        return n;
+      }).catch(function () { return null; });
+  }
+
+  function currentUser() {
+    var s = session();
+    if (!s) return Promise.resolve(null);
+    if (s.expires_at && s.expires_at - 60000 < Date.now()) {
+      return refresh().then(function (n) { return n ? whoami(n.access_token) : null; });
+    }
+    return whoami(s.access_token);
+  }
+
+  function whoami(token) {
+    return fetch(URL + '/auth/v1/user', { headers: { apikey: KEY, Authorization: 'Bearer ' + token } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (u) { return u && u.email ? u : null; })
+      .catch(function () { return null; });
+  }
+
+  function signOut() { saveSession(null); }
+
+  /* ---- writes (only work for a signed-in user) --------------------------- */
+  function upload(bucket, path, blob, contentType) {
+    return fetch(URL + '/storage/v1/object/' + bucket + '/' + path, {
+      method: 'POST',
+      headers: {
+        apikey: KEY,
+        Authorization: 'Bearer ' + session().access_token,
+        'Content-Type': contentType || 'application/octet-stream',
+        'x-upsert': 'true'
+      },
+      body: blob
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error('رفع الملف: ' + r.status + ' ' + t.slice(0, 120)); });
+      return URL + '/storage/v1/object/public/' + bucket + '/' + path;
+    });
+  }
+
+  function upsertProjects(projects) {
+    var rows = projects.map(function (p, i) {
+      return {
+        slug: p.slug,
+        title_ar: typeof p.ar === 'string' ? p.ar : (p.ar && p.ar.v) || '',
+        title_en: typeof p.en === 'string' ? p.en : (p.en && p.en.v) || '',
+        kind: typeof p.kind === 'string' ? p.kind : '',
+        year: String(p.year || ''),
+        summary: typeof p.summary === 'string' ? p.summary : '',
+        body: p.body || [],
+        facts: p.facts || [],
+        drawings: p.drawings || [],
+        hero_url: p.hero || null,
+        sort_order: i,
+        published: true
+      };
+    });
+    return fetch(URL + '/rest/v1/projects?on_conflict=slug', {
+      method: 'POST',
+      headers: headers({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+      body: JSON.stringify(rows)
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error('حفظ المشاريع: ' + r.status + ' ' + t.slice(0, 160)); });
+      return true;
+    });
+  }
+
+  function saveSite(data) {
+    var payload = { site: data.site, sections: data.sections, certs: data.certs, links: data.links,
+                    en: data.en, updated_at: new Date().toISOString() };
+    return fetch(URL + '/rest/v1/site_content?on_conflict=id', {
+      method: 'POST',
+      headers: headers({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+      body: JSON.stringify([{ id: 'main', data: payload }])
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error('حفظ المحتوى: ' + r.status + ' ' + t.slice(0, 160)); });
+      return true;
+    });
+  }
+
+  return {
+    URL: URL, KEY: KEY,
+    content: content, session: session, saveSession: saveSession,
+    sendLink: sendLink, takeHashSession: takeHashSession, currentUser: currentUser,
+    signOut: signOut, upload: upload, upsertProjects: upsertProjects, saveSite: saveSite
+  };
+})();
