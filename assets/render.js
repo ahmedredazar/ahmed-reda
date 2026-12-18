@@ -65,8 +65,21 @@
 
   /* the headline: his name, then the title, the rule and the Latin line —
      a name and a title, not a sentence */
-  function identity(site) {
+  function identity(site, withMark) {
     var box = el('div', 'identity');
+    /* his own hand, over the name: the mark is set to the name block, never
+       bigger than it, and reads as a signature rather than a logo */
+    if (withMark) {
+      var sm = el('span', 'signature-mark');
+      var sg = el('img', 'signature');
+      sg.src = 'assets/signature.svg';
+      sg.alt = '';
+      sg.width = 1074;
+      sg.height = 467;
+      sg.decoding = 'async';
+      sm.appendChild(sg);
+      box.appendChild(sm);
+    }
     box.appendChild(field('span', 'name', site.name_ar));
     var line = el('span', 'titleline');
     line.appendChild(field('span', 'title', site.title_ar));
@@ -104,7 +117,7 @@
 
     var hero = el('section', 'cv-hero');
     var left = el('div');
-    left.appendChild(identity(site));
+    left.appendChild(identity(site, true));
 
     var aside = el('div', 'aside');
     if (site.hero_note_ar) aside.appendChild(field('p', null, site.hero_note_ar));
@@ -566,54 +579,4 @@
       if (app && !app.children.length) app.appendChild(el('p', null, T.loadError));
       console.error(err);
     });
-})();
-
-/* ---- his signature ------------------------------------------------------
-   One mark, placed where a signed page carries it: under the CV sheet, just
-   above the contact foot, and on the foot of the wall. Drawn by script so the
-   hand-stitched pages keep a single source for it. */
-(function () {
-  var SRC = 'assets/signature.svg';
-
-  function mark(cls) {
-    var img = document.createElement('img');
-    img.className = 'signature' + (cls ? ' ' + cls : '');
-    img.src = SRC;
-    img.alt = 'أحمد رضا';
-    img.width = 1074;
-    img.height = 467;
-    img.decoding = 'async';
-    return img;
-  }
-
-  function place() {
-    if (document.body.getAttribute('data-view') === 'cv') {
-      var app = document.getElementById('app');
-      var foot = app && app.querySelector('.sheet-foot');
-      if (!foot || app.querySelector('.signature-block')) return !!foot;
-      var box = document.createElement('div');
-      box.className = 'signature-block';
-      box.appendChild(mark());
-      app.insertBefore(box, foot);
-      return true;
-    }
-    var wfoot = document.querySelector('.wall-foot');
-    if (!wfoot || wfoot.querySelector('.signature')) return !!wfoot;
-    var line = document.createElement('div');
-    line.className = 'signature-line';
-    line.appendChild(mark());
-    wfoot.insertBefore(line, wfoot.firstChild);
-    return true;
-  }
-
-  /* the renderer says when the page is drawn; the slow tick is only a net for
-     a connection that takes its time, so the mark is never silently missing */
-  document.addEventListener('content-ready', place);
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries += 1;
-    if (place() || tries > 600) clearInterval(timer);
-  }, 120);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
-  else place();
 })();
