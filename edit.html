@@ -328,6 +328,12 @@
   </section>
 
   <section class="group">
+    <h2>الإيميلات</h2>
+    <p class="hint2">كل عنوان يظهر على الموقع. غيّره هنا وينشر مع باقي التعديلات.</p>
+    <div class="grid2" id="email-fields"></div>
+  </section>
+
+  <section class="group">
     <h2>أقسام السيرة</h2>
     <p class="hint2">العنوان والنص لكل قسم. الأقسام من نوع «عناصر» أو «أزواج» يمكنك إضافة صفوف لها أو حذفها.</p>
     <div id="sections"></div>
@@ -709,11 +715,54 @@
   ];
 
   function renderSite() {
+    renderEmails();
     var box = document.getElementById('site-fields');
     box.innerHTML = '';
     SITE_FIELDS.forEach(function (f) {
       box.appendChild(field(f[1], R().site, f[0], f[2]));
     });
+  }
+
+  /* every address the site shows, both languages, plus the contact row */
+  function emailTargets() {
+    var list = [];
+    if (state.site) list.push({ label: 'البريد في الموقع (عربي)', obj: state.site, key: 'email' });
+    if (state.en && state.en.site) list.push({ label: 'البريد في الموقع (إنجليزي)', obj: state.en.site, key: 'email' });
+    (state.links || []).forEach(function (l) {
+      if (l && l.id === 'email') {
+        list.push({ label: 'بريد صفحة التواصل (عربي) — الظاهر', obj: l, key: 'handle' });
+        list.push({ label: 'بريد صفحة التواصل (عربي) — الرابط', obj: l, key: 'url' });
+      }
+    });
+    ((state.en && state.en.links) || []).forEach(function (l) {
+      if (l && l.id === 'email') {
+        list.push({ label: 'بريد صفحة التواصل (إنجليزي) — الظاهر', obj: l, key: 'handle' });
+        list.push({ label: 'بريد صفحة التواصل (إنجليزي) — الرابط', obj: l, key: 'url' });
+      }
+    });
+    return list;
+  }
+
+  function renderEmails() {
+    var box = document.getElementById('email-fields');
+    if (!box) return;
+    box.innerHTML = '';
+    emailTargets().forEach(function (t) {
+      box.appendChild(field(t.label, t.obj, t.key, { dir: 'ltr' }));
+    });
+  }
+
+  /* nothing that is meant to be an address goes out unless it looks like one */
+  function emailProblem() {
+    var bad = null;
+    emailTargets().forEach(function (t) {
+      var v = t.obj[t.key];
+      var s = typeof v === 'string' ? v.trim() : '';
+      if (!s) return;
+      var probe = s.replace(/^mailto:/i, '');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(probe)) bad = bad || t.label;
+    });
+    return bad;
   }
 
   function renderSections() {
@@ -1365,6 +1414,11 @@
   }
 
   async function publish() {
+    var badEmail = emailProblem();
+    if (badEmail) {
+      status('الإيميل مش مظبوط: ' + badEmail + ' — صلّحه قبل النشر.', 'err');
+      return;
+    }
     var btn = document.getElementById('publish');
     status('بدأت النشر…', 'busy');
     updateChip('busy');
