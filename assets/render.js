@@ -15,7 +15,7 @@
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
     drawing: 'Drawing — awaiting file', portrait: 'Your portrait — awaiting file',
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
-    backAll: '← All work', loadError: 'Could not load the content. Reload the page.',
+    backAll: '← All work', backProjects: 'Back to the work', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
     contactTitle: 'Contact', projectsTitle: 'Work'
   } : {
     works: 'الأعمال', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
@@ -24,7 +24,7 @@
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
     drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
-    backAll: '→ كل الأعمال', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
+    backAll: '→ كل الأعمال', backProjects: 'العودة للمشاريع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
     contactTitle: 'تواصل', projectsTitle: 'الأعمال'
   };
   /* every internal link keeps the reader in the language they are reading */
@@ -498,11 +498,16 @@
       app.appendChild(vfig);
     }
 
+    /* the page closes on a thank-you and the way back to the wall */
+    var end = el('div', 'proj-end');
+    end.appendChild(el('p', 'thanks', T.thanks));
+    var endBack = el('a', 'back', T.backProjects);
+    endBack.href = page('work.html');
+    end.appendChild(endBack);
+    app.appendChild(end);
+
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
-    var next = el('a', null, T.backAll);
-    next.href = page('work.html');
-    foot.appendChild(next);
     app.appendChild(foot);
   }
 
