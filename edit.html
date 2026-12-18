@@ -64,7 +64,12 @@
   .move button { width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--rule);
                  border-radius: 6px; background: var(--paper); color: var(--ink-2); font-size: 1rem; }
   @media (max-width: 640px) {
-    .card-head .ttl { font-size: .95rem; }
+    .card-head { gap: .45rem; }
+    .card-head .ttl { font-size: .95rem; flex: 1 1 auto; }
+    /* the delete label is too wide for a phone: keep the action, drop the words */
+    #projects .card-head .btn.danger { font-size: 0; padding: .35rem .55rem; line-height: 1; }
+    #projects .card-head .btn.danger::after { content: '✕'; font-size: 1rem; }
+    .move button { width: 1.9rem; height: 1.9rem; }
     .ed-bar { gap: .5rem; }
     .ed-bar .btn { padding: .55rem .9rem; }
     .chip { order: 3; }
