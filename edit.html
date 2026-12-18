@@ -47,6 +47,28 @@
   .status.ok { color: #2f6b3a; }
   .status.err { color: var(--accent); }
   .status.warn { color: #8a5a00; }
+  .ed-bar { position: sticky; top: 0; z-index: 6; background: var(--paper); padding-block: .7rem;
+            border-bottom: 1px solid var(--rule); }
+  .chip { font-size: var(--step--1); padding: .25rem .6rem; border-radius: 999px;
+          border: 1px solid var(--rule); color: var(--ink-3); }
+  .chip.dirty { color: var(--accent); border-color: currentColor; }
+  .chip.live { color: #2f6b3a; border-color: currentColor; }
+  .draft-banner { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center;
+                  margin-block: 1rem; padding: .8rem 1rem; border: 1px solid var(--accent);
+                  border-radius: 10px; background: var(--paper-2); font-size: var(--step--1); }
+  .card-thumb { width: 44px; height: 33px; object-fit: cover; border-radius: 6px;
+                border: 1px solid var(--rule); flex: none; }
+  .card-head { display: flex; align-items: center; gap: .6rem; }
+  .card-head .ttl { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .move { display: flex; gap: .25rem; flex: none; }
+  .move button { width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--rule);
+                 border-radius: 6px; background: var(--paper); color: var(--ink-2); font-size: 1rem; }
+  @media (max-width: 640px) {
+    .card-head .ttl { font-size: .95rem; }
+    .ed-bar { gap: .5rem; }
+    .ed-bar .btn { padding: .55rem .9rem; }
+    .chip { order: 3; }
+  }
   .signin { margin-block: 1rem 1.4rem; padding-block-end: 1.2rem; border-bottom: 1px solid var(--rule); }
   .row-inline { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
   .row-inline input { flex: 1 1 16rem; padding: .6rem .7rem; border: 1px solid var(--rule); border-radius: 8px; font: inherit; background: var(--paper); }
@@ -200,8 +222,9 @@
     </p>
 
     <div class="signin">
-      <p class="how"><b>الدخول بالإيميل (جديد، تحت التجربة):</b> اكتب إيميلك، هيوصلك لينك، افتحه من نفس المتصفح
-        وهترجع هنا مسجل الدخول — وبعدها النشر يشتغل من غير توكن. لحد ما نتأكد إن اللينك بيوصل، استخدم التوكن فوق.</p>
+      <p class="how"><b>الدخول بالإيميل:</b> اكتب الإيميل المسجل على حسابك — <b dir="ltr">ahmdreda@proton.me</b> —
+        هيوصلك لينك، افتحه من نفس المتصفح وهترجع هنا مسجل الدخول. بعدها النشر يشتغل من غير توكن.
+        أي إيميل تاني هيترفض («Email address not authorized»).</p>
       <div class="row-inline">
         <input type="email" id="sb-email" dir="ltr" placeholder="you@example.com" autocomplete="email">
         <button class="btn ghost" id="sb-send" type="button">أرسل لي لينك الدخول</button>
@@ -229,7 +252,14 @@
   <div class="ed-bar">
     <button class="btn" id="publish">نشر</button>
     <button class="btn ghost" id="download">تنزيل نسخة</button>
+    <span class="chip" id="state-chip">محفوظ على جهازك</span>
     <span class="status" id="status">جاهز.</span>
+  </div>
+
+  <div class="draft-banner" id="draft-banner" hidden>
+    <span id="draft-text">عندك تعديلات محفوظة من آخر مرة.</span>
+    <button class="btn" id="draft-restore" type="button">استرجعها</button>
+    <button class="btn ghost" id="draft-discard" type="button">امسحها</button>
   </div>
 
   <section class="group">
@@ -301,8 +331,66 @@
   var BASE_SHA = null;    // sha of content.json when this page loaded it
   var BASE_STATE = null;  // the content this page loaded, untouched
   var currentUser = null; // the signed-in database account, when there is one
+  var dirty = false;      // edits not published yet
+  var DRAFT_KEY = 'edit-draft-v2';
+
+  function updateChip(mode) {
+    var chip = document.getElementById('state-chip');
+    if (!chip) return;
+    chip.className = 'chip' + (mode === 'dirty' ? ' dirty' : mode === 'live' ? ' live' : '');
+    chip.textContent = mode === 'dirty' ? 'تعديلات مش منشورة'
+      : mode === 'live' ? 'منشور على الموقع'
+      : mode === 'busy' ? 'بينشر…'
+      : 'محفوظ على جهازك';
+  }
+
+  var draftTimer = null;
+  function saveDraftSoon() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ at: Date.now(), state: state, base: BASE_STATE }));
+      } catch (e) { /* storage full or blocked: nothing else to do */ }
+    }, 500);
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  }
+
+  function draftOnLoad() {
+    var raw = null;
+    try { raw = localStorage.getItem(DRAFT_KEY); } catch (e) { return; }
+    if (!raw) return;
+    var d = null;
+    try { d = JSON.parse(raw); } catch (e) { clearDraft(); return; }
+    if (!d || !d.state) { clearDraft(); return; }
+    if (JSON.stringify(d.state) === JSON.stringify(BASE_STATE)) { clearDraft(); return; }
+    var banner = document.getElementById('draft-banner');
+    var text = document.getElementById('draft-text');
+    if (!banner) return;
+    var when = new Date(d.at || Date.now());
+    text.textContent = 'عندك تعديلات محفوظة من آخر مرة (' + when.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ').';
+    banner.hidden = false;
+    document.getElementById('draft-restore').onclick = function () {
+      state = d.state;
+      banner.hidden = true;
+      dirty = true;
+      updateChip('dirty');
+      renderAll();
+      status('رجّعت التعديلات المحفوظة. راجعها وانشر.', 'ok');
+    };
+    document.getElementById('draft-discard').onclick = function () {
+      banner.hidden = true;
+      clearDraft();
+      status('اتمسحت النسخة المحفوظة.', 'ok');
+    };
+  }
   var lastCommit = null;  // {sha, url} of the last successful publish
   var statusEl = document.getElementById('status');
+
+  document.addEventListener('input', function () { dirty = true; updateChip('dirty'); saveDraftSoon(); });
+  document.addEventListener('change', function () { dirty = true; updateChip('dirty'); saveDraftSoon(); });
 
   /* any error anywhere shows on screen instead of leaving the page mute */
   window.addEventListener('error', function (ev) {
@@ -644,8 +732,48 @@
     box.innerHTML = '';
     R().projects.forEach(function (p, pi) {
       var card = el('details', 'card');
+      /* one project open at a time: a long list stays readable on a phone */
+      card.open = false;
+      card.addEventListener('toggle', function () {
+        if (!card.open) return;
+        document.querySelectorAll('#projects > .card').forEach(function (other) {
+          if (other !== card) other.open = false;
+        });
+      });
       var head = el('summary', 'card-head');
+      var thumb = el('img', 'card-thumb');
+      if (p.hero) { thumb.src = p.hero; thumb.alt = ''; }
+      else { thumb.style.visibility = 'hidden'; }
+      head.appendChild(thumb);
       head.appendChild(el('span', 'ttl', (pi + 1) + ' — ' + (getV(p.ar) || 'مشروع بلا اسم')));
+
+      /* order is what he sees on the wall, so it moves from here */
+      var move = el('span', 'move');
+      [['↑', -1, 'فوق'], ['↓', 1, 'تحت']].forEach(function (m) {
+        var b = el('button', null, m[0]);
+        b.type = 'button';
+        b.title = 'حرّك ' + m[2];
+        b.setAttribute('aria-label', 'حرّك المشروع ' + m[2]);
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var to = pi + m[1];
+          if (to < 0 || to >= state.projects.length) return;
+          var a = state.projects.splice(pi, 1)[0];
+          state.projects.splice(to, 0, a);
+          if (state.en && state.en.projects && state.en.projects[pi]) {
+            var b2 = state.en.projects.splice(pi, 1)[0];
+            state.en.projects.splice(to, 0, b2);
+          }
+          dirty = true;
+          updateChip('dirty');
+          saveDraftSoon();
+          renderProjects();
+        });
+        move.appendChild(b);
+      });
+      head.appendChild(move);
+
       var del = el('button', 'btn danger', 'حذف المشروع');
       del.type = 'button';
       del.addEventListener('click', function (ev) {
@@ -1055,13 +1183,14 @@
       if (back && back.projects && back.projects.length === state.projects.length) break;
       back = null;
     }
-    if (back) status('اتحفظ ✓ والموقع بيقرا النسخة الجديدة دلوقتي. اعمل تحديث للصفحة عشان تشوفها.', 'ok');
+    if (back) { clearDraft(); dirty = false; updateChip('live'); status('اتحفظ ✓ والموقع بيقرا النسخة الجديدة دلوقتي. اعمل تحديث للصفحة عشان تشوفها.', 'ok'); }
     else status('اتحفظ ✓ في القاعدة، لكن التأكيد ما رجعش. افتح الصفحة بعد شوية؛ لو ما ظهرش قوللي.', 'warn');
   }
 
   async function publish() {
     var btn = document.getElementById('publish');
     status('بدأت النشر…', 'busy');
+    updateChip('busy');
     if (btn) btn.disabled = true;
 
     if (currentUser && window.SB && window.SB.session()) {
@@ -1121,6 +1250,7 @@
 
       var secs = await waitForSite(JSON.stringify(state, null, 2));
       BASE_STATE = JSON.parse(JSON.stringify(state));
+      clearDraft(); dirty = false; updateChip('live');
       if (secs) status('اتنشر ✓' + mergedNote + ' وظهر على الموقع بعد ' + secs + ' ثانية. لو الصفحة مفتوحة عندك، اعمل تحديث لها.', 'ok');
       else status('اتنشر ✓ على GitHub، لكن الموقع لسه بيوري النسخة القديمة بعد ٣ دقايق. التغيير مش ضايع: افتح النسخة وشوف حالة النشر، أو جرّب تحديث الصفحة بعد شوية.', 'warn');
     } catch (e) {
@@ -1146,6 +1276,7 @@
       state = data;
       BASE_STATE = JSON.parse(JSON.stringify(data));
       renderAll();
+      draftOnLoad();
       if (token()) remoteSha().then(function (sh) { BASE_SHA = sh; });
       document.querySelectorAll('[data-edit-lang]').forEach(function (b) {
         b.addEventListener('click', function () { setEditLang(b.getAttribute('data-edit-lang')); });
@@ -1194,15 +1325,49 @@
     });
   });
 
+  /* the default sender allows two messages an hour: one button, with a wait
+     that counts down instead of letting him press into silence */
+  var LINK_WAIT_MS = 15 * 60 * 1000;
+  var LINK_KEY = 'sb-link-sent';
+  function lastLinkAt() { try { return parseInt(localStorage.getItem(LINK_KEY) || '0', 10) || 0; } catch (e) { return 0; } }
+  function setLastLinkAt(t) { try { localStorage.setItem(LINK_KEY, String(t)); } catch (e) {} }
+
+  function tickSendButton() {
+    var sbSend = document.getElementById('sb-send');
+    var st = document.getElementById('sb-status');
+    if (!sbSend || !st) return;
+    var left = LINK_WAIT_MS - (Date.now() - lastLinkAt());
+    if (left > 0) {
+      var mins = Math.ceil(left / 60000);
+      sbSend.disabled = true;
+      st.className = 'status warn';
+      st.textContent = 'اتبعت لينك قبل كده — استنى ' + mins + ' دقيقة قبل ما تطلب واحد تاني (الحد رسالتين في الساعة).';
+      return;
+    }
+    sbSend.disabled = false;
+  }
+  setInterval(tickSendButton, 15000);
+
   var sbSend = document.getElementById('sb-send');
   if (sbSend) sbSend.addEventListener('click', function () {
     var email = (document.getElementById('sb-email').value || '').trim();
     var st = document.getElementById('sb-status');
     if (!email || email.indexOf('@') < 0) { st.textContent = 'اكتب إيميل صحيح.'; st.className = 'status err'; return; }
+    if (email.toLowerCase() !== 'ahmdreda@proton.me') {
+      st.className = 'status err';
+      st.textContent = 'الإيميل ده مش المسجل على الحساب. استخدم ahmdreda@proton.me.';
+      return;
+    }
     st.textContent = 'ببعت اللينك…'; st.className = 'status busy';
     window.SB.sendLink(email).then(function (res) {
-      if (res.ok) { st.textContent = 'وصلك لينك على ' + email + ' — افتحه من نفس المتصفح وهترجع هنا مسجل الدخول.'; st.className = 'status ok'; }
-      else { st.textContent = 'تعذّر إرسال اللينك: ' + res.message; st.className = 'status err'; }
+      if (res.ok) {
+        setLastLinkAt(Date.now());
+        st.textContent = 'اتبعت لينك على ' + email + ' — افتحه من نفس المتصفح وهترجع هنا مسجل الدخول.';
+        st.className = 'status ok';
+        tickSendButton();
+      } else {
+        st.textContent = 'تعذّر إرسال اللينك: ' + res.message; st.className = 'status err';
+      }
     });
   });
 
