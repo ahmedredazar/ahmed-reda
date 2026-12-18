@@ -122,7 +122,6 @@
     app.appendChild(grid);
 
     app.appendChild(worksCta(data));
-    app.appendChild(signatureBlock());
     app.appendChild(sheetFoot(site));
   }
 
@@ -212,7 +211,7 @@
   /* his own hand, signed once at the foot of the sheet: full ink, upright,
      centred in the space between the work rule and the contact block */
   function signatureBlock() {
-    var box = el('div', 'sheet-sign');
+    var box = el('div', 'foot-sign');
     var sg = el('img', 'signature');
     sg.src = 'assets/signature.svg';
     sg.alt = '';
@@ -230,6 +229,7 @@
     c.appendChild(field('span', 'mail', site.email));
     c.appendChild(moreLinks());
     f.appendChild(c);
+    f.appendChild(signatureBlock());
     var legal = el('div', 'legal');
     legal.appendChild(el('div', null, '© 2026 ' + V(site.name_ar)));
     var ln = el('div', 'latin');
@@ -330,10 +330,9 @@
     });
     app.appendChild(wall);
 
-    app.appendChild(signatureBlock());
-
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    foot.appendChild(signatureBlock());
     var lf = el('span', 'latin');
     lf.appendChild(el('span', null, V(data.site.name_en) + ' · '));
     lf.appendChild(field('span', null, data.site.city_ar));
@@ -375,10 +374,9 @@
     });
     app.appendChild(grid);
 
-    app.appendChild(signatureBlock());
-
     var foot = el('footer', 'wall-foot links-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    foot.appendChild(signatureBlock());
     var lf = el('span', 'latin');
     lf.appendChild(el('span', null, V(data.site.name_en) + ' · '));
     lf.appendChild(field('span', null, data.site.city_ar));
@@ -526,10 +524,9 @@
     end.appendChild(endBack);
     app.appendChild(end);
 
-    app.appendChild(signatureBlock());
-
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    foot.appendChild(signatureBlock());
     app.appendChild(foot);
   }
 

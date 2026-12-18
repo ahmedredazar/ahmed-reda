@@ -365,9 +365,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .sheet-foot {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 1.5rem;
-  align-items: end;
+  align-items: center;
   padding-block-start: clamp(1.4rem, 3vw, 2.2rem);
 }
 
@@ -679,16 +679,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .plate:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .wall-foot {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 1rem;
-  flex-wrap: wrap;
+  align-items: center;
   margin-block-start: clamp(1.2rem, 3vw, 2rem);
   padding-block: clamp(1.2rem, 3vw, 2rem);
   border-top: 1px solid var(--rule);
   font-size: var(--step--1);
   color: var(--ink-3);
 }
+.wall-foot > :last-child { justify-self: end; }
 
 /* touch: no hover, so the plate nearest the middle of the screen is the live
    one (set by a few lines of JS); the rest keep the muted cast, a touch
@@ -746,6 +747,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .works-cta .lead .t { font-size: var(--step-1); }
   .sheet-foot { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
   .sheet-foot .legal { text-align: start; }
+  .wall-foot { grid-template-columns: minmax(0, 1fr); }
+  .wall-foot > :last-child { justify-self: start; }
 
   .cv-panel .panel-inner { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: start; }
   .cv-panel .me .identity { --id-name: clamp(2.1rem, 12vw, 3.2rem); }
@@ -1248,18 +1251,22 @@ body.has-bg .proj-body,
 body.has-bg .wall figure { background-color: var(--paper); }
 
 /* ==========================================================================
-   SIGNATURE — his own hand, signed once at the foot of the sheet: full ink,
-   upright, centred in the space between the work rule and the contact block.
-   Ink only: no frame, no caption.
+   SIGNATURE — his own hand, set in the footer band itself: full ink, upright,
+   centred horizontally between the contact block and the copyright block,
+   level with both. Ink only: no frame, no caption.
    ========================================================================== */
-.sheet-sign {
+.foot-sign {
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding-block: clamp(1.6rem, 3.2vw, 2.4rem) clamp(1.2rem, 2.4vw, 1.8rem);
 }
-.sheet-sign .signature {
-  width: clamp(9rem, 15vw, 12.5rem);
+.foot-sign .signature {
+  width: clamp(5.5rem, 8.5vw, 8rem);
   height: auto;
   opacity: 1;
   pointer-events: none;
+}
+@media (max-width: 640px) {
+  .foot-sign { padding-block: 0.2rem; }
+  .foot-sign .signature { width: clamp(5.5rem, 24vw, 7rem); }
 }
