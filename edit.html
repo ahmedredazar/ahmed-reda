@@ -74,6 +74,10 @@
     .ed-bar .btn { padding: .55rem .9rem; }
     .chip { order: 3; }
   }
+  .lock-line { margin: 0 0 .8rem; font-size: var(--step--1); color: var(--ink-2); }
+  .alt { margin-block-start: 1.2rem; font-size: var(--step--1); color: var(--ink-3); }
+  .alt summary { cursor: pointer; padding-block: .4rem; }
+  .alt .lock-hint { margin-block-start: .6rem; }
   .signin { margin-block: 1rem 1.4rem; padding-block-end: 1.2rem; border-bottom: 1px solid var(--rule); }
   .row-inline { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
   .row-inline input { flex: 1 1 16rem; padding: .6rem .7rem; border: 1px solid var(--rule); border-radius: 8px; font: inherit; background: var(--paper); }
@@ -209,33 +213,27 @@
   <section class="lock" id="lock">
     <h1>الدخول للنشر</h1>
 
-    <p class="lock-lede">
-      صفحة النشر مفتوحة لأي زائر، لكن لا شيء يُنشر منها بدون توكن GitHub الخاص بك.
-      التوكن يُخزَّن في هذا المتصفح وحده، ولا يُرسل إلا إلى <span dir="ltr">api.github.com</span>.
-      من لا يملك توكنًا يكتب صلاحية على المستودع لا يستطيع تغيير حرف واحد على الموقع.
-    </p>
-    <div class="lock-row">
-      <label for="tok-gate">توكن GitHub</label>
-      <input type="password" id="tok-gate" dir="ltr" autocomplete="off" placeholder="github_pat_…">
-      <button class="btn" id="unlock" type="button">فتح</button>
-    </div>
-    <p class="lock-status" id="lock-status"></p>
-    <p class="lock-hint">
-      التوكن من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens،
-      بصلاحية <b>Contents: Read and write</b> على مستودع <span dir="ltr" id="repo-name-gate"></span>.
-      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء توكن</a>
-    </p>
-
     <div class="signin">
-      <p class="how"><b>الدخول بالإيميل:</b> اكتب الإيميل المسجل على حسابك — <b dir="ltr">ahmdreda@proton.me</b> —
-        هيوصلك لينك، افتحه من نفس المتصفح وهترجع هنا مسجل الدخول. بعدها النشر يشتغل من غير توكن.
-        أي إيميل تاني هيترفض («Email address not authorized»).</p>
+      <p class="lock-line">لينك الدخول يروح على <b dir="ltr">ahmdreda@proton.me</b> — افتحه من نفس المتصفح.</p>
       <div class="row-inline">
-        <input type="email" id="sb-email" dir="ltr" placeholder="you@example.com" autocomplete="email">
-        <button class="btn ghost" id="sb-send" type="button">أرسل لي لينك الدخول</button>
+        <input type="email" id="sb-email" dir="ltr" value="ahmdreda@proton.me" aria-label="الإيميل">
+        <button class="btn" id="sb-send" type="button">أرسل اللينك</button>
       </div>
       <p class="status" id="sb-status"></p>
     </div>
+
+    <details class="alt">
+      <summary>طريقة تانية</summary>
+      <div class="row-inline">
+        <input type="password" id="tok-gate" dir="ltr" autocomplete="off" placeholder="github_pat_…" aria-label="توكن GitHub">
+        <button class="btn ghost" id="unlock" type="button">فتح</button>
+      </div>
+      <p class="lock-status" id="lock-status"></p>
+      <p class="lock-hint">
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء توكن</a>
+        بصلاحية Contents: Read and write على <span dir="ltr" id="repo-name-gate"></span>.
+      </p>
+    </details>
   </section>
 
   <div id="editor" hidden>
