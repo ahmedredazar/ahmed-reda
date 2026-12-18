@@ -1071,11 +1071,23 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
    ========================================================================== */
 
 body[data-lang="en"] {
-  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  /* headings in the serif, reading text in the sans */
+  /* one face for the whole English page: the same serif as his name */
+  --font-body: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  line-height: 1.65;
+  /* a serif at body size needs more leading than the sans did */
+  line-height: 1.8;
+  letter-spacing: 0.002em;
 }
+
+/* the face ships in 400 and 600: bold maps to the heavier cut, not a fake */
+body[data-lang="en"] b,
+body[data-lang="en"] strong,
+body[data-lang="en"] .num,
+body[data-lang="en"] dt { font-weight: 600; }
+body[data-lang="en"] input,
+body[data-lang="en"] textarea,
+body[data-lang="en"] select,
+body[data-lang="en"] button { font-family: var(--font-body); }
 
 body[data-lang="en"] .identity .name,
 body[data-lang="en"] .sheet-head .who,
