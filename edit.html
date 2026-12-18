@@ -6,7 +6,7 @@
 <title>صفحة النشر — أحمد رضا</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=61baef4c">
+<link rel="stylesheet" href="assets/style.css?v=0b809842">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -377,7 +377,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=a33ef669"></script>
+<script src="assets/db.js?v=22dc21b1"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -904,6 +904,7 @@
       card.appendChild(g);
 
       card.appendChild(imageRow('الصورة الرئيسية', 'project:' + p.slug + ':hero', p.hero, false));
+      card.appendChild(imageRow('البلان — يظهر تحت الصورة الرئيسية على طول', 'project:' + p.slug + ':plan', p.plan, false));
 
       /* extra images: any number, ordered, each opens its own page */
       var gh = el('div', 'f');
@@ -1143,6 +1144,7 @@
       var p = R().projects.filter(function (x) { return x.slug === parts[1]; })[0];
       if (!p) return;
       if (parts[2] === 'hero') p.hero = path;
+      else if (parts[2] === 'plan') p.plan = path;
       else if (parts[2] === 'video') p.video = path;
       else if (parts[2][0] === 'd') {
         var idx = parseInt(parts[2].slice(1), 10);
@@ -1765,13 +1767,13 @@
     var n = state.projects.length + 1;
     var slug = 'project-' + n + '-' + Date.now().toString(36).slice(-4);
     state.projects.push({
-      slug: slug, ar: '', en: '', kind: '', year: '', hero: null, video: null, summary: '',
+      slug: slug, ar: '', en: '', kind: '', year: '', hero: null, plan: null, video: null, summary: '',
       body: [''], facts: [], drawings: []
     });
     /* the English side gets the same slot, so the two languages always line up */
     if (state.en && state.en.projects) {
       state.en.projects.push({
-        slug: slug, ar: '', en: '', kind: '', year: '', hero: null, video: null, summary: '',
+        slug: slug, ar: '', en: '', kind: '', year: '', hero: null, plan: null, video: null, summary: '',
         body: [''], facts: [], drawings: []
       });
     }

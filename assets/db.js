@@ -48,7 +48,11 @@ window.SB = (function () {
 
   /* the row shape the renderer wants, built from a projects row */
   function toProject(r) {
+    var allDrawings = plainList(r.drawings, ['kind', 'caption']);
+    var planRow = allDrawings.filter(function (x) { return x && x.role === 'plan'; })[0];
+    var restDrawings = allDrawings.filter(function (x) { return !(x && x.role === 'plan'); });
     return {
+      plan: planRow ? planRow.image : null,
       slug: r.slug,
       ar: r.title_ar || '',
       en: r.title_en || '',
@@ -57,7 +61,7 @@ window.SB = (function () {
       summary: plain(r.summary) || '',
       body: plainList(r.body, []),
       facts: plainList(r.facts, ['k', 'v']),
-      drawings: plainList(r.drawings, ['kind', 'caption']),
+      drawings: restDrawings,
       images: r.images || [],
       hero: r.hero_url || null,
       video: r.video_url || null,
@@ -209,7 +213,7 @@ window.SB = (function () {
         summary: String(plain(p.summary) || ''),
         body: plainList(p.body, []),
         facts: plainList(p.facts, ['k', 'v']),
-        drawings: plainList(p.drawings, ['kind', 'caption']),
+        drawings: (p.plan ? [{ role: 'plan', image: p.plan }] : []).concat(plainList(p.drawings, ['kind', 'caption'])),
         images: (p.images || []).filter(Boolean),
         hero_url: p.hero || null,
         video_url: p.video || null,

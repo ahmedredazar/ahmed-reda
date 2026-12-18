@@ -308,19 +308,6 @@
     });
     app.appendChild(wall);
 
-    /* the video comes last: under the hero and every extra image */
-    if (V(p.video)) {
-      var vfig = el('figure', 'proj-video');
-      var vid = el('video');
-      vid.controls = true;
-      vid.playsInline = true;
-      vid.preload = 'metadata';
-      if (V(p.hero)) vid.poster = V(p.hero);
-      vid.src = V(p.video);
-      vfig.appendChild(vid);
-      app.appendChild(vfig);
-    }
-
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
     var lf = el('span', 'latin');
@@ -397,6 +384,7 @@
     img.alt = V(p.ar);
     fig.appendChild(img);
     app.appendChild(fig);
+
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
     var next = el('a', null, T.backProject);
@@ -432,21 +420,7 @@
     if (realText(p.summary) && V(p.summary)) fig.appendChild(el('figcaption', null, V(p.summary)));
     app.appendChild(fig);
 
-    /* extra images: one cell each, and each cell opens its own page */
-    var shots = (p.images || []).filter(Boolean);
-    if (shots.length) {
-      var grid = el('div', 'proj-gal');
-      shots.forEach(function (src, i) {
-        var a = el('a', 'gal-cell');
-        a.href = page('image.html') + '?p=' + encodeURIComponent(p.slug) + '&i=' + i;
-        var f = el('figure');
-        f.appendChild(frame(src, T.projectImage, 'frame', ''));
-        a.appendChild(f);
-        grid.appendChild(a);
-      });
-      app.appendChild(grid);
-    }
-
+    /* the project's own details sit right under the main image */
     var paras = (p.body || []).filter(realText);
     var factRows = (p.facts || []).filter(function (f) { return realText(f && f.v); });
     if (paras.length || factRows.length) {
@@ -469,6 +443,32 @@
       app.appendChild(bodyWrap);
     }
 
+    /* the plan has its own place: on the paper itself, no frame, no card */
+    if (realText(p.plan) && V(p.plan)) {
+      var planFig = el('figure', 'proj-plan');
+      var planImg = el('img');
+      planImg.src = V(p.plan);
+      planImg.alt = '';
+      planImg.loading = 'lazy';
+      planFig.appendChild(planImg);
+      app.appendChild(planFig);
+    }
+
+    /* extra images: one cell each, and each cell opens its own page */
+    var shots = (p.images || []).filter(Boolean);
+    if (shots.length) {
+      var grid = el('div', 'proj-gal');
+      shots.forEach(function (src, i) {
+        var a = el('a', 'gal-cell');
+        a.href = page('image.html') + '?p=' + encodeURIComponent(p.slug) + '&i=' + i;
+        var f = el('figure');
+        f.appendChild(frame(src, T.projectImage, 'frame', ''));
+        a.appendChild(f);
+        grid.appendChild(a);
+      });
+      app.appendChild(grid);
+    }
+
     if (p.drawings && p.drawings.length) {
       var gal = el('div', 'gallery');
       p.drawings.forEach(function (d) {
@@ -481,6 +481,19 @@
         gal.appendChild(f);
       });
       app.appendChild(gal);
+    }
+
+    /* the video comes last: under the hero and every extra image */
+    if (V(p.video)) {
+      var vfig = el('figure', 'proj-video');
+      var vid = el('video');
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = 'metadata';
+      if (V(p.hero)) vid.poster = V(p.hero);
+      vid.src = V(p.video);
+      vfig.appendChild(vid);
+      app.appendChild(vfig);
     }
 
     var foot = el('footer', 'wall-foot');
