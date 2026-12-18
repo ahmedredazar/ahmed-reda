@@ -1105,6 +1105,18 @@ body[data-lang="en"] .lockup .lt { display: none; }
 
 /* the headline in the serif, the line under it in the same family's italic */
 body[data-lang="en"] .identity .name { font-weight: 600; }
+
+/* Size the English CV name to the width of its own column. */
+body[data-lang="en"][data-view="cv"][data-direction="a"] .cv-hero > :first-child {
+  container-type: inline-size;
+}
+body[data-lang="en"][data-view="cv"][data-direction="a"] .cv-hero .identity .name {
+  font-size: clamp(2.2rem, 8vw, 7rem);
+  font-size: clamp(1.75rem, 17.5cqi, 7rem);
+  line-height: 1.07;
+  overflow-wrap: anywhere;
+}
+
 body[data-lang="en"] .identity .title {
   font-family: var(--font-display);
   font-style: italic;
