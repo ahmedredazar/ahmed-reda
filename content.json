@@ -16,13 +16,8 @@
     },
     "works_note_ar": "اختر عملًا ليفتح كاملًا",
     "links_note_ar": "حساباته على المنصات — كل زر يفتح الحساب في نافذة جديدة.",
-    "portrait": {
-      "v": "",
-      "ph": true
-    },
-    "portrait_name_ar": {
-      "v": "مهندس أحمد رضا"
-    }
+    "portrait": "assets/img/portrait.jpg",
+    "portrait_name_ar": "مهندس أحمد رضا"
   },
   "sections": [
     {
