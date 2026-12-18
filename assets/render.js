@@ -469,9 +469,11 @@
       app.appendChild(grid);
     }
 
-    if (p.drawings && p.drawings.length) {
+    /* a drawing with no file yet is his to fill in, not an empty box on the page */
+    var drawn = (p.drawings || []).filter(function (d) { return d && V(d.image); });
+    if (drawn.length) {
       var gal = el('div', 'gallery');
-      p.drawings.forEach(function (d) {
+      drawn.forEach(function (d) {
         var f = el('figure');
         f.appendChild(frame(d.image, V(d.caption) || T.drawing, 'frame drawing', V(d.caption)));
         var cap = el('figcaption');
