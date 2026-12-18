@@ -178,6 +178,9 @@
   .imgrow .prev img { width: 100%; height: 100%; object-fit: cover; }
   .imgrow .prev.tall { aspect-ratio: 3/4; width: 5rem; }
   .imgrow input[type=file] { font-size: 0.78rem; max-width: 15rem; }
+  .gallery-upload { position: relative; justify-self: start; }
+  .gallery-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .gallery-upload:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .gbox { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .8rem; margin-block: .4rem 1.2rem; }
   .gcell { border: 1px solid var(--rule); border-radius: 6px; padding: .6rem; background: var(--paper-2); }
   .gcell .prev { aspect-ratio: 4 / 3; overflow: clip; background: color-mix(in srgb, var(--paper-2) 80%, var(--rule)); border-radius: 4px; display: grid; place-items: center; margin-block-end: .5rem; }
@@ -984,30 +987,30 @@
           gBox.appendChild(wrap);
         });
 
-        var addBtn = el('button', 'btn ghost', 'إضافة صور');
-        addBtn.type = 'button';
+        var upload = el('label', 'btn ghost gallery-upload', 'إضافة صور');
         var multi = el('input');
         multi.type = 'file';
         multi.accept = 'image/*';
         multi.multiple = true;
-        multi.style.display = 'none';
-        addBtn.addEventListener('click', function () { multi.click(); });
-        multi.addEventListener('change', function () {
+        multi.setAttribute('aria-label', 'إضافة صور');
+        multi.addEventListener('change', async function () {
           var files = Array.prototype.slice.call(multi.files || []);
           if (!files.length) return;
-          var done = 0;
-          files.forEach(function (f) {
-            downscale(f).then(function (out) {
-              p.images = p.images || [];
-              p.images.push(null);
-              galPend()[p.images.length - 1] = out;
-              done++;
-              if (done === files.length) { drawGallery(); status(done + ' صور جاهزة للنشر — اضغط «نشر».'); }
-            }).catch(function () { done++; if (done === files.length) drawGallery(); });
+          var result = await Promise.allSettled(files.map(downscale));
+          var added = 0;
+          result.forEach(function (r) {
+            if (r.status !== 'fulfilled') return;
+            p.images = p.images || [];
+            p.images.push(null);
+            galPend()[p.images.length - 1] = r.value;
+            added++;
           });
+          drawGallery();
+          status(added === files.length ? 'الصور جاهزة للنشر.' : 'بعض الصور ما اترفعتش. جرّب ملف JPG أو PNG.',
+            added === files.length ? 'ok' : 'warn');
         });
-        gBox.appendChild(addBtn);
-        gBox.appendChild(multi);
+        upload.appendChild(multi);
+        gBox.appendChild(upload);
       }
       p.images = p.images || [];
       drawGallery();
