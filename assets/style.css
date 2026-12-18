@@ -1032,7 +1032,8 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
 
 body[data-lang="en"] {
   --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  /* headings in the serif, reading text in the sans */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   line-height: 1.65;
 }
 
@@ -1049,7 +1050,23 @@ body[data-lang="en"] .identity .bar,
 body[data-lang="en"] .who .lt,
 body[data-lang="en"] .lockup .lt { display: none; }
 
-body[data-lang="en"] .identity .title { font-family: var(--font-body); font-weight: 500; }
+/* the headline in the serif, the line under it in the same family's italic */
+body[data-lang="en"] .identity .name { font-weight: 600; }
+body[data-lang="en"] .identity .title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.35rem);
+  letter-spacing: 0;
+  color: var(--accent);
+}
+body[data-lang="en"] .wall-intro h1,
+body[data-lang="en"] .links-head h1,
+body[data-lang="en"] .portrait-name,
+body[data-lang="en"] .proj-head .lockup .ar,
+body[data-lang="en"] .wall .lockup .ar { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+body[data-lang="en"] .wall-intro .count,
+body[data-lang="en"] .links-note { font-family: var(--font-body); }
 body[data-lang="en"] .lockup .en,
 body[data-lang="en"] .lockup .lt { font-family: var(--font-body); }
 body[data-lang="en"] h1,
