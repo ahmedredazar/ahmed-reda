@@ -7,7 +7,10 @@
     "hero_note_ar": "أشتغل على المشروع من الفكرة إلى اللوحة: تخطيط الموقع، المساقط والواجهات، ثم موديل ثلاثي الأبعاد وإضاءة وإخراج.",
     "avail_ar": "متاح لعمل حر: نمذجة، رسم، وإخراج.",
     "city_ar": "الدقهلية، مصر",
-    "email": "ahmedredazark@gmail.com",
+    "email": {
+      "v": "ahmedredazark@gmail.com",
+      "ph": true
+    },
     "portrait": "assets/img/portrait-2.jpg",
     "portrait_name_ar": "مهندس أحمد رضا"
   },
@@ -180,7 +183,7 @@
           "image": null
         },
         {
-          "kind": "مسقط",
+          "kind": "تجربة النشر من الصفحة",
           "caption": "مسقط أفقي للدور الأرضي",
           "image": null
         },
@@ -246,7 +249,7 @@
     {
       "slug": "project-3",
       "ar": {
-        "v": "اسم المشروع",
+        "v": "تجربة النشر من الصفحة",
         "ph": true
       },
       "en": {
@@ -446,7 +449,10 @@
       "hero_note_ar": "I take a project from the first idea to the drawing sheet: site planning, plans and elevations, then a 3D model, lighting and a final render.",
       "avail_ar": "Available for freelance work: modelling, drafting and rendering.",
       "city_ar": "Dakahlia, Egypt",
-      "email": "ahmedredazark@gmail.com",
+      "email": {
+        "v": "ahmedredazark@gmail.com",
+        "ph": true
+      },
       "portrait": "assets/img/portrait-2.jpg",
       "portrait_name_ar": "Ahmed Reda — Architect"
     },
