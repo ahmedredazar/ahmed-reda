@@ -297,6 +297,14 @@
     head.appendChild(el('p', 'links-note', V(data.site.links_note_ar) || 'كل زر يفتح الحساب في نافذة جديدة.'));
     app.appendChild(head);
 
+    /* his portrait above the accounts, with the name under it */
+    var por = el('div', 'links-portrait');
+    var face = frame(V(data.site.portrait) || null, 'صورتك — بانتظار الملف', 'portrait');
+    if (!V(data.site.portrait)) face.appendChild(el('span', 'slot-tag', 'مؤقت'));
+    por.appendChild(face);
+    por.appendChild(el('span', 'portrait-name', V(data.site.portrait_name_ar) || 'مهندس أحمد رضا'));
+    app.appendChild(por);
+
     var grid = el('div', 'social-grid');
     (data.links || []).forEach(function (l) {
       var a = el('a', 'sbtn');
@@ -317,7 +325,7 @@
     });
     app.appendChild(grid);
 
-    var foot = el('footer', 'wall-foot');
+    var foot = el('footer', 'wall-foot links-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
     var lf = el('span', 'latin');
     lf.appendChild(el('span', null, V(data.site.name_en) + ' · '));
