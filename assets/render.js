@@ -32,7 +32,14 @@
   var V = function (x) { return x && typeof x === 'object' && 'v' in x ? x.v : (x == null ? '' : x); };
   var isPh = function (x) { return !!(x && typeof x === 'object' && x.ph); };
   /* placeholder copy is his to fill in, never something a visitor should read */
-  var realText = function (x) { return !!x && !isPh(x); };
+  var realText = function (x) {
+    if (isPh(x)) return false;
+    var value = V(x);
+    if (typeof value !== 'string') return typeof value === 'number';
+    var text = value.trim();
+    return !!text && !/^(?:detailed description|description)\s*[-–—]\s*waiting for your text\b/i.test(text)
+      && !/^(?:فقرة الوصف التفصيلي|الوصف)\s*[-–—]\s*(?:تنتظر|ينتظر) نصك/.test(text);
+  };
 
   function el(tag, cls, txt) {
     var n = document.createElement(tag);
