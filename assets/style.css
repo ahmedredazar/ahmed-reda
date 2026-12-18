@@ -913,3 +913,86 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
   a { text-decoration: none; }
   a[href^="http"]::after { content: " — " attr(href); font-size: 0.75em; color: #444; }
 }
+
+/* ==========================================================================
+   تواصل — one icon button per account
+   The mark alone is the button; the name and handle live in aria-label and
+   the tooltip, never as visible text.
+   ========================================================================== */
+
+.links-head {
+  margin-block: clamp(1.6rem, 4vw, 3.2rem) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.links-head h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-3);
+  margin: 0;
+  line-height: 1.2;
+}
+.links-note {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--step--1);
+  max-width: 42ch;
+}
+
+.social-grid {
+  --sbtn-bg: var(--paper);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.5vw, 1rem);
+  max-width: 760px;
+  margin-block: clamp(1.8rem, 5vw, 3.2rem) 0;
+  margin-inline: auto;
+}
+
+.sbtn {
+  --sbtn-bg: var(--paper);
+  flex: 0 0 auto;
+  width: clamp(88px, 12vw, 128px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  background: var(--sbtn-bg);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+.sbtn .mark { width: 44%; max-width: 34px; display: block; }
+.sbtn .mark svg { display: block; width: 100%; height: auto; fill: currentColor; }
+.sbtn:hover,
+.sbtn:focus-visible {
+  --sbtn-bg: var(--paper-2);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.sbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sbtn:active { transform: translateY(0); }
+
+@media (max-width: 640px) {
+  .social-grid { max-width: 420px; gap: 0.7rem; }
+  .sbtn { width: clamp(80px, 24vw, 112px); }
+  .sbtn .mark { width: 42%; max-width: 32px; }
+}
+
+/* the small link from the CV into the contact page */
+.more-links {
+  display: inline-block;
+  margin-block-start: 0.6rem;
+  font-size: var(--step--1);
+  color: var(--accent);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+.more-links:hover { color: var(--ink); }
+
+@media print {
+  .social-grid, .more-links { display: none; }
+}

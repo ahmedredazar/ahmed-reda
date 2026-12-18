@@ -121,6 +121,7 @@
       body.appendChild(certList());
     } else if (s.kind === 'contact') {
       body.appendChild(field('p', null, window.__content.site.email));
+      body.appendChild(moreLinks());
     }
     box.appendChild(body);
     sec.appendChild(box);
@@ -129,6 +130,12 @@
 
   var _email = '';
   function data_site_email() { return _email; }
+
+  function moreLinks() {
+    var a = el('a', 'more-links', 'كل الحسابات ←');
+    a.href = 'links.html';
+    return a;
+  }
 
   function certList() {
     var wrap = el('div', 'certs');
@@ -171,6 +178,7 @@
     var c = el('div', 'contact');
     c.appendChild(el('span', 'lbl', 'للعمل والاستفسار'));
     c.appendChild(field('span', null, site.email));
+    c.appendChild(moreLinks());
     f.appendChild(c);
     var legal = el('div', 'legal');
     legal.appendChild(el('div', null, '© 2026 ' + V(site.name_ar)));
@@ -214,6 +222,7 @@
         (s.items || []).forEach(function (i) { p2.appendChild(field('span', null, i.k)); });
       } else if (s.kind === 'contact') {
         p2.appendChild(field('span', null, site.email));
+        p2.appendChild(moreLinks());
         p2.id = 'contact';
       }
       row.appendChild(p2);
@@ -270,6 +279,43 @@
       wall.appendChild(a);
     });
     app.appendChild(wall);
+
+    var foot = el('footer', 'wall-foot');
+    foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    var lf = el('span', 'latin');
+    lf.appendChild(el('span', null, V(data.site.name_en) + ' · '));
+    lf.appendChild(field('span', null, data.site.city_ar));
+    foot.appendChild(lf);
+    app.appendChild(foot);
+  }
+
+  /* ---- contact: one icon button per account -------------------------------- */
+
+  function renderLinks(data, app) {
+    var head = el('div', 'links-head');
+    head.appendChild(el('h1', null, 'تواصل'));
+    head.appendChild(el('p', 'links-note', V(data.site.links_note_ar) || 'كل زر يفتح الحساب في نافذة جديدة.'));
+    app.appendChild(head);
+
+    var grid = el('div', 'social-grid');
+    (data.links || []).forEach(function (l) {
+      var a = el('a', 'sbtn');
+      a.href = l.url;
+      var isMail = l.url.indexOf('mailto:') === 0;
+      if (!isMail) { a.target = '_blank'; a.rel = 'noopener noreferrer me'; }
+      /* the visible button is the mark alone; the name and handle stay for
+         screen readers and as the hover tooltip */
+      a.setAttribute('aria-label', l.name + ' — ' + l.handle);
+      a.title = l.name + ' — ' + l.handle;
+      var ic = window.SOCIAL_ICONS && window.SOCIAL_ICONS[l.icon];
+      if (ic) {
+        var box = el('span', 'mark');
+        box.innerHTML = '<svg viewBox="' + ic.vb + '" aria-hidden="true" focusable="false">' + ic.body + '</svg>';
+        a.appendChild(box);
+      }
+      grid.appendChild(a);
+    });
+    app.appendChild(grid);
 
     var foot = el('footer', 'wall-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
@@ -371,6 +417,7 @@
         if (document.body.getAttribute('data-direction') === 'b') renderBoard(data, app);
         else renderSheet(data, app);
       } else if (view === 'wall') renderWall(data, app);
+      else if (view === 'links') renderLinks(data, app);
       else if (view === 'project') renderProject(data, app);
 
       document.dispatchEvent(new CustomEvent('content-ready'));

@@ -9,6 +9,7 @@ index.html        الرئيسية — السيرة (الاتجاه A: «لوح�
 index-a.html      نفس السيرة بالاتجاه A
 index-b.html      نفس السيرة بالاتجاه B: «البورد» (صورة كاملة والاسم عليها)
 work.html         الأعمال — صف واحد لكل مشروع، الصور مطفأة وتشتعل عند المرور
+links.html        تواصل — زر أيقونة لكل حساب (الاسم والمعرّف في aria-label والتلميح)
 project.html      صفحة مشروع واحدة، تُفتح بـ ?p=slug
 edit.html         صفحة النشر: تعديل كل المحتوى ونشره
 content.json      كل النصوص والبيانات والصور — المصدر الوحيد للمحتوى
@@ -16,6 +17,7 @@ assets/style.css  التصميم (متغيّرات، مكوّنات، الاتج
 assets/render.js  يرسم كل الصفحات من content.json
 assets/certs.js   فتح صورة الشهادة
 assets/wall.js    جعل الصورة الأقرب لمنتصف الشاشة حيّة على الموبايل
+assets/icons.js   علامات المنصات مرسومة داخل الصفحة (لا طلبات خارجية)
 assets/fonts/     IBM Plex Sans Arabic + Noto Kufi Arabic (خطوط مستضافة)
 assets/cert/      صور الشهادات
 assets/img/projects/ صور المشاريع

@@ -14,7 +14,8 @@
       "v": "ahmedredazark@gmail.com",
       "ph": true
     },
-    "works_note_ar": "اختر عملًا ليفتح كاملًا"
+    "works_note_ar": "اختر عملًا ليفتح كاملًا",
+    "links_note_ar": "حساباته على المنصات — كل زر يفتح الحساب في نافذة جديدة."
   },
   "sections": [
     {
@@ -375,6 +376,71 @@
         "ph": true
       },
       "image": null
+    }
+  ],
+  "links": [
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "handle": "@ahmedredaza",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/ahmedredaza/"
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "handle": "@ahmedredaza",
+      "icon": "threads",
+      "url": "https://www.threads.com/@ahmedredaza"
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "handle": "01148200023",
+      "icon": "whatsapp",
+      "url": "https://wa.me/201148200023"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "handle": "@ahmedredazar",
+      "icon": "telegram",
+      "url": "https://t.me/ahmedredazar"
+    },
+    {
+      "id": "behance",
+      "name": "Behance",
+      "handle": "ahmedelzarkawy",
+      "icon": "behance",
+      "url": "https://www.behance.net/ahmedelzarkawy"
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "handle": "@ahmedredazar.bsky.social",
+      "icon": "bluesky",
+      "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "handle": "ahmed-reda-18a0151b4",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat",
+      "handle": "ahmedreda.zar",
+      "icon": "snapchat",
+      "url": "https://www.snapchat.com/add/ahmedreda.zar"
+    },
+    {
+      "id": "email",
+      "name": "البريد",
+      "handle": "ahmedredazark@gmail.com",
+      "icon": "gmail",
+      "url": "mailto:ahmedredazark@gmail.com"
     }
   ]
 }
