@@ -46,6 +46,19 @@
   .status { font-size: var(--step--1); color: var(--ink-3); }
   .status.ok { color: #2f6b3a; }
   .status.err { color: var(--accent); }
+  .status.warn { color: #8a5a00; }
+  .status a { color: inherit; text-decoration: underline; margin-inline-start: .4rem; }
+  .status.busy::after {
+    content: '';
+    display: inline-block;
+    width: .55em; height: .55em;
+    margin-inline-start: .45em;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   .group { border-bottom: 1px solid var(--rule); padding-block: clamp(1.2rem, 2.6vw, 1.9rem); }
   .group > h2 {
@@ -270,8 +283,24 @@
   var EDIT_LANG = 'ar';
   function R() { return (EDIT_LANG === 'en' && state && state.en) ? state.en : state; }
   var pendingImages = {}; // key -> {base64, ext}
+  var BASE_SHA = null;    // sha of content.json when this page loaded it
+  var lastCommit = null;  // {sha, url} of the last successful publish
   var statusEl = document.getElementById('status');
-  document.getElementById('repo-name').textContent = OWNER + '/' + REPO;
+
+  /* any error anywhere shows on screen instead of leaving the page mute */
+  window.addEventListener('error', function (ev) {
+    var msg = ev && ev.message ? ev.message : 'خطأ غير معروف';
+    if (statusEl) status('خطأ في الصفحة: ' + msg + ' — ابلّغني بالخطوة اللي كنت بتعملها.', 'err');
+    var ls = document.getElementById('lock-status');
+    if (ls && !document.getElementById('lock').hidden) ls.textContent = 'خطأ في الصفحة: ' + msg;
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    var r = ev && ev.reason;
+    var msg = (r && (r.message || r)) || 'خطأ غير معروف';
+    if (statusEl) status('خطأ: ' + msg, 'err');
+  });
+  var repoNameEl = document.getElementById('repo-name');
+  if (repoNameEl) repoNameEl.textContent = OWNER + '/' + REPO;
 
   /* ---- helpers ---------------------------------------------------------- */
 
@@ -286,9 +315,20 @@
   function setV(obj, key, text, ph) { obj[key] = ph ? { v: text, ph: true } : text; }
 
   function status(msg, cls) {
+    if (!statusEl) return;
     statusEl.textContent = msg;
     statusEl.className = 'status' + (cls ? ' ' + cls : '');
+    if (lastCommit && cls !== 'err') {
+      var a = el('a');
+      a.href = lastCommit.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'نسخة ' + lastCommit.sha;
+      statusEl.appendChild(a);
+    }
   }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function norm(t) { try { return JSON.stringify(JSON.parse(t)); } catch (e) { return t; } }
 
   /* a labelled text field bound to obj[key], with a "مؤقت" toggle */
   function field(label, obj, key, opts) {
@@ -714,7 +754,23 @@
 
   /* ---- github ----------------------------------------------------------- */
 
-  function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
+  /* Some browsers (in-app webviews, private modes) throw on localStorage.
+     The editor must still open and publish, so fall back to memory and say so. */
+  var memStore = {};
+  var storeOk = true;
+  function storeGet(k) {
+    try { return localStorage.getItem(k) || ''; }
+    catch (e) { storeOk = false; return memStore[k] || ''; }
+  }
+  function storeSet(k, v) {
+    try { localStorage.setItem(k, v); }
+    catch (e) { storeOk = false; memStore[k] = v; }
+  }
+  function storeDel(k) {
+    try { localStorage.removeItem(k); } catch (e) { storeOk = false; }
+    delete memStore[k];
+  }
+  function token() { return storeGet(TOKEN_KEY); }
 
   /* Ask GitHub whether this token can actually write to the repo. A token
      that cannot push keeps the editor closed, so the page never half-works. */
@@ -782,30 +838,87 @@
     return r.json();
   }
 
+  /* the sha GitHub holds right now, or null when it cannot be read */
+  async function remoteSha() {
+    try {
+      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/content.json?ref=' + BRANCH, {
+        headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' }
+      });
+      if (!r.ok) return null;
+      var j = await r.json();
+      return j.sha || null;
+    } catch (e) { return null; }
+  }
+
+  /* GitHub Pages rebuilds after a push; this waits until the file the site
+     serves is the file we just published, and says how long it took. */
+  async function waitForSite(published) {
+    var want = norm(published);
+    var step = 8000;
+    for (var i = 1; i <= 22; i++) {
+      await sleep(step);
+      try {
+        var r = await fetch(SITE + 'content.json?ts=' + Date.now(), { cache: 'no-store' });
+        if (r.ok && norm(await r.text()) === want) return Math.round(i * step / 1000);
+      } catch (e) { /* keep waiting */ }
+      status('اتنشر ✓ — بستنى الموقع يظهر التغيير… ' + Math.round(i * step / 1000) + 'ث', 'ok');
+    }
+    return 0;
+  }
+
+  function emptyProjects() {
+    return state.projects.filter(function (p) {
+      return !getV(p.ar) && !getV(p.en) && !p.hero && !(p.drawings && p.drawings.length);
+    });
+  }
+
   async function publish() {
-    if (!token()) { status('لا يوجد توكن: لا يمكن النشر. افتح الصفحة بالتوكن أولًا.', 'err'); closeEditor(); return; }
+    var btn = document.getElementById('publish');
+    status('بدأت النشر…', 'busy');
+    if (btn) btn.disabled = true;
     if (!token()) {
-      status('لا يوجد توكن محفوظ: احفظ التوكن أولًا، أو نزّل نسخة وارفعها بنفسك.', 'err');
+      status('لا يوجد توكن في هذا المتصفح: النشر محتاج توكن GitHub. اكتبه في خانة التوكن تحت واضغط «حفظ التوكن»، وبعدين انشر تاني.', 'err');
+      if (btn) btn.disabled = false;
       return;
     }
-    var btn = document.getElementById('publish');
+
+    var empty = emptyProjects();
+    if (empty.length) {
+      var go = confirm('في ' + empty.length + ' مشروع من غير اسم ومن غير صورة. هيتنشروا فاضيين على صفحة الأعمال.\n\nتحب تنشر برضه؟ (اختيار «إلغاء» يوقف النشر عشان تملأهم أو تحذفهم)');
+      if (!go) { status('النشر متوقف: املأ المشاريع الفاضية أو احذفها، وبعدين انشر.', 'warn'); return; }
+    }
+
     btn.disabled = true;
     try {
+      var nowSha = await remoteSha();
+      if (BASE_SHA && nowSha && nowSha !== BASE_SHA) {
+        var overwrite = confirm('ملف المحتوى اتغيّر على GitHub بعد ما فتحت الصفحة (يمكن من جهاز تاني).\n\nلو نشرت الآن، التغيير اللي هناك هيتلغى. تنشر نسختك؟');
+        if (!overwrite) { status('النشر متوقف. اعمل تحديث للصفحة عشان تبدأ من آخر نسخة موجودة.', 'warn'); btn.disabled = false; return; }
+      }
+
       var keys = Object.keys(pendingImages);
       for (var i = 0; i < keys.length; i++) {
         var key = keys[i];
-        status('رفع صورة ' + (i + 1) + ' من ' + keys.length + '…');
+        status('برفع صورة ' + (i + 1) + ' من ' + keys.length + '…', 'busy');
         var path = pathFor(key);
         await putFile(path, pendingImages[key].base64, 'صورة: ' + path);
         setPath(key, path);
         delete pendingImages[key];
       }
-      status('كتابة المحتوى…');
-      await putFile('content.json', b64utf8(JSON.stringify(state, null, 2)), 'تحديث السيرة والأعمال');
-      status('تم النشر. يظهر على الموقع خلال دقيقة تقريبًا.', 'ok');
+
+      status('بكتب المحتوى على GitHub…', 'busy');
+      var res = await putFile('content.json', b64utf8(JSON.stringify(state, null, 2)), 'تحديث السيرة والأعمال');
+      var sha = (res && res.commit && res.commit.sha) ? res.commit.sha : '';
+      BASE_SHA = (res && res.content && res.content.sha) ? res.content.sha : BASE_SHA;
+      lastCommit = sha ? { sha: sha.slice(0, 7), url: 'https://github.com/' + OWNER + '/' + REPO + '/commit/' + sha } : null;
       renderAll();
+      status('اتنشر ✓ — بستنى الموقع يظهر التغيير…', 'ok');
+
+      var secs = await waitForSite(JSON.stringify(state, null, 2));
+      if (secs) status('اتنشر ✓ وظهر على الموقع بعد ' + secs + ' ثانية. لو الصفحة مفتوحة عندك، اعمل تحديث لها.', 'ok');
+      else status('اتنشر ✓ على GitHub، لكن الموقع لسه بيوري النسخة القديمة بعد ٣ دقايق. التغيير مش ضايع: افتح النسخة وشوف حالة النشر، أو جرّب تحديث الصفحة بعد شوية.', 'warn');
     } catch (e) {
-      status('فشل النشر: ' + e.message, 'err');
+      status('فشل النشر: ' + e.message + ' — مفيش حاجة اتغيّرت على الموقع.', 'err');
     }
     btn.disabled = false;
   }
@@ -826,6 +939,7 @@
     .then(function (data) {
       state = data;
       renderAll();
+      if (token()) remoteSha().then(function (sh) { BASE_SHA = sh; });
       document.querySelectorAll('[data-edit-lang]').forEach(function (b) {
         b.addEventListener('click', function () { setEditLang(b.getAttribute('data-edit-lang')); });
       });
@@ -849,10 +963,12 @@
     st.textContent = 'جارٍ التحقق…';
     checkToken(t).then(function (res) {
       if (!res.ok) { st.textContent = lockMessage(res); return; }
-      localStorage.setItem(TOKEN_KEY, t);
+      storeSet(TOKEN_KEY, t);
       document.getElementById('tok').value = t;
       st.textContent = '';
       openEditor();
+      if (!storeOk) status('المتصفح ده مش بيحفظ التوكن — هيفضل في الذاكرة لحد ما تقفل الصفحة.', 'warn');
+      remoteSha().then(function (sh) { BASE_SHA = sh; });
       status('تم الفتح. التعديلات تُنشر بتوكنك.');
     });
   });
@@ -863,11 +979,11 @@
   document.getElementById('save-token').addEventListener('click', function () {
     var v = document.getElementById('tok').value.trim();
     if (!v) { status('اكتب التوكن أولًا.', 'err'); return; }
-    localStorage.setItem(TOKEN_KEY, v);
+    storeSet(TOKEN_KEY, v);
     status('تم حفظ التوكن في هذا المتصفح.', 'ok');
   });
   document.getElementById('forget-token').addEventListener('click', function () {
-    localStorage.removeItem(TOKEN_KEY);
+    storeDel(TOKEN_KEY);
     document.getElementById('tok').value = '';
     status('تم حذف التوكن من هذا المتصفح.');
   });
@@ -887,6 +1003,15 @@
       });
     }
     renderProjects();
+    var cards = document.querySelectorAll('#projects .card');
+    var last = cards[cards.length - 1];
+    if (last) {
+      last.open = true;
+      last.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var firstInput = last.querySelector('input[type="text"]');
+      if (firstInput) firstInput.focus({ preventScroll: true });
+    }
+    status('اتضاف مشروع جديد (' + n + ') — اكتب اسمه، وبعدين انشر.', 'ok');
   });
 
   document.getElementById('add-cert').addEventListener('click', function () {
