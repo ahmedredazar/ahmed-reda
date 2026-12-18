@@ -157,17 +157,31 @@ window.SB = (function () {
         facts: p.facts || [],
         drawings: p.drawings || [],
         hero_url: p.hero || null,
+        video_url: p.video || null,
         sort_order: i,
         published: true
       };
     });
-    return fetch(URL + '/rest/v1/projects?on_conflict=slug', {
-      method: 'POST',
-      headers: headers({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
-      body: JSON.stringify(rows)
-    }).then(function (r) {
-      if (!r.ok) return r.text().then(function (t) { throw new Error('حفظ المشاريع: ' + r.status + ' ' + t.slice(0, 160)); });
-      return true;
+    function post(list) {
+      return fetch(URL + '/rest/v1/projects?on_conflict=slug', {
+        method: 'POST',
+        headers: headers({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify(list)
+      });
+    }
+    return post(rows).then(function (r) {
+      if (r.ok) return true;
+      return r.text().then(function (t) {
+        /* the table may not have a video column yet: save the rest, and say so */
+        if (r.status === 400 && t.indexOf('video_url') >= 0) {
+          var stripped = rows.map(function (row) { var c = {}; Object.keys(row).forEach(function (k) { if (k !== 'video_url') c[k] = row[k]; }); return c; });
+          return post(stripped).then(function (r2) {
+            if (!r2.ok) return r2.text().then(function (t2) { throw new Error('حفظ المشاريع: ' + r2.status + ' ' + t2.slice(0, 160)); });
+            throw new Error('اتحفظ المحتوى، لكن الفيديو محتاج عمود video_url في جدول projects عشان يتحفظ.');
+          });
+        }
+        throw new Error('حفظ المشاريع: ' + r.status + ' ' + t.slice(0, 160));
+      });
     });
   }
 
