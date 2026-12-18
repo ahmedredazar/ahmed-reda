@@ -284,6 +284,7 @@
   function R() { return (EDIT_LANG === 'en' && state && state.en) ? state.en : state; }
   var pendingImages = {}; // key -> {base64, ext}
   var BASE_SHA = null;    // sha of content.json when this page loaded it
+  var BASE_STATE = null;  // the content this page loaded, untouched
   var lastCommit = null;  // {sha, url} of the last successful publish
   var statusEl = document.getElementById('status');
 
@@ -838,6 +839,52 @@
     return r.json();
   }
 
+  /* Publish only what he changed. Anything that changed on GitHub since the
+     page loaded (another tab, another device) is kept, not overwritten. */
+  function sameJSON(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+  function merge3(base, mine, theirs) {
+    if (sameJSON(mine, base)) return theirs;
+    if (sameJSON(theirs, base)) return mine;
+    if (Array.isArray(mine) && Array.isArray(theirs)) {
+      /* a project or row added or removed here is a structural change: keep ours */
+      if (!Array.isArray(base) || mine.length !== base.length) return mine;
+      return mine.map(function (m, i) { return merge3(base[i], m, theirs[i]); });
+    }
+    if (mine && theirs && typeof mine === 'object' && typeof theirs === 'object'
+        && !Array.isArray(mine) && !Array.isArray(theirs)) {
+      var b = (base && typeof base === 'object') ? base : {};
+      var keys = {};
+      [mine, theirs, b].forEach(function (o) { Object.keys(o || {}).forEach(function (k) { keys[k] = 1; }); });
+      var out = {};
+      Object.keys(keys).forEach(function (k) {
+        var hasM = Object.prototype.hasOwnProperty.call(mine, k);
+        var hasT = Object.prototype.hasOwnProperty.call(theirs, k);
+        var hasB = Object.prototype.hasOwnProperty.call(b, k);
+        if (!hasM) { if (!hasB && hasT) out[k] = theirs[k]; return; }
+        if (!hasT) { out[k] = mine[k]; return; }
+        out[k] = merge3(b[k], mine[k], theirs[k]);
+      });
+      return out;
+    }
+    return mine; /* he edited it here: his value wins */
+  }
+
+  /* the content.json GitHub holds right now, or null */
+  async function remoteContent() {
+    try {
+      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/content.json?ref=' + BRANCH, {
+        headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' }
+      });
+      if (!r.ok) return null;
+      var j = await r.json();
+      var bin = atob((j.content || '').replace(/\s/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return null; }
+  }
+
   /* the sha GitHub holds right now, or null when it cannot be read */
   async function remoteSha() {
     try {
@@ -890,10 +937,16 @@
 
     btn.disabled = true;
     try {
-      var nowSha = await remoteSha();
-      if (BASE_SHA && nowSha && nowSha !== BASE_SHA) {
-        var overwrite = confirm('ملف المحتوى اتغيّر على GitHub بعد ما فتحت الصفحة (يمكن من جهاز تاني).\n\nلو نشرت الآن، التغيير اللي هناك هيتلغى. تنشر نسختك؟');
-        if (!overwrite) { status('النشر متوقف. اعمل تحديث للصفحة عشان تبدأ من آخر نسخة موجودة.', 'warn'); btn.disabled = false; return; }
+      status('بقرا آخر نسخة على GitHub…', 'busy');
+      var theirs = await remoteContent();
+      var mergedNote = '';
+      if (theirs && BASE_STATE) {
+        var merged = merge3(BASE_STATE, state, theirs);
+        if (!sameJSON(merged, state)) {
+          state = merged;
+          renderAll();
+          mergedNote = ' (ضمّنت معاها تعديلات كانت على GitHub)';
+        }
       }
 
       var keys = Object.keys(pendingImages);
@@ -912,10 +965,12 @@
       BASE_SHA = (res && res.content && res.content.sha) ? res.content.sha : BASE_SHA;
       lastCommit = sha ? { sha: sha.slice(0, 7), url: 'https://github.com/' + OWNER + '/' + REPO + '/commit/' + sha } : null;
       renderAll();
-      status('اتنشر ✓ — بستنى الموقع يظهر التغيير…', 'ok');
+      if (mergedNote) status('اتنشر ✓' + mergedNote + ' — بستنى الموقع يظهر التغيير…', 'ok');
+      else status('اتنشر ✓ — بستنى الموقع يظهر التغيير…', 'ok');
 
       var secs = await waitForSite(JSON.stringify(state, null, 2));
-      if (secs) status('اتنشر ✓ وظهر على الموقع بعد ' + secs + ' ثانية. لو الصفحة مفتوحة عندك، اعمل تحديث لها.', 'ok');
+      BASE_STATE = JSON.parse(JSON.stringify(state));
+      if (secs) status('اتنشر ✓' + mergedNote + ' وظهر على الموقع بعد ' + secs + ' ثانية. لو الصفحة مفتوحة عندك، اعمل تحديث لها.', 'ok');
       else status('اتنشر ✓ على GitHub، لكن الموقع لسه بيوري النسخة القديمة بعد ٣ دقايق. التغيير مش ضايع: افتح النسخة وشوف حالة النشر، أو جرّب تحديث الصفحة بعد شوية.', 'warn');
     } catch (e) {
       status('فشل النشر: ' + e.message + ' — مفيش حاجة اتغيّرت على الموقع.', 'err');
@@ -938,6 +993,7 @@
     .then(function (r) { return r.json(); })
     .then(function (data) {
       state = data;
+      BASE_STATE = JSON.parse(JSON.stringify(data));
       renderAll();
       if (token()) remoteSha().then(function (sh) { BASE_SHA = sh; });
       document.querySelectorAll('[data-edit-lang]').forEach(function (b) {
