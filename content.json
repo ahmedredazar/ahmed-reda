@@ -273,12 +273,12 @@
       ],
       "facts": [],
       "drawings": [],
-      "video": null
+      "video": "assets/video/test.mp4"
     },
     {
       "slug": "project-4",
       "ar": {
-        "v": "اسم تجربة الدمج",
+        "v": "اسم المشروع",
         "ph": true
       },
       "en": {
@@ -658,11 +658,14 @@
         ],
         "facts": [],
         "drawings": [],
-        "video": null
+        "video": "assets/video/test.mp4"
       },
       {
         "slug": "project-4",
-        "ar": "Project name",
+        "ar": {
+          "v": "اسم المشروع",
+          "ph": true
+        },
         "en": "Project name",
         "kind": "Type",
         "year": "—",
@@ -774,6 +777,5 @@
         "url": "mailto:ahmedredazark@gmail.com"
       }
     ]
-  },
-  "_rev": "merge-test-2"
+  }
 }
