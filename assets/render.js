@@ -606,10 +606,13 @@
     return true;
   }
 
+  /* the renderer says when the page is drawn; the slow tick is only a net for
+     a connection that takes its time, so the mark is never silently missing */
+  document.addEventListener('content-ready', place);
   var tries = 0;
   var timer = setInterval(function () {
     tries += 1;
-    if (place() || tries > 100) clearInterval(timer);
+    if (place() || tries > 600) clearInterval(timer);
   }, 120);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
   else place();
