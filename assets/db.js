@@ -68,7 +68,8 @@ window.SB = (function () {
 
   /* ---- sign-in with a magic link ---------------------------------------- */
   function sendLink(email) {
-    return fetch(URL + '/auth/v1/otp', {
+    var back = location.origin + location.pathname.replace(/[^/]*$/, '') + 'edit.html';
+    return fetch(URL + '/auth/v1/otp?redirect_to=' + encodeURIComponent(back), {
       method: 'POST',
       headers: { apikey: KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, create_user: true })

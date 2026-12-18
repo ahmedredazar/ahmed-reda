@@ -315,7 +315,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=94caa13d"></script>
+<script src="assets/db.js?v=d0e78ef2"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -1271,6 +1271,37 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
+  /* ---- a link that came back broken -------------------------------------- */
+  /* Supabase sends failures back in the fragment too. He should read one plain
+     line and get a fresh link, never a GitHub 404 or a silent page. */
+  function handleLinkFragment() {
+    var h = location.hash || '';
+    if (h.indexOf('error=') < 0) return;
+    var msg = '';
+    try {
+      var p = {};
+      h.slice(1).split('&').forEach(function (kv) {
+        var i = kv.indexOf('=');
+        p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+      });
+      msg = (p.error_code || '') + ' ' + (p.error_description || '');
+    } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.search);
+    var st = document.getElementById('sb-status');
+    var btn = document.getElementById('sb-send');
+    var expired = msg.indexOf('otp_expired') >= 0 || msg.indexOf('invalid') >= 0;
+    if (st) {
+      st.className = 'status err';
+      st.textContent = expired ? 'اللينك انتهت صلاحيتها — اطلب واحد جديد.' : 'اللينك مش مظبوط — اطلب واحد جديد.';
+    }
+    if (btn) {
+      btn.textContent = 'اطلب لينك جديد';
+      /* an expired link is not a send: let him ask again right away */
+      try { localStorage.removeItem('sb-link-sent'); } catch (e) {}
+      btn.disabled = false;
+    }
+  }
+
   /* ---- boot ------------------------------------------------------------- */
 
   fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
@@ -1288,6 +1319,7 @@
       /* a magic link comes back with the tokens in the URL */
       var fromLink = window.SB ? window.SB.takeHashSession() : null;
       if (fromLink) status('تم تسجيل الدخول ✓');
+      handleLinkFragment();
       var rg = document.getElementById('repo-name-gate');
       if (rg) rg.textContent = OWNER + '/' + REPO;
       /* signed in with the database account: no token needed at all */
