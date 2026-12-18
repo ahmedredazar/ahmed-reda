@@ -377,7 +377,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=515e715a"></script>
+<script src="assets/db.js?v=e45feed6"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -1401,6 +1401,13 @@
     }
   }
 
+  function siteWithoutProjects(data) {
+    var copy = Object.assign({}, data);
+    delete copy.projects;
+    if (copy.en) { copy.en = Object.assign({}, copy.en); delete copy.en.projects; }
+    return copy;
+  }
+
   function mediaSnapshot(projects) {
     return projects.map(function (p) {
       return [p.slug, p.hero || null, p.plan || null,
@@ -1464,10 +1471,23 @@
 
     await requireCurrentDb();
     var expectedMedia = mediaSnapshot(state.projects);
-    status('بحفظ المشاريع…', 'busy');
-    await window.SB.upsertProjects(state.projects);
-    status('بحفظ بيانات السيرة…', 'busy');
-    await window.SB.saveSite(state);
+    var changedProjects = [];
+    var positions = [];
+    state.projects.forEach(function (project, index) {
+      var base = BASE_STATE.projects[index];
+      if (!sameDbSnapshot(project, base)) {
+        changedProjects.push(project);
+        positions.push(index);
+      }
+    });
+    if (changedProjects.length) {
+      status('بحفظ المشاريع اللي اتعدلت…', 'busy');
+      await window.SB.upsertProjects(changedProjects, positions);
+    }
+    if (!sameDbSnapshot(siteWithoutProjects(state), siteWithoutProjects(BASE_STATE))) {
+      status('بحفظ بيانات السيرة…', 'busy');
+      await window.SB.saveSite(state);
+    }
     lastCommit = null;
     renderAll();
 

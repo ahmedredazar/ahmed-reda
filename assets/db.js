@@ -203,7 +203,7 @@ window.SB = (function () {
     });
   }
 
-  function upsertProjects(projects) {
+  function upsertProjects(projects, positions) {
     var rows = projects.map(function (p, i) {
       return {
         slug: p.slug,
@@ -218,7 +218,7 @@ window.SB = (function () {
         images: (p.images || []).filter(Boolean),
         hero_url: p.hero || null,
         video_url: p.video || null,
-        sort_order: i,
+        sort_order: positions ? positions[i] : i,
         published: true
       };
     });
