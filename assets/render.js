@@ -567,3 +567,50 @@
       console.error(err);
     });
 })();
+
+/* ---- his signature ------------------------------------------------------
+   One mark, placed where a signed page carries it: under the CV sheet, just
+   above the contact foot, and on the foot of the wall. Drawn by script so the
+   hand-stitched pages keep a single source for it. */
+(function () {
+  var SRC = 'assets/signature.svg';
+
+  function mark(cls) {
+    var img = document.createElement('img');
+    img.className = 'signature' + (cls ? ' ' + cls : '');
+    img.src = SRC;
+    img.alt = 'أحمد رضا';
+    img.width = 1074;
+    img.height = 467;
+    img.decoding = 'async';
+    return img;
+  }
+
+  function place() {
+    if (document.body.getAttribute('data-view') === 'cv') {
+      var app = document.getElementById('app');
+      var foot = app && app.querySelector('.sheet-foot');
+      if (!foot || app.querySelector('.signature-block')) return !!foot;
+      var box = document.createElement('div');
+      box.className = 'signature-block';
+      box.appendChild(mark());
+      app.insertBefore(box, foot);
+      return true;
+    }
+    var wfoot = document.querySelector('.wall-foot');
+    if (!wfoot || wfoot.querySelector('.signature')) return !!wfoot;
+    var line = document.createElement('div');
+    line.className = 'signature-line';
+    line.appendChild(mark());
+    wfoot.insertBefore(line, wfoot.firstChild);
+    return true;
+  }
+
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries += 1;
+    if (place() || tries > 100) clearInterval(timer);
+  }, 120);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
+  else place();
+})();
