@@ -466,15 +466,14 @@
     /* Every secondary image shares this grid and opens its own page. */
     var shots = projectShots(p);
     if (shots.length) {
-      var grid = el('div', 'proj-gal');
+      var grid = el('div', 'wall proj-gal');
       shots.forEach(function (shot, i) {
-        var a = el('a', 'gal-cell');
+        var a = el('a', 'plate gal-cell');
         a.href = page('image.html') + '?p=' + encodeURIComponent(p.slug) + '&i=' + i;
         var label = shot.caption || (EN ? 'Image ' : 'صورة ') + (i + 1);
         a.setAttribute('aria-label', label);
-        var f = el('figure');
-        f.appendChild(frame(shot.src, '', 'frame', label));
-        a.appendChild(f);
+        a.appendChild(frame(shot.src, '', 'frame', label));
+        a.appendChild(el('div', 'veil'));
         grid.appendChild(a);
       });
       app.appendChild(grid);
