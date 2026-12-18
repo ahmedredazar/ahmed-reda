@@ -7,10 +7,7 @@
     "hero_note_ar": "أشتغل على المشروع من الفكرة إلى اللوحة: تخطيط الموقع، المساقط والواجهات، ثم موديل ثلاثي الأبعاد وإضاءة وإخراج.",
     "avail_ar": "متاح لعمل حر: نمذجة، رسم، وإخراج.",
     "city_ar": "الدقهلية، مصر",
-    "email": {
-      "v": "ahmedredazark@gmail.com",
-      "ph": true
-    },
+    "email": "ahmedredazark@gmail.com",
     "portrait": "assets/img/portrait-2.jpg",
     "portrait_name_ar": "مهندس أحمد رضا"
   },
@@ -449,10 +446,7 @@
       "hero_note_ar": "I take a project from the first idea to the drawing sheet: site planning, plans and elevations, then a 3D model, lighting and a final render.",
       "avail_ar": "Available for freelance work: modelling, drafting and rendering.",
       "city_ar": "Dakahlia, Egypt",
-      "email": {
-        "v": "ahmedredazark@gmail.com",
-        "ph": true
-      },
+      "email": "ahmedredazark@gmail.com",
       "portrait": "assets/img/portrait-2.jpg",
       "portrait_name_ar": "Ahmed Reda — Architect"
     },

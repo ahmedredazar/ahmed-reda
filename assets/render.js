@@ -203,7 +203,7 @@
     var f = el('footer', 'sheet-foot');
     var c = el('div', 'contact');
     c.appendChild(el('span', 'lbl', T.workFor));
-    c.appendChild(field('span', null, site.email));
+    c.appendChild(field('span', 'mail', site.email));
     c.appendChild(moreLinks());
     f.appendChild(c);
     var legal = el('div', 'legal');
