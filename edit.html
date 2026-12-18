@@ -82,7 +82,9 @@
   .fld input { width: 100%; box-sizing: border-box; }
   .btn.wide { width: 100%; }
   .linklike { background: none; border: 0; padding: .2rem 0; color: var(--ink-3); text-decoration: underline; font: inherit; cursor: pointer; }
-  .ed-top { display: flex; justify-content: flex-start; margin-block-end: .8rem; }
+  .ed-top { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-start; margin-block-end: .8rem; }
+  .pwbox { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; margin-block-end: 1.2rem; max-width: 26rem; }
+  .pwbox .fld input { width: 100%; box-sizing: border-box; }
   .lock-line { margin: 0 0 .8rem; font-size: var(--step--1); color: var(--ink-2); }
   .alt { margin-block-start: 1.2rem; font-size: var(--step--1); color: var(--ink-3); }
   .alt summary { cursor: pointer; padding-block: .4rem; }
@@ -253,7 +255,18 @@
   </section>
 
   <div id="editor" hidden>
-    <div class="ed-top"><button class="btn ghost" id="signout" type="button">تسجيل خروج</button></div>
+    <div class="ed-top">
+      <button class="btn ghost" id="signout" type="button">تسجيل خروج</button>
+      <button class="btn ghost" id="pw-open" type="button">تغيير كلمة السر</button>
+    </div>
+
+    <div class="pwbox" id="pwbox" hidden>
+      <label class="fld"><span>الإيميل</span><input type="email" id="pw-email" dir="ltr" value="ahmdreda@proton.me" autocomplete="username"></label>
+      <label class="fld"><span>كلمة السر الجديدة</span><input type="password" id="pw-new" dir="ltr" autocomplete="new-password"></label>
+      <label class="fld"><span>تأكيد كلمة السر</span><input type="password" id="pw-conf" dir="ltr" autocomplete="new-password"></label>
+      <button class="btn" id="pw-save" type="button">حفظ</button>
+      <p class="status" id="pw-status"></p>
+    </div>
 
   <p class="how">
     <b>كل ما تعدّله هنا يُحفظ في الموقع نفسه.</b>
@@ -332,7 +345,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=fad2ec5a"></script>
+<script src="assets/db.js?v=0e700562"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -1406,6 +1419,32 @@
   if (sbForgot) sbForgot.addEventListener('click', function () {
     var b = document.getElementById('sb-send');
     if (b) b.click();
+  });
+
+  /* his own password, set from the page — never sent through a chat */
+  var pwOpen = document.getElementById('pw-open');
+  if (pwOpen) pwOpen.addEventListener('click', function () {
+    var b = document.getElementById('pwbox');
+    b.hidden = !b.hidden;
+    if (!b.hidden) document.getElementById('pw-new').focus();
+  });
+  var pwSave = document.getElementById('pw-save');
+  if (pwSave) pwSave.addEventListener('click', function () {
+    var st = document.getElementById('pw-status');
+    var email = (document.getElementById('pw-email').value || '').trim();
+    var a = document.getElementById('pw-new').value || '';
+    var b = document.getElementById('pw-conf').value || '';
+    if (!email || email.indexOf('@') < 0) { st.className = 'status err'; st.textContent = 'اكتب إيميل صحيح.'; return; }
+    if (a.length < 8) { st.className = 'status err'; st.textContent = 'كلمة السر 8 حروف على الأقل.'; return; }
+    if (a !== b) { st.className = 'status err'; st.textContent = 'الكلمتين مش زي بعض.'; return; }
+    st.className = 'status busy'; st.textContent = 'بحفظ…';
+    window.SB.updatePassword(email, a).then(function (res) {
+      if (!res.ok) { st.className = 'status err'; st.textContent = 'تعذّر الحفظ: ' + res.message; return; }
+      st.className = 'status ok';
+      st.textContent = 'اتحفظت. تدخل بيها من المرة الجاية — الإيميل ' + email + '.';
+      document.getElementById('pw-new').value = '';
+      document.getElementById('pw-conf').value = '';
+    });
   });
 
   /* out: clears the database session and the saved token, gate comes back */

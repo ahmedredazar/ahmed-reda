@@ -128,6 +128,20 @@ window.SB = (function () {
   function signOut() { saveSession(null); }
 
   /* password sign-in: no email, no wait */
+  /* set or change the password on the signed-in account */
+  function updatePassword(email, password) {
+    var s = session();
+    if (!s) return Promise.resolve({ ok: false, message: 'مش مسجل دخول.' });
+    return fetch(URL + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { return { ok: false, message: t.slice(0, 200) }; });
+      return { ok: true };
+    }).catch(function (e) { return { ok: false, message: String(e.message || e) }; });
+  }
+
   function signInPassword(email, password) {
     return fetch(URL + '/auth/v1/token?grant_type=password', {
       method: 'POST',
@@ -221,6 +235,6 @@ window.SB = (function () {
     URL: URL, KEY: KEY,
     content: content, session: session, saveSession: saveSession,
     sendLink: sendLink, takeHashSession: takeHashSession, currentUser: currentUser,
-    signOut: signOut, signInPassword: signInPassword, upload: upload, upsertProjects: upsertProjects, saveSite: saveSite
+    signOut: signOut, signInPassword: signInPassword, updatePassword: updatePassword, upload: upload, upsertProjects: upsertProjects, saveSite: saveSite
   };
 })();
