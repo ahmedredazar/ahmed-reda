@@ -539,8 +539,10 @@
       document.dispatchEvent(new CustomEvent('content-ready'));
     })
     .catch(function (err) {
+      /* only when the page really is empty: a late failure after the content
+         has already drawn must never put an error line under his work */
       var app = document.getElementById('app');
-      if (app) app.appendChild(el('p', null, T.loadError));
+      if (app && !app.children.length) app.appendChild(el('p', null, T.loadError));
       console.error(err);
     });
 })();
