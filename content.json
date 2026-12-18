@@ -273,7 +273,7 @@
       ],
       "facts": [],
       "drawings": [],
-      "video": "assets/video/test.mp4"
+      "video": null
     },
     {
       "slug": "project-4",
@@ -658,7 +658,7 @@
         ],
         "facts": [],
         "drawings": [],
-        "video": "assets/video/test.mp4"
+        "video": null
       },
       {
         "slug": "project-4",
