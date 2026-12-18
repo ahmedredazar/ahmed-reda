@@ -31,6 +31,8 @@
   function page(name) { return EN ? name.replace('.html', '-en.html') : name; }
   var V = function (x) { return x && typeof x === 'object' && 'v' in x ? x.v : (x == null ? '' : x); };
   var isPh = function (x) { return !!(x && typeof x === 'object' && x.ph); };
+  /* placeholder copy is his to fill in, never something a visitor should read */
+  var realText = function (x) { return !!x && !isPh(x); };
 
   function el(tag, cls, txt) {
     var n = document.createElement(tag);
@@ -125,7 +127,7 @@
     if (s.id === 'contact') body.id = 'contact';
 
     if (s.kind === 'text') {
-      (s.body || []).forEach(function (p) { body.appendChild(field('p', null, p)); });
+      (s.body || []).filter(realText).forEach(function (p) { body.appendChild(field('p', null, p)); });
     } else if (s.kind === 'items') {
       (s.items || []).forEach(function (it) {
         var row = el('div', 'item');
@@ -427,7 +429,7 @@
 
     var fig = el('figure', 'proj-figure');
     fig.appendChild(frame(p.hero, T.hero, 'frame', V(p.ar)));
-    if (V(p.summary)) fig.appendChild(el('figcaption', null, V(p.summary)));
+    if (realText(p.summary) && V(p.summary)) fig.appendChild(el('figcaption', null, V(p.summary)));
     app.appendChild(fig);
 
     /* extra images: one cell each, and each cell opens its own page */
@@ -445,15 +447,17 @@
       app.appendChild(grid);
     }
 
-    if ((p.body && p.body.length) || (p.facts && p.facts.length)) {
+    var paras = (p.body || []).filter(realText);
+    var factRows = (p.facts || []).filter(function (f) { return realText(f && f.v); });
+    if (paras.length || factRows.length) {
       var bodyWrap = el('div', 'proj-body');
       var text = el('div', 'text');
-      (p.body || []).forEach(function (par) { text.appendChild(field('p', null, par)); });
+      paras.forEach(function (par) { text.appendChild(field('p', null, par)); });
       bodyWrap.appendChild(text);
-      if (p.facts && p.facts.length) {
+      if (factRows.length) {
         var facts = el('div', 'facts');
         var dl = el('dl');
-        p.facts.forEach(function (f) {
+        factRows.forEach(function (f) {
           var row = el('div');
           row.appendChild(el('dt', null, V(f.k)));
           row.appendChild(field('dd', null, f.v));
