@@ -181,15 +181,6 @@
        present, the editor stays closed. -->
   <section class="lock" id="lock">
     <h1>الدخول للنشر</h1>
-    <div class="signin">
-      <p class="how"><b>الدخول بالإيميل:</b> اكتب إيميلك، هيوصلك لينك، افتحه وهترجع هنا مسجل الدخول.
-        بعد كده النشر يشتغل من غير أي توكن.</p>
-      <div class="row-inline">
-        <input type="email" id="sb-email" dir="ltr" placeholder="you@example.com" autocomplete="email">
-        <button class="btn" id="sb-send" type="button">أرسل لي لينك الدخول</button>
-      </div>
-      <p class="status" id="sb-status"></p>
-    </div>
 
     <p class="lock-lede">
       صفحة النشر مفتوحة لأي زائر، لكن لا شيء يُنشر منها بدون توكن GitHub الخاص بك.
@@ -207,6 +198,16 @@
       بصلاحية <b>Contents: Read and write</b> على مستودع <span dir="ltr" id="repo-name-gate"></span>.
       <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء توكن</a>
     </p>
+
+    <div class="signin">
+      <p class="how"><b>الدخول بالإيميل (جديد، تحت التجربة):</b> اكتب إيميلك، هيوصلك لينك، افتحه من نفس المتصفح
+        وهترجع هنا مسجل الدخول — وبعدها النشر يشتغل من غير توكن. لحد ما نتأكد إن اللينك بيوصل، استخدم التوكن فوق.</p>
+      <div class="row-inline">
+        <input type="email" id="sb-email" dir="ltr" placeholder="you@example.com" autocomplete="email">
+        <button class="btn ghost" id="sb-send" type="button">أرسل لي لينك الدخول</button>
+      </div>
+      <p class="status" id="sb-status"></p>
+    </div>
   </section>
 
   <div id="editor" hidden>
