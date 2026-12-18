@@ -375,6 +375,8 @@
     });
     app.appendChild(grid);
 
+    app.appendChild(signatureBlock());
+
     var foot = el('footer', 'wall-foot links-foot');
     foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
     var lf = el('span', 'latin');
