@@ -65,24 +65,9 @@
 
   /* the headline: his name, then the title, the rule and the Latin line —
      a name and a title, not a sentence */
-  function identity(site, withMark) {
+  function identity(site) {
     var box = el('div', 'identity');
-    /* the name line: his name at the reading edge, his own hand at the far
-       edge of the same line, level with the name and never above or below it */
-    var row = el('span', 'name-line');
-    row.appendChild(field('span', 'name', site.name_ar));
-    if (withMark) {
-      /* signed across the printed name: the mark lies over the name line, in
-         the accent ink, so the name still reads under it */
-      var sg = el('img', 'signature');
-      sg.src = 'assets/signature-accent.svg';
-      sg.alt = '';
-      sg.width = 1074;
-      sg.height = 467;
-      sg.decoding = 'async';
-      row.appendChild(sg);
-    }
-    box.appendChild(row);
+    box.appendChild(field('span', 'name', site.name_ar));
     var line = el('span', 'titleline');
     line.appendChild(field('span', 'title', site.title_ar));
     line.appendChild(el('span', 'bar'));
@@ -119,7 +104,7 @@
 
     var hero = el('section', 'cv-hero');
     var left = el('div');
-    left.appendChild(identity(site, true));
+    left.appendChild(identity(site));
 
     var aside = el('div', 'aside');
     if (site.hero_note_ar) aside.appendChild(field('p', null, site.hero_note_ar));
@@ -137,6 +122,7 @@
     app.appendChild(grid);
 
     app.appendChild(worksCta(data));
+    app.appendChild(signatureBlock());
     app.appendChild(sheetFoot(site));
   }
 
@@ -221,6 +207,20 @@
     a.appendChild(lead);
     a.appendChild(el('span', 'go', 'صفحة الأعمال ←'));
     return a;
+  }
+
+  /* his own hand, signed once at the foot of the sheet: full ink, upright,
+     centred in the space between the work rule and the contact block */
+  function signatureBlock() {
+    var box = el('div', 'sheet-sign');
+    var sg = el('img', 'signature');
+    sg.src = 'assets/signature.svg';
+    sg.alt = '';
+    sg.width = 1074;
+    sg.height = 467;
+    sg.decoding = 'async';
+    box.appendChild(sg);
+    return box;
   }
 
   function sheetFoot(site) {

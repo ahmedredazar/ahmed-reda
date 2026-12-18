@@ -1110,9 +1110,6 @@ body[data-lang="en"] .identity .name { font-weight: 600; }
 body[data-lang="en"][data-view="cv"][data-direction="a"] .cv-hero > :first-child {
   container-type: inline-size;
 }
-body[data-lang="en"][data-view="cv"][data-direction="a"] .cv-hero .identity {
-  --id-name: clamp(1.75rem, 17.5cqi, 7rem);
-}
 body[data-lang="en"][data-view="cv"][data-direction="a"] .cv-hero .identity .name {
   font-size: clamp(2.2rem, 8vw, 7rem);
   font-size: clamp(1.75rem, 17.5cqi, 7rem);
@@ -1251,27 +1248,18 @@ body.has-bg .proj-body,
 body.has-bg .wall figure { background-color: var(--paper); }
 
 /* ==========================================================================
-   SIGNATURE — signed across the printed name: the mark lies over the name
-   line in the accent ink, tilted a little, so the name still reads under it
-   and the signature still reads over it. Ink only: no frame, no caption.
+   SIGNATURE — his own hand, signed once at the foot of the sheet: full ink,
+   upright, centred in the space between the work rule and the contact block.
+   Ink only: no frame, no caption.
    ========================================================================== */
-.identity .name-line {
-  position: relative;
-  display: inline-block;
+.sheet-sign {
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(1.6rem, 3.2vw, 2.4rem) clamp(1.2rem, 2.4vw, 1.8rem);
 }
-.identity .name-line .signature {
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  height: calc(var(--id-name, clamp(2rem, 1.1rem + 3vw, 3.4rem)) * 1.2);
-  width: auto;
-  transform: translate(-50%, -50%) rotate(-4deg);
-  transform-origin: center;
-  opacity: 0.6;
+.sheet-sign .signature {
+  width: clamp(9rem, 15vw, 12.5rem);
+  height: auto;
+  opacity: 1;
   pointer-events: none;
-}
-html[dir="rtl"] .identity .name-line .signature {
-  height: calc(var(--id-name, clamp(2rem, 1.1rem + 3vw, 3.4rem)) * 0.92);
-  opacity: 0.55;
-  transform: translate(50%, -52%) rotate(5deg);
 }
