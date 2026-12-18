@@ -74,6 +74,15 @@
     .ed-bar .btn { padding: .55rem .9rem; }
     .chip { order: 3; }
   }
+  body.theme-a > main.wrap { min-height: calc(100vh - 9rem); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  body.theme-a > main.wrap > #editor { align-self: stretch; width: 100%; }
+  .lock { width: 100%; }
+  .fld { display: block; margin-block-end: .7rem; }
+  .fld > span { display: block; font-size: var(--step--1); color: var(--ink-3); margin-block-end: .3rem; }
+  .fld input { width: 100%; box-sizing: border-box; }
+  .btn.wide { width: 100%; }
+  .linklike { background: none; border: 0; padding: .2rem 0; color: var(--ink-3); text-decoration: underline; font: inherit; cursor: pointer; }
+  .ed-top { display: flex; justify-content: flex-start; margin-block-end: .8rem; }
   .lock-line { margin: 0 0 .8rem; font-size: var(--step--1); color: var(--ink-2); }
   .alt { margin-block-start: 1.2rem; font-size: var(--step--1); color: var(--ink-3); }
   .alt summary { cursor: pointer; padding-block: .4rem; }
@@ -214,19 +223,26 @@
     <h1>الدخول للنشر</h1>
 
     <div class="signin">
-      <p class="lock-line">لينك الدخول يروح على <b dir="ltr">ahmdreda@proton.me</b> — افتحه من نفس المتصفح.</p>
-      <div class="row-inline">
-        <input type="email" id="sb-email" dir="ltr" value="ahmdreda@proton.me" aria-label="الإيميل">
-        <button class="btn" id="sb-send" type="button">أرسل اللينك</button>
-      </div>
+      <label class="fld">
+        <span>الإيميل</span>
+        <input type="email" id="sb-email" dir="ltr" value="ahmdreda@proton.me" autocomplete="username">
+      </label>
+      <label class="fld">
+        <span>كلمة السر</span>
+        <input type="password" id="sb-pass" dir="ltr" autocomplete="current-password">
+      </label>
+      <button class="btn wide" id="sb-go" type="button">دخول</button>
+      <button class="linklike" id="sb-forgot" type="button">نسيت كلمة السر؟</button>
       <p class="status" id="sb-status"></p>
     </div>
 
     <details class="alt">
       <summary>طريقة تانية</summary>
+      <p class="lock-line">لينك على <b dir="ltr">ahmdreda@proton.me</b> — افتحه من نفس المتصفح.</p>
+      <button class="btn ghost wide" id="sb-send" type="button">أرسل لينك</button>
       <div class="row-inline">
         <input type="password" id="tok-gate" dir="ltr" autocomplete="off" placeholder="github_pat_…" aria-label="توكن GitHub">
-        <button class="btn ghost" id="unlock" type="button">فتح</button>
+        <button class="btn ghost" id="unlock" type="button">فتح بالتوكن</button>
       </div>
       <p class="lock-status" id="lock-status"></p>
       <p class="lock-hint">
@@ -237,6 +253,7 @@
   </section>
 
   <div id="editor" hidden>
+    <div class="ed-top"><button class="btn ghost" id="signout" type="button">تسجيل خروج</button></div>
 
   <p class="how">
     <b>كل ما تعدّله هنا يُحفظ في الموقع نفسه.</b>
@@ -315,7 +332,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=d0e78ef2"></script>
+<script src="assets/db.js?v=fad2ec5a"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -1358,6 +1375,52 @@
       remoteSha().then(function (sh) { BASE_SHA = sh; });
       status('تم الفتح. التعديلات تُنشر بتوكنك.');
     });
+  });
+
+  /* password: the main way in — no email, no wait */
+  var sbGo = document.getElementById('sb-go');
+  if (sbGo) sbGo.addEventListener('click', function () {
+    var email = (document.getElementById('sb-email').value || '').trim();
+    var pw = document.getElementById('sb-pass').value || '';
+    var st = document.getElementById('sb-status');
+    if (!email || email.indexOf('@') < 0) { st.className = 'status err'; st.textContent = 'اكتب إيميل صحيح.'; return; }
+    if (!pw) { st.className = 'status err'; st.textContent = 'اكتب كلمة السر.'; return; }
+    st.className = 'status busy'; st.textContent = 'بدخل…';
+    window.SB.signInPassword(email, pw).then(function (res) {
+      if (!res.ok) {
+        st.className = 'status err';
+        st.textContent = /invalid|grant/i.test(res.message) ? 'الإيميل أو كلمة السر مش مظبوطة.' : 'تعذّر الدخول: ' + res.message;
+        return;
+      }
+      window.SB.currentUser().then(function (u) {
+        currentUser = u;
+        st.textContent = '';
+        openEditor();
+        status('مسجل الدخول كـ ' + (u && u.email ? u.email : email) + ' — النشر يحفظ في قاعدة البيانات.');
+      });
+    });
+  });
+
+  /* forgot it: the magic link is the reset */
+  var sbForgot = document.getElementById('sb-forgot');
+  if (sbForgot) sbForgot.addEventListener('click', function () {
+    var b = document.getElementById('sb-send');
+    if (b) b.click();
+  });
+
+  /* out: clears the database session and the saved token, gate comes back */
+  var soBtn = document.getElementById('signout');
+  if (soBtn) soBtn.addEventListener('click', function () {
+    if (window.SB) window.SB.signOut();
+    storeDel(TOKEN_KEY);
+    document.getElementById('tok').value = '';
+    currentUser = null;
+    closeEditor();
+    var st = document.getElementById('sb-status');
+    if (st) { st.className = 'status'; st.textContent = 'خرجت.'; }
+    var ls = document.getElementById('lock-status');
+    if (ls) ls.textContent = '';
+    document.getElementById('sb-pass').value = '';
   });
 
   /* the default sender allows two messages an hour: one button, with a wait

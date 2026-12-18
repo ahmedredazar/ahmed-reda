@@ -68,8 +68,7 @@ window.SB = (function () {
 
   /* ---- sign-in with a magic link ---------------------------------------- */
   function sendLink(email) {
-    var back = location.origin + location.pathname.replace(/[^/]*$/, '') + 'edit.html';
-    return fetch(URL + '/auth/v1/otp?redirect_to=' + encodeURIComponent(back), {
+    return fetch(URL + '/auth/v1/otp', {
       method: 'POST',
       headers: { apikey: KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, create_user: true })
@@ -127,6 +126,25 @@ window.SB = (function () {
   }
 
   function signOut() { saveSession(null); }
+
+  /* password sign-in: no email, no wait */
+  function signInPassword(email, password) {
+    return fetch(URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { return { ok: false, message: t.slice(0, 200) }; });
+      return r.json().then(function (j) {
+        saveSession({
+          access_token: j.access_token,
+          refresh_token: j.refresh_token,
+          expires_at: Date.now() + (j.expires_in || 3600) * 1000
+        });
+        return { ok: true };
+      });
+    }).catch(function (e) { return { ok: false, message: String(e.message || e) }; });
+  }
 
   /* ---- writes (only work for a signed-in user) --------------------------- */
   function upload(bucket, path, blob, contentType) {
@@ -203,6 +221,6 @@ window.SB = (function () {
     URL: URL, KEY: KEY,
     content: content, session: session, saveSession: saveSession,
     sendLink: sendLink, takeHashSession: takeHashSession, currentUser: currentUser,
-    signOut: signOut, upload: upload, upsertProjects: upsertProjects, saveSite: saveSite
+    signOut: signOut, signInPassword: signInPassword, upload: upload, upsertProjects: upsertProjects, saveSite: saveSite
   };
 })();
