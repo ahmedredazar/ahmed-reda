@@ -100,7 +100,16 @@ window.SB = (function () {
       var savedEnglish = data.en.projects;
       data.en.projects = data.projects.map(function (project) { return englishProject(project, savedEnglish); });
       return data;
-    }).catch(function () { return null; });
+    }).then(function (data) {
+      if (data) return data;
+      /* a session that went stale must not hide the live site behind the repo
+         file: read again the way a visitor with no session does */
+      if (!(opts && opts.publicRead)) return content({ publicRead: true });
+      return null;
+    }).catch(function () {
+      if (!(opts && opts.publicRead)) return content({ publicRead: true });
+      return null;
+    });
   }
 
   /* ---- sign-in with a magic link ---------------------------------------- */

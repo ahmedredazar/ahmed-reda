@@ -1328,3 +1328,7 @@ body.has-bg .wall figure { background-color: var(--paper); }
   .sheet-head { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.7rem; }
   .sheet-head .head-cv { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* the copyright line: a touch larger than the legal type it sits in, still a
+   quiet line at the foot of the page */
+footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
