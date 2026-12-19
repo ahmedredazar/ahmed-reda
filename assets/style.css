@@ -231,7 +231,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   align-items: center;
   gap: 1.25rem;
   padding-block: 1.15rem 0.7rem;
-  border-bottom: 1.5px solid var(--ink);
+  /* No rule under the header: the page starts with the signature alone and
+     the first hairline it meets is the one under the hero. */
   /* The header never mirrors. Switching language changes the words, not the
      furniture: the signature keeps one side and the nav keeps its order and
      its gaps in Arabic and English alike. Only the page below the rule turns. */
