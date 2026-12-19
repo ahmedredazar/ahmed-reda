@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=bed36dab">
+<link rel="stylesheet" href="assets/style.css?v=b96e9411">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -445,6 +445,12 @@
     <button class="btn ghost" id="add-project">إضافة مشروع</button>
   </section>
 
+  <section class="group" data-panel="graduation">
+    <h2>مشروع التخرج</h2>
+    <p class="hint2">صفحة مشروع التخرج لوحدها: اسمها وسنتها، واللينكات اللي تظهر فيها. كل لينك زرار بنفس شكل زرار Behance، وتحته السطر اللي تكتبه هنا.</p>
+    <div id="graduation"></div>
+  </section>
+
   <section class="group" data-panel="certs">
     <h2>الشهادات</h2>
     <p class="hint2">كل شهادة لها عنوان وجهة وسنة وصورة؛ الصورة هي ما يفتح عند الضغط عليها في السيرة.</p>
@@ -482,7 +488,7 @@
 </main>
 
 <script src="assets/icons.js?v=b8e4bb55" defer></script>
-<script src="assets/db.js?v=4cc10b12"></script>
+<script src="assets/db.js?v=8dba6025"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -1315,10 +1321,86 @@
     return box;
   }
 
+  /* the graduation project is edited on its own page: its name, its year and
+     the links that stand on it instead of the pictures */
+  function gradProject() {
+    return (state.projects || []).filter(function (x) { return x && x.slug === 'graduation'; })[0] || null;
+  }
+
+  function renderGraduation() {
+    var box = document.getElementById('graduation');
+    if (!box) return;
+    box.innerHTML = '';
+    var p = gradProject();
+    if (!p) {
+      box.appendChild(el('p', 'hint2', 'مفيش مشروع تخرج في القائمة. أضفه من صفحة المشاريع باسمه، وارجع هنا.'));
+      return;
+    }
+    var g = el('div', 'grid2');
+    g.appendChild(field('الاسم (عربي)', p, 'ar'));
+    g.appendChild(field('الاسم (إنجليزي)', p, 'en', { dir: 'ltr' }));
+    g.appendChild(field('النوع', p, 'kind'));
+    g.appendChild(field('السنة', p, 'year'));
+    box.appendChild(g);
+
+    box.appendChild(el('h3', null, 'اللينكات'));
+    box.appendChild(el('p', 'hint2', 'كل لينك: نص الزرار، وسطر صغير تحته (اختياري)، والرابط. أول لينك يبقى أول زرار في الصفحة.'));
+    var list = el('div', 'gbox');
+    if (!Array.isArray(p.links)) p.links = [];
+    if (!p.links.length && getV(p.behance)) {
+      p.links.push({ title: 'المشروع كامل على Behance', note: '', url: getV(p.behance) });
+    }
+    p.links.forEach(function (l, li) {
+      var card = el('div', 'card');
+      var head = el('div', 'card-head');
+      head.appendChild(el('span', 'ttl', (li + 1) + ' — ' + (getV(l.title) || 'لينك بلا عنوان')));
+      var move = el('span', 'move');
+      [['↑', -1, 'فوق'], ['↓', 1, 'تحت']].forEach(function (m) {
+        var b = el('button', null, m[0]);
+        b.type = 'button';
+        b.title = 'حرّك ' + m[2];
+        b.addEventListener('click', function () {
+          var to = li + m[1];
+          if (to < 0 || to >= p.links.length) return;
+          var a = p.links.splice(li, 1)[0];
+          p.links.splice(to, 0, a);
+          dirty = true; updateChip('dirty'); saveDraftSoon(); renderGraduation();
+        });
+        move.appendChild(b);
+      });
+      head.appendChild(move);
+      var del = el('button', 'btn danger', 'حذف اللينك');
+      del.type = 'button';
+      del.addEventListener('click', function () {
+        p.links.splice(li, 1);
+        dirty = true; updateChip('dirty'); saveDraftSoon(); renderGraduation();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+      card.appendChild(field('نص الزرار', l, 'title'));
+      card.appendChild(field('السطر تحت الزرار (اختياري)', l, 'note'));
+      card.appendChild(field('الرابط', l, 'url', { dir: 'ltr', placeholder: 'https://…' }));
+      list.appendChild(card);
+    });
+    box.appendChild(list);
+    var add = el('button', 'btn ghost', 'إضافة لينك');
+    add.type = 'button';
+    add.addEventListener('click', function () {
+      p.links.push({ title: '', note: '', url: '' });
+      dirty = true; updateChip('dirty'); saveDraftSoon(); renderGraduation();
+    });
+    box.appendChild(add);
+  }
+
   function renderProjects() {
     var box = document.getElementById('projects');
     box.innerHTML = '';
+    var gradBox = el('p', 'hint2', 'مشروع التخرج له صفحته الخاصة «مشروع التخرج» في الشريط فوق.');
+    box.appendChild(gradBox);
     R().projects.forEach(function (p, pi) {
+      /* the graduation project is edited on its own page; the index still
+         counts it, so nothing here shifts */
+      if (p && p.slug === 'graduation') return;
       var card = el('details', 'card');
       /* one project open at a time: a long list stays readable on a phone */
       card.open = false;
@@ -1681,6 +1763,7 @@
     renderSections();
     renderCvPdf();
     renderProjects();
+    renderGraduation();
     renderCerts();
   }
 
@@ -2101,7 +2184,7 @@
 
   function extrasSummary(projects) {
     return (projects || []).map(function (p) {
-      return { slug: p.slug, idea: p.idea || null, boards: liveBoards(p), behance: p.behance || null };
+      return { slug: p.slug, idea: p.idea || null, boards: liveBoards(p), behance: p.behance || null, links: p.links || [] };
     });
   }
 
@@ -2601,6 +2684,7 @@
     ['links', 'الحسابات'],
     ['sections', 'أقسام السيرة'],
     ['projects', 'المشاريع'],
+    ['graduation', 'مشروع التخرج'],
     ['certs', 'الشهادات'],
     ['cv-pdf', 'السيرة PDF'],
     ['publish', 'النشر']

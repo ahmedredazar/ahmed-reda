@@ -731,14 +731,24 @@
     if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
     if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
     row.appendChild(meta);
-    if (V(p.behance)) {
-      var bb = el('a', 'behance-btn');
-      bb.href = V(p.behance);
-      bb.target = '_blank';
-      bb.rel = 'noopener noreferrer';
-      bb.appendChild(el('span', null, T.behance));
-      bb.appendChild(el('span', 'arr', '\u2197'));
-      row.appendChild(bb);
+    /* one button per link, in the same shape, each with its own line under it */
+    var links = (p.links || []).filter(function (l) { return l && V(l.url); });
+    if (!links.length && V(p.behance)) links = [{ title: T.behance, url: p.behance }];
+    if (links.length) {
+      var lk = el('div', 'proj-links');
+      links.forEach(function (l) {
+        var one = el('div', 'proj-link');
+        var a = el('a', 'behance-btn');
+        a.href = V(l.url);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.appendChild(el('span', null, V(l.title) || T.behance));
+        a.appendChild(el('span', 'arr', '\u2197'));
+        one.appendChild(a);
+        if (V(l.note)) one.appendChild(el('span', 'cap', V(l.note)));
+        lk.appendChild(one);
+      });
+      row.appendChild(lk);
     }
     head.appendChild(row);
     app.appendChild(head);
@@ -963,6 +973,7 @@
           if (!p.idea) p.idea = twin.idea;
           if (!p.boards) p.boards = twin.boards;
           if (!p.behance) p.behance = twin.behance;
+          if (!p.links) p.links = twin.links;
         });
       }
       window.__content = data;

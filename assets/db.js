@@ -106,6 +106,7 @@ window.SB = (function () {
         if (e.idea) p.idea = e.idea;
         if (e.boards && e.boards.length) p.boards = e.boards;
         if (e.behance) p.behance = e.behance;
+      if (e.links && e.links.length) p.links = e.links;
       });
       if (!data.en) data.en = {};
       var savedEnglish = data.en.projects;
@@ -293,6 +294,8 @@ window.SB = (function () {
       var boards = (p.boards || []).filter(function (b) { return b && b.src; });
       if (boards.length) e.boards = boards;
       if (p.behance) e.behance = p.behance;
+      var links = (p.links || []).filter(function (l) { return l && (l.url || l.title || l.note); });
+      if (links.length) e.links = links;
       if (Object.keys(e).length) out[p.slug] = e;
     });
     return out;
