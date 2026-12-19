@@ -1397,6 +1397,7 @@
     box.innerHTML = '';
     var gradBox = el('p', 'hint2', 'مشروع التخرج له صفحته الخاصة «مشروع التخرج» في الشريط فوق.');
     box.appendChild(gradBox);
+    var shown = 0;
     R().projects.forEach(function (p, pi) {
       /* the graduation project is edited on its own page; the index still
          counts it, so nothing here shifts */
@@ -1415,7 +1416,7 @@
       if (p.hero) { thumb.src = p.hero; thumb.alt = ''; }
       else { thumb.style.visibility = 'hidden'; }
       head.appendChild(thumb);
-      head.appendChild(el('span', 'ttl', (pi + 1) + ' — ' + (getV(p.ar) || 'مشروع بلا اسم')));
+      head.appendChild(el('span', 'ttl', (++shown) + ' — ' + (getV(p.ar) || 'مشروع بلا اسم')));
 
       /* order is what he sees on the wall, so it moves from here */
       var move = el('span', 'move');
