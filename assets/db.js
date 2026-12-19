@@ -96,6 +96,17 @@ window.SB = (function () {
       var data = (rows[0] && rows[0].data) ? rows[0].data : {};
       if (!data.site) return null;
       data.projects = projects.map(toProject);
+      /* the projects table has no column for the idea image, the boards or the
+         Behance link, so those ride inside the site record and are put back on
+         the row here: a project keeps everything it had before it moved in. */
+      var extras = data.project_extras || {};
+      data.projects.forEach(function (p) {
+        var e = extras[p.slug];
+        if (!e) return;
+        if (e.idea) p.idea = e.idea;
+        if (e.boards && e.boards.length) p.boards = e.boards;
+        if (e.behance) p.behance = e.behance;
+      });
       if (!data.en) data.en = {};
       var savedEnglish = data.en.projects;
       data.en.projects = data.projects.map(function (project) { return englishProject(project, savedEnglish); });
@@ -272,10 +283,26 @@ window.SB = (function () {
     });
   }
 
+  /* the fields a projects row cannot hold: kept with the site record instead */
+  function extrasOf(projects) {
+    var out = {};
+    (projects || []).forEach(function (p) {
+      if (!p || !p.slug) return;
+      var e = {};
+      if (p.idea) e.idea = p.idea;
+      var boards = (p.boards || []).filter(function (b) { return b && b.src; });
+      if (boards.length) e.boards = boards;
+      if (p.behance) e.behance = p.behance;
+      if (Object.keys(e).length) out[p.slug] = e;
+    });
+    return out;
+  }
+
   function saveSite(data) {
     var payload = { site: data.site, sections: data.sections, certs: data.certs, links: data.links,
                     contacts: data.contacts || [],
                     cv_pdf: data.cv_pdf || null,
+                    project_extras: extrasOf(data.projects),
                     en: data.en, updated_at: new Date().toISOString() };
     return fetch(URL + '/rest/v1/site_content?on_conflict=id', {
       method: 'POST',

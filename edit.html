@@ -399,7 +399,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=63221e4e"></script>
+<script src="assets/db.js?v=4cc10b12"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -418,6 +418,7 @@
   var galleryPending = {}; // slug -> [ {b64, ext} | null ] parallel to p.images
   var BASE_SHA = null;    // sha of content.json when this page loaded it
   var BASE_STATE = null;  // the content this page loaded, untouched
+  var DB_BASE = null;     // the database as it was when this page opened it
   var currentUser = null; // the signed-in database account, when there is one
   var dirty = false;      // edits not published yet
   var DRAFT_KEY = 'edit-draft-v2';
@@ -1051,6 +1052,11 @@
 
       card.appendChild(imageRow('الصورة الرئيسية', 'project:' + p.slug + ':hero', p.hero, false));
       card.appendChild(imageRow('البلان — يظهر تحت الصورة الرئيسية على طول', 'project:' + p.slug + ':plan', p.plan, false));
+      /* the pictures and the link live on the Arabic project, whichever
+         language he is editing in: they are the same on both sides */
+      var canon = (state.projects.filter(function (x) { return x.slug === p.slug; })[0]) || p;
+      card.appendChild(imageRow('صورة الفكرة — تظهر تحت الوصف', 'project:' + p.slug + ':idea', canon.idea || null, false));
+      card.appendChild(field('رابط Behance (اختياري)', canon, 'behance', { dir: 'ltr' }));
 
       /* extra images: any number, ordered, each opens its own page */
       var gh = el('div', 'f');
@@ -1226,6 +1232,66 @@
       drawDrawings();
       card.appendChild(dBox);
 
+      /* the boards: full width, one under the other, in this order */
+      var bh = el('div', 'f');
+      bh.appendChild(el('label', null, 'اللوحات — بعرض الصفحة، واحدة تحت التانية'));
+      card.appendChild(bh);
+      var bBox = el('div', 'rows');
+      function drawBoards() {
+        bBox.innerHTML = '';
+        canon.boards = canon.boards || [];
+        canon.boards.forEach(function (b, i) {
+          var wrap = el('div', 'card');
+          wrap.style.marginBlockEnd = '0.6rem';
+          var w = el('div', 'f');
+          w.appendChild(el('label', null, 'التعليق تحت اللوحة'));
+          var inp = el('input');
+          inp.type = 'text';
+          inp.value = getV(b.caption);
+          inp.addEventListener('input', function () { setV(b, 'caption', inp.value, isPh(b.caption)); });
+          w.appendChild(inp);
+          wrap.appendChild(w);
+          wrap.appendChild(imageRow('اللوحة ' + (i + 1), 'project:' + p.slug + ':b' + i, b.src, false));
+          var bar = el('div', 'gbar');
+          function bmove(dir) {
+            var btn = el('button', 'btn ghost', dir < 0 ? '↑' : '↓');
+            btn.type = 'button';
+            btn.addEventListener('click', function () {
+              var to = i + dir;
+              if (to < 0 || to >= canon.boards.length) return;
+              var arr = canon.boards;
+              var t = arr[i]; arr[i] = arr[to]; arr[to] = t;
+              var pend = pendingImages;
+              var k1 = 'project:' + p.slug + ':b' + i, k2 = 'project:' + p.slug + ':b' + to;
+              var q = pend[k1]; pend[k1] = pend[k2]; pend[k2] = q;
+              drawBoards();
+            });
+            return btn;
+          }
+          var bdel = el('button', 'btn danger', 'حذف');
+          bdel.type = 'button';
+          bdel.addEventListener('click', function () {
+            canon.boards.splice(i, 1);
+            for (var j = i; j < 40; j++) pendingImages['project:' + p.slug + ':b' + j] = pendingImages['project:' + p.slug + ':b' + (j + 1)];
+            drawBoards();
+          });
+          bar.appendChild(bmove(-1));
+          bar.appendChild(bmove(1));
+          bar.appendChild(bdel);
+          wrap.appendChild(bar);
+          bBox.appendChild(wrap);
+        });
+        var addB = el('button', 'btn ghost', 'إضافة لوحة');
+        addB.type = 'button';
+        addB.addEventListener('click', function () {
+          canon.boards.push({ src: null, caption: '' });
+          drawBoards();
+        });
+        bBox.appendChild(addB);
+      }
+      drawBoards();
+      card.appendChild(bBox);
+
       box.appendChild(card);
     });
   }
@@ -1385,7 +1451,12 @@
       if (!p) return;
       if (parts[2] === 'hero') p.hero = path;
       else if (parts[2] === 'plan') p.plan = path;
+      else if (parts[2] === 'idea') p.idea = path;
       else if (parts[2] === 'video') p.video = path;
+      else if (parts[2][0] === 'b') {
+        var bi = parseInt(parts[2].slice(1), 10);
+        if (p.boards && p.boards[bi]) p.boards[bi].src = path;
+      }
       else if (parts[2][0] === 'd') {
         var idx = parseInt(parts[2].slice(1), 10);
         if (p.drawings && p.drawings[idx]) p.drawings[idx].image = path;
@@ -1482,6 +1553,34 @@
     }
   }
 
+  /* the same for a project: one that only lives in content.json still opens
+     here, so he can edit and publish it instead of finding it missing */
+  function carryFileProjects(db, file) {
+    if (!db || !file || !Array.isArray(file.projects)) return;
+    db.projects = db.projects || [];
+    db.en = db.en || {};
+    if (!Array.isArray(db.en.projects)) db.en.projects = [];
+    var have = {}, haveEn = {};
+    db.projects.forEach(function (p) { if (p && p.slug) have[p.slug] = 1; });
+    db.en.projects.forEach(function (p) { if (p && p.slug) haveEn[p.slug] = 1; });
+    file.projects.forEach(function (p, i) {
+      if (!p || !p.slug || have[p.slug]) return;
+      var copy = JSON.parse(JSON.stringify(p));
+      db.projects.splice(Math.min(i, db.projects.length), 0, copy);
+      have[p.slug] = 1;
+      if (haveEn[p.slug]) return;
+      /* the English twin keeps its own words and shares the pictures */
+      var enSrc = ((file.en && file.en.projects) || []).filter(function (q) { return q && q.slug === p.slug; })[0];
+      var twin = enSrc ? JSON.parse(JSON.stringify(enSrc)) : {};
+      ['hero', 'plan', 'idea', 'boards', 'images', 'drawings', 'video', 'behance'].forEach(function (k) {
+        var v = twin[k];
+        if (v == null || (Array.isArray(v) && !v.length)) twin[k] = copy[k];
+      });
+      db.en.projects.splice(Math.min(i, db.en.projects.length), 0, twin);
+      haveEn[p.slug] = 1;
+    });
+  }
+
   var hydrated = false;
   async function openEditor() {
     if (currentUser && !hydrated) {
@@ -1492,7 +1591,9 @@
         gateStatus.textContent = 'مقدرتش أحمّل آخر نسخة من الموقع. مفيش حاجة اتنشرت. حدّث الصفحة وحاول تاني.';
         return false;
       }
+      DB_BASE = JSON.parse(JSON.stringify(db));
       carryFileSections(db, BASE_STATE);
+      carryFileProjects(db, BASE_STATE);
       hydrated = true;
       state = db;
       BASE_STATE = JSON.parse(JSON.stringify(db));
@@ -1648,7 +1749,9 @@
 
   async function requireCurrentDb() {
     var latest = hydrated && await window.SB.content();
-    if (!sameDbSnapshot(latest, BASE_STATE)) {
+    /* compare with the database as it was, not with the carried copy: a
+       project that only lives in the file is ours to add, not a conflict */
+    if (!sameDbSnapshot(latest, DB_BASE || BASE_STATE)) {
       var issue = new Error(latest
         ? 'في نسخة أحدث منشورة. تعديلاتك لسه هنا؛ ما عملناش نشر عشان ما نمسحش اللي اتغيّر.'
         : 'مقدرتش أتأكد من آخر نسخة. تعديلاتك لسه هنا، جرّب تاني لما الاتصال يرجع.');
@@ -1657,9 +1760,21 @@
     }
   }
 
+  /* a board with no picture yet is not published: no broken frame on the page */
+  function liveBoards(p) {
+    return (p.boards || []).filter(function (b) { return b && b.src; });
+  }
+
+  function extrasSummary(projects) {
+    return (projects || []).map(function (p) {
+      return { slug: p.slug, idea: p.idea || null, boards: liveBoards(p), behance: p.behance || null };
+    });
+  }
+
   function siteWithoutProjects(data) {
     var copy = Object.assign({}, data);
     delete copy.projects;
+    copy.project_extras = extrasSummary(data.projects);
     if (copy.en) {
       copy.en = Object.assign({}, copy.en);
       copy.en.projects = (copy.en.projects || []).map(function (p) {
@@ -1671,9 +1786,10 @@
 
   function mediaSnapshot(projects) {
     return projects.map(function (p) {
-      return [p.slug, p.hero || null, p.plan || null,
+      return [p.slug, p.hero || null, p.plan || null, p.idea || null,
         (p.images || []).filter(Boolean), p.video || null,
-        (p.drawings || []).map(function (d) { return (d && d.image) || null; })];
+        (p.drawings || []).map(function (d) { return (d && d.image) || null; }),
+        liveBoards(p).map(function (b) { return b.src; })];
     });
   }
 
@@ -1749,18 +1865,28 @@
     var expectedMedia = mediaSnapshot(state.projects);
     var changedProjects = [];
     var positions = [];
+    /* a project that is not in the database yet (it lived in the file), or one
+       added or removed here, changes every position: write them all, in the
+       order he sees, so the wall cannot reshuffle itself */
+    var known = {};
+    ((DB_BASE && DB_BASE.projects) || []).forEach(function (p) { known[p.slug] = 1; });
+    var structural = state.projects.length !== Object.keys(known).length ||
+      state.projects.some(function (p) { return !known[p.slug]; });
     state.projects.forEach(function (project, index) {
       var base = BASE_STATE.projects[index];
-      if (!sameDbSnapshot(project, base)) {
+      if (structural || !sameDbSnapshot(project, base)) {
         changedProjects.push(project);
         positions.push(index);
       }
     });
+    var siteChanged = !sameDbSnapshot(siteWithoutProjects(state), siteWithoutProjects(BASE_STATE));
     if (changedProjects.length) {
       status('بحفظ المشاريع اللي اتعدلت…', 'busy');
       await window.SB.upsertProjects(changedProjects, positions);
     }
-    if (!sameDbSnapshot(siteWithoutProjects(state), siteWithoutProjects(BASE_STATE))) {
+    /* the idea image, the boards and the Behance link have no column of their
+       own, so they travel with the site record: write it whenever a row moved */
+    if (siteChanged || changedProjects.length) {
       status('بحفظ بيانات السيرة…', 'busy');
       await window.SB.saveSite(state);
     }
@@ -1772,6 +1898,7 @@
     if (back && Array.isArray(back.projects) && sameJSON(mediaSnapshot(back.projects), expectedMedia)) {
       state = back;
       BASE_STATE = JSON.parse(JSON.stringify(back));
+      DB_BASE = JSON.parse(JSON.stringify(back));
       clearTimeout(draftTimer);
       clearDraft();
       dirty = false;
