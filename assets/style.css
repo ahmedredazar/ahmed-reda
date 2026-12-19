@@ -1134,11 +1134,12 @@ html[data-theme="dark"] .theme-btn .ico-sun { display: block; }
 
 /* the small link from the CV into the contact page */
 /* contact: the address itself is the link to a Gmail compose window */
-.sec .email-line {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: .15rem .9rem; margin: 0 0 .2rem;
-}
+.sec .email-line { margin: 0 0 .2rem; }
 .sec .email-line .addr { margin: 0; }
+.sec .email-line .wa-row {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: .1rem 1.1rem; margin-top: .15rem;
+}
 .sec .email-line .addr a,
 .sec .email-line .addr a:hover,
 .sec .email-line .addr a:focus,
