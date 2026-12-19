@@ -137,6 +137,22 @@
   .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.2rem; }
   @media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 
+  /* the cover, in the cover's own classes: what he reads here is what the
+     landing page shows, at the same steps and the same centring */
+  .cover-preview {
+    margin-block-start: 1.3rem; border: 1px solid var(--rule); border-radius: 8px;
+    background: var(--paper); padding: 1.1rem 0.9rem 1.3rem;
+    display: grid; gap: 1.4rem;
+  }
+  .cover-preview .cp-lbl {
+    display: block; text-align: center; font-size: 0.6rem; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--ink-3); margin-block-end: 0.5rem;
+  }
+  .cover-preview .welcome-inner { max-width: 32rem; }
+  .cover-preview .welcome-mark { display: none; }
+  .cover-preview .is-ph { opacity: 0.45; }
+  .cover-preview .welcome-name { font-size: var(--step-2); }
+
   .f { display: grid; gap: 0.28rem; }
   .f > label { font-size: 0.74rem; color: var(--ink-3); letter-spacing: 0.02em; }
   .f input[type=text], .f input[type=password], .f input[type=email], .f textarea, .f select {
@@ -339,6 +355,13 @@
     <h2>بياناتك</h2>
     <p class="hint2">الاسم، السطر تحت الاسم، الجملة الكبيرة، البريد. تُستخدم في كل الصفحات.</p>
     <div class="grid2" id="site-fields"></div>
+  </section>
+
+  <section class="group">
+    <h2>الكوفر</h2>
+    <p class="hint2">سطور صفحة البداية: التحية، الاسم، المسمى، وبعدهم الجملة — كل سطر في خانته، عربي وإنجليزي. اللي تكتبه هنا يظهر على الصفحة بنفس الترتيب، والمعاينة تحتها بتشوفها زي ما هي على الصفحة بالظبط.</p>
+    <div class="grid2" id="cover-fields"></div>
+    <div class="cover-preview" id="cover-preview"></div>
   </section>
 
   <section class="group">
@@ -754,6 +777,78 @@
     SITE_FIELDS.forEach(function (f) {
       box.appendChild(field(f[1], R().site, f[0], f[2]));
     });
+  }
+
+  /* ---- the cover ---------------------------------------------------------
+     The landing page is four steps in his words: greeting, name, role, then the
+     sentence, and in English the availability note. Each one is its own field so
+     he edits the steps, not a paragraph, and the preview under them uses the
+     cover's own classes: this page shows the same shape the page shows.
+     A line he has never touched opens on the copy already on the site. */
+  var COVER_FIELDS = [
+    ['cover_greeting_ar', 'التحية — السطر الأول', {}],
+    ['cover_name_ar', 'الاسم — السطر الثاني', {}],
+    ['cover_role_ar', 'المسمى — السطر الثالث', {}],
+    ['cover_lede_ar', 'الجملة — تحتها', { multiline: true }],
+    ['cover_greeting_en', 'التحية بالإنجليزي', { dir: 'ltr' }],
+    ['cover_name_en', 'الاسم بالإنجليزي', { dir: 'ltr' }],
+    ['cover_role_en', 'المسمى بالإنجليزي', { dir: 'ltr' }],
+    ['cover_lede_en', 'الجملة بالإنجليزي', { dir: 'ltr', multiline: true }],
+    ['cover_note_en', 'سطر الإتاحة بالإنجليزي', { dir: 'ltr' }]
+  ];
+
+  var COVER_OPENING = {
+    cover_greeting_ar: 'مرحبا',
+    cover_name_ar: 'أنا أحمد رضا',
+    cover_role_ar: 'مهندس معماري',
+    cover_lede_ar: 'أحوّل الأفكار المعمارية إلى مساحات مميزة من خلال التصميم والنمذجة والإظهار ثلاثي الأبعاد.',
+    cover_greeting_en: 'HELLO',
+    cover_name_en: "I'M AHMED REDA",
+    cover_role_en: 'ARCHITECT',
+    cover_lede_en: 'Turning architectural ideas into meaningful spaces through design, 3D modeling, and visualization.',
+    cover_note_en: 'Available for Freelance Projects'
+  };
+
+  var COVER_STEPS = ['welcome-greeting', 'welcome-name', 'welcome-role', 'welcome-lede', 'welcome-note'];
+
+  function renderCover() {
+    var box = document.getElementById('cover-fields');
+    if (!box) return;
+    if (!state.site) state.site = {};
+    /* only a line that has never been stored takes the opening copy: a line he
+       emptied on purpose stays empty */
+    Object.keys(COVER_OPENING).forEach(function (key) {
+      if (!Object.prototype.hasOwnProperty.call(state.site, key)) state.site[key] = COVER_OPENING[key];
+    });
+    box.innerHTML = '';
+    COVER_FIELDS.forEach(function (f) {
+      box.appendChild(field(f[1], state.site, f[0], f[2]));
+    });
+    coverPreview();
+  }
+
+  function coverPreview() {
+    var box = document.getElementById('cover-preview');
+    if (!box || !state || !state.site) return;
+    box.innerHTML = '';
+    box.appendChild(coverColumn('عربي', 'ar', ['cover_greeting_ar', 'cover_name_ar', 'cover_role_ar', 'cover_lede_ar']));
+    box.appendChild(coverColumn('إنجليزي', 'en', ['cover_greeting_en', 'cover_name_en', 'cover_role_en', 'cover_lede_en', 'cover_note_en']));
+  }
+
+  function coverColumn(label, lang, keys) {
+    var wrap = el('div', 'cp');
+    wrap.appendChild(el('span', 'cp-lbl', label));
+    var inner = el('div', 'welcome-inner');
+    inner.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+    keys.forEach(function (key, i) {
+      var raw = state.site[key];
+      var text = getV(raw).trim();
+      var p = el('p', COVER_STEPS[i], text || '…');
+      if (!text || isPh(raw)) p.classList.add('is-ph');
+      inner.appendChild(p);
+    });
+    wrap.appendChild(inner);
+    return wrap;
   }
 
   /* every address the site shows, both languages, plus the contact row */
@@ -1343,6 +1438,7 @@
 
   function renderAll() {
     renderSite();
+    renderCover();
     renderContact();
     renderSections();
     renderCvPdf();
@@ -2246,6 +2342,12 @@
     storeDel(TOKEN_KEY);
     document.getElementById('tok').value = '';
     status('تم حذف التوكن من هذا المتصفح.');
+  });
+
+  /* typing in a cover field redraws the preview as he types, and the "مؤقت"
+     switch dims the line so a placeholder is visible before it is published */
+  ['input', 'change'].forEach(function (ev) {
+    document.getElementById('cover-fields').addEventListener(ev, coverPreview);
   });
 
   document.getElementById('add-contact').addEventListener('click', function () {

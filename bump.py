@@ -4,7 +4,7 @@ deploy is never hidden behind a cached stylesheet or script."""
 import hashlib, pathlib, re
 
 root = pathlib.Path(__file__).parent
-assets = ['style.css', 'render.js', 'wall.js', 'certs.js', 'icons.js', 'db.js', 'theme.js']
+assets = ['style.css', 'render.js', 'wall.js', 'certs.js', 'icons.js', 'db.js', 'cover.js', 'theme.js']
 hash_of = {}
 for a in assets:
     p = root / 'assets' / a
