@@ -33,6 +33,19 @@
   };
   /* every internal link keeps the reader in the language they are reading */
   function page(name) { return EN ? name.replace('.html', '-en.html') : name; }
+  /* his name where the header and the foot used to carry the place: the same
+     line, in the reader's language, going to that language's contact page */
+  function nameLink(text, cls) {
+    var a = el('a', cls || 'foot-name', V(text));
+    a.href = page('links.html');
+    return a;
+  }
+  function copyright(site) {
+    var d = el('div', 'copy');
+    d.appendChild(el('span', null, '\u00a9 2026 '));
+    d.appendChild(nameLink(EN ? site.name_en : site.name_ar));
+    return d;
+  }
   var V = function (x) { return x && typeof x === 'object' && 'v' in x ? x.v : (x == null ? '' : x); };
   var isPh = function (x) { return !!(x && typeof x === 'object' && x.ph); };
   /* placeholder copy is his to fill in, never something a visitor should read */
@@ -281,11 +294,12 @@
     f.appendChild(c);
     f.appendChild(signatureBlock());
     var legal = el('div', 'legal');
-    legal.appendChild(el('div', null, '© 2026 ' + V(site.name_ar)));
-    var ln = el('div', 'latin');
-    ln.appendChild(el('span', null, V(site.name_en) + ' · '));
-    ln.appendChild(field('span', null, site.city_ar));
-    legal.appendChild(ln);
+    legal.appendChild(copyright(site));
+    if (!EN) {
+      var ln = el('div', 'latin');
+      ln.appendChild(el('span', null, V(site.name_en)));
+      legal.appendChild(ln);
+    }
     f.appendChild(legal);
     return f;
   }
@@ -302,8 +316,6 @@
     var me = el('div', 'me');
     me.appendChild(identity(site));
     var avail = el('span', 'avail');
-    avail.appendChild(field('span', null, site.city_ar));
-    avail.appendChild(document.createTextNode(' · '));
     avail.appendChild(field('span', null, site.avail_ar));
     me.appendChild(avail);
     inner.appendChild(me);
@@ -389,12 +401,13 @@
     app.appendChild(wall);
 
     var foot = el('footer', 'wall-foot');
-    foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    foot.appendChild(copyright(data.site));
     foot.appendChild(signatureBlock());
-    var lf = el('span', 'latin');
-    lf.appendChild(el('span', null, V(data.site.name_en) + ' · '));
-    lf.appendChild(field('span', null, data.site.city_ar));
-    foot.appendChild(lf);
+    if (!EN) {
+      var lf = el('span', 'latin');
+      lf.appendChild(el('span', null, V(data.site.name_en)));
+      foot.appendChild(lf);
+    }
     app.appendChild(foot);
   }
 
@@ -433,12 +446,13 @@
     app.appendChild(grid);
 
     var foot = el('footer', 'wall-foot links-foot');
-    foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    foot.appendChild(copyright(data.site));
     foot.appendChild(signatureBlock());
-    var lf = el('span', 'latin');
-    lf.appendChild(el('span', null, V(data.site.name_en) + ' · '));
-    lf.appendChild(field('span', null, data.site.city_ar));
-    foot.appendChild(lf);
+    if (!EN) {
+      var lf = el('span', 'latin');
+      lf.appendChild(el('span', null, V(data.site.name_en)));
+      foot.appendChild(lf);
+    }
     app.appendChild(foot);
   }
 
@@ -477,7 +491,7 @@
     app.appendChild(fig);
 
     var foot = el('footer', 'wall-foot');
-    foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    foot.appendChild(copyright(data.site));
     var next = el('a', null, T.backProject);
     next.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
     foot.appendChild(next);
@@ -505,7 +519,7 @@
       gone.appendChild(goneLink);
       app.appendChild(gone);
       var goneFoot = el('footer', 'wall-foot');
-      goneFoot.appendChild(el('span', null, '\u00a9 2026 ' + V(data.site.name_ar)));
+      goneFoot.appendChild(copyright(data.site));
       goneFoot.appendChild(signatureBlock());
       app.appendChild(goneFoot);
       return;
@@ -641,7 +655,7 @@
     app.appendChild(end);
 
     var foot = el('footer', 'wall-foot');
-    foot.appendChild(el('span', null, '© 2026 ' + V(data.site.name_ar)));
+    foot.appendChild(copyright(data.site));
     foot.appendChild(signatureBlock());
     app.appendChild(foot);
   }

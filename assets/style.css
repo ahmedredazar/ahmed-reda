@@ -1309,3 +1309,13 @@ body.has-bg .wall figure { background-color: var(--paper); }
   .proj-head .lockup .lt { flex-wrap: wrap; }
   .proj-head .lockup .lt .en { white-space: normal; letter-spacing: 0.12em; }
 }
+
+/* his name in the header and the foot, where the place used to sit: a link
+   back to the contact page, set as the line it replaced — no box, a hairline
+   under it only on hover */
+.sheet-head .where a,
+.foot-name { color: inherit; padding-bottom: 0.1rem; border-bottom: 1px solid transparent; }
+.sheet-head .where a:hover,
+.foot-name:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.board-head .who a { color: inherit; }
+.board-head .who a:hover { color: #d8734f; }
