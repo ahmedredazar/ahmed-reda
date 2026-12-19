@@ -123,7 +123,7 @@ async function record(row: Record<string, unknown>): Promise<void> {
 async function geminiChat(messages: Msg[], system: string): Promise<{ text: string; provider: string }> {
   const key = Deno.env.get('GEMINI_API_KEY');
   if (!key) throw new Error('no-gemini-key');
-  const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.5-flash-lite';
+  const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.5-flash-lite';
   const body = {
     systemInstruction: { parts: [{ text: system }] },
     contents: messages.map((m) => ({
@@ -170,7 +170,7 @@ async function imagePrompt(prompt: string, lang: string): Promise<string> {
   const key = Deno.env.get('GEMINI_API_KEY');
   if (!key) return prompt;
   try {
-    const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.5-flash-lite';
+    const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.5-flash-lite';
     const r = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
@@ -299,8 +299,8 @@ Deno.serve(async (req) => {
       const r = await geminiChat(messages, lang === 'ar' ? SYSTEM_AR : SYSTEM_EN);
       provider = r.provider;
       out = { kind: 'chat', text: r.text };
-    } catch (e) {
-      const s = String(e);
+    } catch (geminiErr) {
+      const s = String(geminiErr);
       if (s.includes('gemini-error:429')) {
         return json({
           error: 'provider-cap',
