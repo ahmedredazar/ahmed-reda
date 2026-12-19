@@ -566,7 +566,7 @@
       "id": "proton",
       "name": "Proton Mail",
       "handle": "ahmdreda@proton.me",
-      "icon": "mail",
+      "icon": "proton",
       "url": "mailto:ahmdreda@proton.me"
     }
   ],
@@ -1020,7 +1020,7 @@
         "id": "proton",
         "name": "Proton Mail",
         "handle": "ahmdreda@proton.me",
-        "icon": "mail",
+        "icon": "proton",
         "url": "mailto:ahmdreda@proton.me"
       }
     ]

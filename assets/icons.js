@@ -2,9 +2,15 @@
    Simple Icons (CC0); LinkedIn is the official mark from Wikimedia Commons.
    Each body is drawn with currentColor so it follows the button ink. */
 window.SOCIAL_ICONS = {
+ /* Proton: the P of his own logo, kept as a shape and painted with the
+    page's ink — a mask, so no brand purple can leak into the button */
  "mail": {
-  "vb": "0 0 24 24",
-  "body": "<rect x=\"2.6\" y=\"5\" width=\"18.8\" height=\"14\" rx=\"2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M3.9 6.7 12 12.9l8.1-6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M3.9 17.6 9.3 13M20.1 17.6 14.7 13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/>"
+  "mask": "assets/icons/proton-p.png",
+  "ratio": "292 / 374"
+ },
+ "proton": {
+  "mask": "assets/icons/proton-p.png",
+  "ratio": "292 / 374"
  },
  "instagram": {
   "vb": "0 0 24 24",

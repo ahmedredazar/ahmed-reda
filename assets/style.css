@@ -1332,3 +1332,19 @@ body.has-bg .wall figure { background-color: var(--paper); }
 /* the copyright line: a touch larger than the legal type it sits in, still a
    quiet line at the foot of the page */
 footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
+
+/* a brand mark kept as a silhouette: painted with the button's ink, so it
+   follows the same colour as every other mark and the accent on hover */
+.sbtn .mark.mask {
+  width: auto;
+  height: 34px;
+  aspect-ratio: var(--mark-ratio, 1);
+  background: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+@media (max-width: 640px) { .sbtn .mark.mask { height: 32px; } }

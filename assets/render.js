@@ -431,7 +431,14 @@
       a.setAttribute('aria-label', l.name + ' — ' + l.handle);
       a.title = l.name + ' — ' + l.handle;
       var ic = window.SOCIAL_ICONS && window.SOCIAL_ICONS[l.icon];
-      if (ic) {
+      if (ic && ic.mask) {
+        /* a brand shape kept as a silhouette: the button's own ink paints it */
+        var m = el('span', 'mark mask');
+        m.style.setProperty('-webkit-mask-image', 'url("' + ic.mask + '")');
+        m.style.setProperty('mask-image', 'url("' + ic.mask + '")');
+        if (ic.ratio) m.style.setProperty('--mark-ratio', ic.ratio);
+        a.appendChild(m);
+      } else if (ic) {
         var box = el('span', 'mark');
         box.innerHTML = '<svg viewBox="' + ic.vb + '" aria-hidden="true" focusable="false">' + ic.body + '</svg>';
         a.appendChild(box);
