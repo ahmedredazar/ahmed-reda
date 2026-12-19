@@ -2359,7 +2359,6 @@
 
   document.getElementById('publish').addEventListener('click', publish);
   document.getElementById('download').addEventListener('click', download);
-  buildTabs();
 
   document.getElementById('save-token').addEventListener('click', function () {
     var v = document.getElementById('tok').value.trim();
@@ -2442,6 +2441,10 @@
       showPanel(a.getAttribute('data-goto'));
     });
   });
+
+  /* the pages exist before anything else is wired: this is the first thing
+     after the tables it needs */
+  buildTabs();
 
   document.getElementById('add-contact').addEventListener('click', function () {
     if (!Array.isArray(state.contacts)) state.contacts = [];
