@@ -59,10 +59,7 @@
    "kind": "items",
    "items": [
     {
-     "name": {
-      "v": "المعهد العالي للهندسة — قسم الهندسة المعمارية",
-      "ph": true
-     },
+     "name": "بكالوريوس الهندسة المعمارية — معهد النيل",
      "when": {
       "v": "2022 — 2027",
       "ph": true
@@ -454,7 +451,7 @@
   },
   {
    "title": "شهادة التخرج",
-   "issuer": "المعهد العالي للهندسة",
+   "issuer": "معهد النيل",
    "year": {
     "v": "2022",
     "ph": true
@@ -639,7 +636,7 @@
     "kind": "items",
     "items": [
      {
-      "name": "Higher Institute of Engineering — Department of Architecture",
+      "name": "Bachelor of Architectural Engineering — Nile Institute",
       "when": "2022 — 2027",
       "note": "Coursework: project management, construction, architectural design."
      },
@@ -946,7 +943,7 @@
    },
    {
     "title": "Graduation certificate",
-    "issuer": "Higher Institute of Engineering",
+    "issuer": "Nile Institute",
     "year": "2022",
     "image": null
    },
