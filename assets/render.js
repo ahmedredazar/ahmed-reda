@@ -22,6 +22,7 @@
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
     backAll: '← Portfolio', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
     contactTitle: 'Contact', projectsTitle: 'Portfolio',
+    gmail: 'Send via Gmail',
     behance: 'Full project on Behance'
   } : {
     works: 'برتفوليو', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
@@ -37,6 +38,7 @@
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
     backAll: '→ برتفوليو', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
     contactTitle: 'تواصل', projectsTitle: 'برتفوليو',
+    gmail: 'إرسال عبر Gmail',
     behance: 'المشروع كامل على Behance'
   };
   /* every internal link keeps the reader in the language they are reading */
@@ -328,7 +330,7 @@
     } else if (s.kind === 'certs') {
       body.appendChild(certList());
     } else if (s.kind === 'contact') {
-      body.appendChild(field('p', null, window.__content.site.email));
+      body.appendChild(emailLine(window.__content.site.email));
       contactList().forEach(function (c) { body.appendChild(contactLine(c)); });
       body.appendChild(moreLinks());
     }
@@ -339,6 +341,28 @@
 
   var _email = '';
   function data_site_email() { return _email; }
+
+  /* the address stays readable and still works as a mail link; the labelled
+     button beside it opens a Gmail compose window with the address filled in,
+     because a visitor with no desktop mail client gets nothing from mailto. */
+  function gmailHref(mail) {
+    return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(V(mail));
+  }
+
+  function emailLine(mail) {
+    var wrap = el('div', 'email-line');
+    var addr = el('p', 'addr');
+    var m = el('a', null, V(mail));
+    m.href = 'mailto:' + V(mail);
+    addr.appendChild(m);
+    wrap.appendChild(addr);
+    var go = el('a', 'gmail-go', T.gmail);
+    go.href = gmailHref(mail);
+    go.target = '_blank';
+    go.rel = 'noopener noreferrer';
+    wrap.appendChild(go);
+    return wrap;
+  }
 
   function moreLinks() {
     var site = (window.__content && window.__content.site) || {};
@@ -548,7 +572,13 @@
       var a = el('a', 'sbtn');
       a.href = l.url;
       var isMail = l.url.indexOf('mailto:') === 0;
-      if (!isMail) { a.target = '_blank'; a.rel = 'noopener noreferrer me'; }
+      if (isMail && l.id === 'email') {
+        /* the Gmail button opens a compose window: the same reason as the
+           contact section, and mailto stays for any other mail address */
+        a.href = gmailHref(l.handle || l.url.replace(/^mailto:/i, ''));
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      } else if (!isMail) { a.target = '_blank'; a.rel = 'noopener noreferrer me'; }
       /* the visible button is the mark alone; the name and handle stay for
          screen readers and as the hover tooltip */
       a.setAttribute('aria-label', l.name + ' — ' + l.handle);
