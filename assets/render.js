@@ -369,25 +369,38 @@
     return a;
   }
 
+  /* the parts of a certificate line that actually have words in them */
+  function certCaption(c) {
+    return [V(c.title), V(c.issuer), V(c.year)].filter(function (x) { return x && String(x).trim(); }).join(' · ');
+  }
+
   function certList() {
     var wrap = el('div', 'certs');
     (window.__content.certs || []).forEach(function (c) {
-      var a = el('a', 'cert');
-      a.href = c.image || 'assets/cert/placeholder.svg';
-      a.setAttribute('data-cert', '');
-      a.setAttribute('data-img', c.image || 'assets/cert/placeholder.svg');
-      a.setAttribute('data-caption', V(c.title) + ' · ' + V(c.issuer) + ' · ' + V(c.year));
-      var thumb = el('span', 'thumb');
-      var img = el('img');
-      img.src = c.image || 'assets/cert/placeholder.svg';
-      img.alt = '';
-      thumb.appendChild(img);
-      a.appendChild(thumb);
+      /* a certificate with no scan is a line of text, never an empty frame */
+      var hasScan = !!(c.image && String(V(c.image)).trim());
+      var a = hasScan ? el('a', 'cert') : el('div', 'cert no-thumb');
+      if (hasScan) {
+        a.href = c.image;
+        a.setAttribute('data-cert', '');
+        a.setAttribute('data-img', c.image);
+      }
+      a.setAttribute('data-caption', certCaption(c));
+      if (hasScan) {
+        var thumb = el('span', 'thumb');
+        var img = el('img');
+        img.src = c.image;
+        img.alt = '';
+        thumb.appendChild(img);
+        a.appendChild(thumb);
+      }
       a.appendChild(field('span', 't', c.title));
       var m = el('span', 'm');
       m.appendChild(field('span', null, c.issuer));
-      m.appendChild(document.createTextNode(' · '));
-      m.appendChild(field('span', null, c.year));
+      if (V(c.year)) {
+        m.appendChild(document.createTextNode(' · '));
+        m.appendChild(field('span', null, c.year));
+      }
       a.appendChild(m);
       wrap.appendChild(a);
     });
@@ -491,11 +504,14 @@
       var cp = el('p');
       window.__content.certs.forEach(function (c, i) {
         if (i) cp.appendChild(document.createTextNode(' · '));
-        var a = el('a', 'cert-link', V(c.title));
-        a.href = c.image || 'assets/cert/placeholder.svg';
-        a.setAttribute('data-cert', '');
-        a.setAttribute('data-img', c.image || 'assets/cert/placeholder.svg');
-        a.setAttribute('data-caption', V(c.title) + ' · ' + V(c.issuer) + ' · ' + V(c.year));
+        var hasScan = !!(c.image && String(V(c.image)).trim());
+        var a = hasScan ? el('a', 'cert-link', V(c.title)) : el('span', 'cert-link cert-plain', V(c.title));
+        if (hasScan) {
+          a.href = c.image;
+          a.setAttribute('data-cert', '');
+          a.setAttribute('data-img', c.image);
+        }
+        a.setAttribute('data-caption', certCaption(c));
         cp.appendChild(a);
       });
       crow.appendChild(cp);

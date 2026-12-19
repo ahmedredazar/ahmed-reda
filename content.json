@@ -1,1080 +1,1066 @@
 {
+ "site": {
+  "name_ar": "أحمد رضا",
+  "title_ar": "مهندس معماري",
+  "name_en": "Ahmed Reda",
+  "role_en": "Architect",
+  "hero_note_ar": "أشتغل على المشروع من الفكرة إلى اللوحة: تخطيط الموقع، المساقط والواجهات، ثم موديل ثلاثي الأبعاد وإضاءة وإخراج.",
+  "avail_ar": "متاح لعمل حر: نمذجة، رسم، وإخراج.",
+  "city_ar": "الدقهلية، مصر",
+  "email": "ahmedredazark@gmail.com",
+  "portrait": "assets/img/portrait-2.jpg",
+  "portrait_name_ar": "مهندس أحمد رضا",
+  "bg": null,
+  "work_for": "للعمل والاستفسار",
+  "all_links": "كل الحسابات ←"
+ },
+ "sections": [
+  {
+   "id": "about",
+   "title": "نبذة",
+   "kind": "text",
+   "body": [
+    "أنا مهندس معماري ومصمم متعدد التخصصات، لدي اهتمام بالعمارة والتصميم الداخلي والتصور ثلاثي الأبعاد. أمتلك القدرة على تحويل الأفكار الإبداعية إلى مساحات عملية وجمالية، وأسعى إلى الجمع بين التفكير الإبداعي والدقة التقنية والابتكار لتقديم حلول تصميمية مميزة، مع الاستمرار في تطوير مهاراتي وخبراتي المهنية."
+   ]
+  },
+  {
+   "id": "experience",
+   "title": "الخبرة العملية",
+   "kind": "items",
+   "items": [
+    {
+     "name": "مشروعات التصميم المعماري – أكاديمية وشخصية."
+    },
+    {
+     "name": "تدريب عملي – شركة المقاولون العرب."
+    },
+    {
+     "name": "التصميم المعماري وإعداد المخططات."
+    },
+    {
+     "name": "النمذجة والإظهار المعماري ثلاثي الأبعاد."
+    },
+    {
+     "name": "إعداد وتنسيق العروض المعمارية."
+    }
+   ]
+  },
+  {
+   "id": "strengths",
+   "title": "نقاط القوة",
+   "kind": "text",
+   "body": [
+    "التفكير التصميمي – التحليل المعماري – تطوير المفاهيم التصميمية – حل المشكلات التصميمية – فهم الفراغات والعلاقات الوظيفية – الدقة في إعداد الرسومات – البحث الأكاديمي – العرض والتقديم المعماري – التفكير النقدي – الابتكار في التصميم."
+   ]
+  },
+  {
+   "id": "education",
+   "title": "التعليم",
+   "kind": "items",
+   "items": [
+    {
+     "name": {
+      "v": "المعهد العالي للهندسة — قسم الهندسة المعمارية",
+      "ph": true
+     },
+     "when": {
+      "v": "2022 — 2027",
+      "ph": true
+     },
+     "note": "مقررات حديثة: إدارة مشروعات، تنفيذ، تصميم معماري."
+    },
+    {
+     "name": "مشروع التخرج — تقدير",
+     "when": "B+",
+     "note": "مركز أبحاث وإنتاج السيارات الكهربائية",
+     "note_url": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center"
+    }
+   ]
+  },
+  {
+   "id": "services",
+   "title": "الخدمات",
+   "kind": "items",
+   "items": [
+    {
+     "name": "نمذجة Revit",
+     "when": "من المساقط",
+     "note": "ملف RVT ولوحات PDF جاهزة للطبع."
+    },
+    {
+     "name": "مساقط وواجهات وقطاعات",
+     "when": "رسم معماري",
+     "note": "من سكتش أو من الصفر."
+    },
+    {
+     "name": "إخراج داخلي وخارجي",
+     "when": "3ds Max وV-Ray",
+     "note": "إضاءة نهارية ونسخة ليلية."
+    }
+   ]
+  },
+  {
+   "id": "certs",
+   "title": "الشهادات",
+   "kind": "certs"
+  },
+  {
+   "id": "tools",
+   "title": "البرامج",
+   "kind": "text",
+   "body": [
+    "أوتوديسك ريفيت – أوتوديسك ثري دي ماكس – كورونا ريندر – في راي – لوميـون – أدوبي فوتوشوب – أدوبي إليستريتور – أوتوديسك أوتوكاد – نانو بانانا"
+   ]
+  },
+  {
+   "id": "langs",
+   "title": "اللغات",
+   "kind": "pairs",
+   "items": [
+    {
+     "k": "العربية",
+     "v": "اللغة الأم"
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "title": "تواصل",
+   "kind": "contact"
+  },
+  {
+   "id": "courses",
+   "title": "الدورات",
+   "kind": "items",
+   "items": [
+    {
+     "name": "ثري دي ماكس، كورونا وفيري للإظهار المعماري"
+    },
+    {
+     "name": "إنشاء وتطوير العائلات في ريفيت"
+    },
+    {
+     "name": "نمذجة معلومات البناء في الهندسة المعمارية"
+    },
+    {
+     "name": "الفوتوشوب المتقدم"
+    },
+    {
+     "name": "التصميم الداخلي والخارجي"
+    },
+    {
+     "name": "تصميم وتنسيق المواقع واللاندسكيب"
+    }
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "slug": "graduation",
+   "ar": "مركز أبحاث وإنتاج السيارات الكهربائية",
+   "en": "Electric Vehicle Research & Production Center",
+   "kind": "مشروع التخرج · مع DEZN Architectura",
+   "year": {
+    "v": "2026"
+   },
+   "hero": "assets/img/projects/grad-cover.jpg",
+   "summary": "مركز متكامل لأبحاث وإنتاج السيارات الكهربائية: إنتاج صناعي وبحث وتطوير وتعليم متخصص، على مخطط عام ١ : ٤٠٠.",
+   "body": [
+    "The world is witnessing a rapid transformation in the transportation sector, driven by technological advancements and the growing demand for sustainable mobility solutions. Electric vehicles have emerged as a key component of this transformation, offering innovative alternatives to conventional transportation while reducing carbon emissions and dependence on fossil fuels.",
+    "In alignment with Egypt Vision 2030 and the national strategy for industrial development and green transformation, this project proposes an integrated research, development, and production campus dedicated to the electric vehicle industry.",
+    "The project aims to establish a comprehensive ecosystem that combines industrial production, advanced research, technological innovation, and specialized education. It focuses on localizing electric vehicle technologies, developing battery and energy systems, transferring global expertise, and preparing qualified professionals to support the future of the automotive industry.",
+    "By integrating scientific research with practical industrial applications, the campus seeks to transform innovation into tangible products, strengthen local manufacturing capabilities, and position Egypt as a competitive regional hub for electric vehicle production and technological development."
+   ],
+   "facts": [
+    {
+     "k": "النوع",
+     "v": "مشروع تخرج"
+    },
+    {
+     "k": "البرنامج",
+     "v": "إنتاج وبحث وتطوير وتعليم"
+    },
+    {
+     "k": "المخطط العام",
+     "v": "١ : ٤٠٠"
+    },
+    {
+     "k": "بالاشتراك مع",
+     "v": "DEZN Architectura"
+    },
+    {
+     "k": "السنة",
+     "v": "٢٠٢٦"
+    }
+   ],
+   "idea": "assets/img/projects/grad-idea.jpg",
+   "plan": "assets/img/projects/grad-plan.jpg",
+   "boards": [
+    {
+     "src": "assets/img/projects/grad-board1.jpg",
+     "caption": "لوحة المشروع: الموقع والتحليل"
+    },
+    {
+     "src": "assets/img/projects/grad-board2.jpg",
+     "caption": "لوحة المشروع: القطاعات والواجهات"
+    },
+    {
+     "src": "assets/img/projects/grad-board3.jpg",
+     "caption": "لوحة المشروع: الرندرات"
+    },
+    {
+     "src": "assets/img/projects/grad-shots1.jpg",
+     "caption": "رندرات المشروع من الشارع"
+    },
+    {
+     "src": "assets/img/projects/grad-boardwall.jpg",
+     "caption": "اللوحات معلّقة على الحيطة"
+    },
+    {
+     "src": "assets/img/projects/grad-boardall.jpg",
+     "caption": "اللوحات كاملة"
+    }
+   ],
+   "behance": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center",
+   "drawings": [],
+   "images": [],
+   "video": null
+  },
+  {
+   "slug": "crafts-complex",
+   "ar": "مجمع الحرف والورش",
+   "en": "Crafts complex",
+   "kind": "مشروع جامعي · تخطيط وإخراج",
+   "year": {
+    "v": "2025",
+    "ph": true
+   },
+   "hero": "assets/img/projects/crafts-complex-hero-a6w23.jpg",
+   "summary": "مجمع للورش الحرفية وقاعات العرض على أرض ١٠٠×٢٠٠ متر.",
+   "body": [
+    "مشروع جامعي على أرض ١٠٠×٢٠٠ متر، برنامجه ورش حرفية وقاعات عرض. اشتغلت على تخطيط الموقع أولًا: توزيع الورش حول فراغ عرض مركزي، ثم المساقط والواجهات، وأخيرًا أخرجت اللوحة على Revit.",
+    {
+     "v": "فقرة الوصف التفصيلي — تنتظر نصك: القرار التصميمي، والمواد، ونقطة القوة التي تريد إبرازها.",
+     "ph": true
+    }
+   ],
+   "facts": [
+    {
+     "k": "النوع",
+     "v": "مشروع جامعي"
+    },
+    {
+     "k": "الأرض",
+     "v": "١٠٠ × ٢٠٠ م"
+    },
+    {
+     "k": "البرنامج",
+     "v": "ورش وقاعات عرض"
+    },
+    {
+     "k": "البرامج",
+     "v": "Revit"
+    },
+    {
+     "k": "السنة",
+     "v": {
+      "v": "2025",
+      "ph": true
+     }
+    }
+   ],
+   "drawings": [
+    {
+     "kind": "تحليل موقع",
+     "caption": "مخطط الموقع",
+     "image": null
+    },
+    {
+     "kind": "مسقط",
+     "caption": "مسقط أفقي للدور الأرضي",
+     "image": null
+    },
+    {
+     "kind": "واجهة",
+     "caption": "الواجهة الرئيسية",
+     "image": "assets/img/projects/crafts-complex-d2-a6y2d.png"
+    },
+    {
+     "kind": "",
+     "caption": "",
+     "image": null
+    }
+   ],
+   "video": null,
+   "images": []
+  },
+  {
+   "slug": "living-room",
+   "ar": "غرفة معيشة، سكن خاص",
+   "en": "Living room",
+   "kind": "تصميم داخلي · موديل وإخراج",
+   "year": {
+    "v": "2025",
+    "ph": true
+   },
+   "hero": "assets/img/projects/living-room-hero-an85b.jpg",
+   "summary": "موديل داخلي لغرفة معيشة، مخرج بـ V-Ray في نسختين نهارية وليلية.",
+   "body": [
+    "غرفة معيشة في سكن خاص: جدار تلفزيون بالرخام، وإضاءة مخفية، وطاولة وسط. بنيت الموديل في 3ds Max، وضبطت الإضاءة والمواد، وأخرجت الصورة بـ V-Ray في نسختين: نهارية وليلية.",
+    {
+     "v": "فقرة الوصف — تنتظر نصك: المقاس، والمواد المستخدمة، والعميل.",
+     "ph": true
+    }
+   ],
+   "facts": [
+    {
+     "k": "النوع",
+     "v": "داخلي · سكن خاص"
+    },
+    {
+     "k": "النطاق",
+     "v": "موديل وإخراج"
+    },
+    {
+     "k": "البرامج",
+     "v": "3ds Max · V-Ray 7"
+    },
+    {
+     "k": "السنة",
+     "v": {
+      "v": "2025",
+      "ph": true
+     }
+    }
+   ],
+   "drawings": [
+    {
+     "kind": "إخراج",
+     "caption": "الإخراج الليلي",
+     "image": null
+    },
+    {
+     "kind": "إخراج",
+     "caption": "تفصيلة الجدار",
+     "image": null
+    }
+   ],
+   "video": null,
+   "images": []
+  },
+  {
+   "slug": "project-3",
+   "ar": {
+    "v": "اسم المشروع",
+    "ph": true
+   },
+   "en": {
+    "v": "Project name",
+    "ph": true
+   },
+   "kind": {
+    "v": "النوع",
+    "ph": true
+   },
+   "year": {
+    "v": "—",
+    "ph": true
+   },
+   "hero": "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/project-3/hero-csaxm.jpg",
+   "summary": null,
+   "body": [
+    {
+     "v": "الوصف — ينتظر نصك.",
+     "ph": true
+    }
+   ],
+   "facts": [],
+   "drawings": [],
+   "video": null,
+   "images": []
+  },
+  {
+   "slug": "project-4",
+   "ar": {
+    "v": "اسم المشروع",
+    "ph": true
+   },
+   "en": {
+    "v": "Project name",
+    "ph": true
+   },
+   "kind": {
+    "v": "النوع",
+    "ph": true
+   },
+   "year": {
+    "v": "—",
+    "ph": true
+   },
+   "hero": "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/project-4/hero-cscji.jpg",
+   "summary": null,
+   "body": [
+    {
+     "v": "الوصف — ينتظر نصك.",
+     "ph": true
+    }
+   ],
+   "facts": [],
+   "drawings": [],
+   "video": null,
+   "images": []
+  },
+  {
+   "slug": "project-5",
+   "ar": {
+    "v": "اسم المشروع",
+    "ph": true
+   },
+   "en": {
+    "v": "Project name",
+    "ph": true
+   },
+   "kind": {
+    "v": "النوع",
+    "ph": true
+   },
+   "year": {
+    "v": "—",
+    "ph": true
+   },
+   "hero": "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/project-5/hero-csduu.jpg",
+   "summary": null,
+   "body": [
+    {
+     "v": "الوصف — ينتظر نصك.",
+     "ph": true
+    }
+   ],
+   "facts": [],
+   "drawings": [],
+   "video": null,
+   "images": []
+  }
+ ],
+ "certs": [
+  {
+   "title": "شهادة BIM — Revit",
+   "issuer": {
+    "v": "الجهة",
+    "ph": true
+   },
+   "year": {
+    "v": "2025",
+    "ph": true
+   },
+   "image": "assets/cert/cert-0-aiknm.jpg"
+  },
+  {
+   "title": "شهادة التخرج",
+   "issuer": "المعهد العالي للهندسة",
+   "year": {
+    "v": "2022",
+    "ph": true
+   },
+   "image": null
+  },
+  {
+   "title": "شهادة 3ds Max",
+   "issuer": "كريتيف",
+   "year": "2025",
+   "image": null
+  }
+ ],
+ "links": [
+  {
+   "id": "instagram",
+   "name": "Instagram",
+   "handle": "@ahmedredaza",
+   "icon": "instagram",
+   "url": "https://www.instagram.com/ahmedredaza/"
+  },
+  {
+   "id": "threads",
+   "name": "Threads",
+   "handle": "@ahmedredaza",
+   "icon": "threads",
+   "url": "https://www.threads.com/@ahmedredaza"
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "handle": "01148200023",
+   "icon": "whatsapp",
+   "url": "https://wa.me/201148200023",
+   "name_ar": "واتساب",
+   "name_en": "WhatsApp"
+  },
+  {
+   "id": "whatsapp2",
+   "name": "WhatsApp 2",
+   "name_ar": "واتساب ٢",
+   "name_en": "WhatsApp 2",
+   "handle": "01125500140",
+   "icon": "whatsapp",
+   "url": "https://wa.me/201125500140"
+  },
+  {
+   "id": "call",
+   "name": "Call",
+   "name_ar": "اتصال",
+   "name_en": "Call",
+   "handle": "01125500140",
+   "icon": "phone",
+   "url": "tel:+201125500140"
+  },
+  {
+   "id": "call2",
+   "name": "Call 2",
+   "name_ar": "اتصال ٢",
+   "name_en": "Call 2",
+   "handle": "01148200023",
+   "icon": "phone",
+   "url": "tel:+201148200023"
+  },
+  {
+   "id": "facebook",
+   "name": "Facebook",
+   "name_ar": "فيسبوك",
+   "name_en": "Facebook",
+   "handle": "ahmedredazar",
+   "icon": "facebook",
+   "url": "https://www.facebook.com/ahmedredazar/"
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram",
+   "handle": "@ahmedredazar",
+   "icon": "telegram",
+   "url": "https://t.me/ahmedredazar"
+  },
+  {
+   "id": "behance",
+   "name": "Behance",
+   "handle": "ahmedelzarkawy",
+   "icon": "behance",
+   "url": "https://www.behance.net/ahmedelzarkawy"
+  },
+  {
+   "id": "bluesky",
+   "name": "Bluesky",
+   "handle": "@ahmedredazar.bsky.social",
+   "icon": "bluesky",
+   "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "handle": "ahmed-reda-18a0151b4",
+   "icon": "linkedin",
+   "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
+  },
+  {
+   "id": "snapchat",
+   "name": "Snapchat",
+   "handle": "ahmedreda.zar",
+   "icon": "snapchat",
+   "url": "https://www.snapchat.com/add/ahmedreda.zar"
+  },
+  {
+   "id": "email",
+   "name": "البريد",
+   "handle": "ahmedredazark@gmail.com",
+   "icon": "gmail",
+   "url": "mailto:ahmedredazark@gmail.com"
+  },
+  {
+   "id": "proton",
+   "name": "Proton Mail",
+   "handle": "ahmdreda@proton.me",
+   "icon": "proton",
+   "url": "mailto:ahmdreda@proton.me"
+  }
+ ],
+ "en": {
   "site": {
-    "name_ar": "أحمد رضا",
-    "title_ar": "مهندس معماري",
-    "name_en": "Ahmed Reda",
-    "role_en": "Architect",
-    "hero_note_ar": "أشتغل على المشروع من الفكرة إلى اللوحة: تخطيط الموقع، المساقط والواجهات، ثم موديل ثلاثي الأبعاد وإضاءة وإخراج.",
-    "avail_ar": "متاح لعمل حر: نمذجة، رسم، وإخراج.",
-    "city_ar": "الدقهلية، مصر",
-    "email": "ahmedredazark@gmail.com",
-    "portrait": "assets/img/portrait-2.jpg",
-    "portrait_name_ar": "مهندس أحمد رضا",
-    "bg": null,
-    "work_for": "للعمل والاستفسار",
-    "all_links": "كل الحسابات ←"
+   "name_ar": "Ahmed Reda",
+   "title_ar": "Architect",
+   "name_en": "Ahmed Reda",
+   "role_en": "Architect",
+   "hero_note_ar": "I take a project from the first idea to the drawing sheet: site planning, plans and elevations, then a 3D model, lighting and a final render.",
+   "avail_ar": "Available for freelance work: modelling, drafting and rendering.",
+   "city_ar": "Dakahlia, Egypt",
+   "email": "ahmedredazark@gmail.com",
+   "portrait": "assets/img/portrait-2.jpg",
+   "portrait_name_ar": "Ahmed Reda — Architect",
+   "bg": null,
+   "work_for": "For work and enquiries",
+   "all_links": "All accounts →"
   },
   "sections": [
-    {
-      "id": "about",
-      "title": "نبذة",
-      "kind": "text",
-      "body": [
-        "أنا مهندس معماري ومصمم متعدد التخصصات، لدي اهتمام بالعمارة والتصميم الداخلي والتصور ثلاثي الأبعاد. أمتلك القدرة على تحويل الأفكار الإبداعية إلى مساحات عملية وجمالية، وأسعى إلى الجمع بين التفكير الإبداعي والدقة التقنية والابتكار لتقديم حلول تصميمية مميزة، مع الاستمرار في تطوير مهاراتي وخبراتي المهنية."
-      ]
-    },
-    {
-      "id": "experience",
-      "title": "الخبرة العملية",
-      "kind": "items",
-      "items": [
-        {
-          "name": "مشروعات التصميم المعماري – أكاديمية وشخصية."
-        },
-        {
-          "name": "تدريب عملي – شركة المقاولون العرب."
-        },
-        {
-          "name": "التصميم المعماري وإعداد المخططات."
-        },
-        {
-          "name": "النمذجة والإظهار المعماري ثلاثي الأبعاد."
-        },
-        {
-          "name": "إعداد وتنسيق العروض المعمارية."
-        }
-      ]
-    },
-    {
-      "id": "strengths",
-      "title": "نقاط القوة",
-      "kind": "text",
-      "body": [
-        "التفكير التصميمي – التحليل المعماري – تطوير المفاهيم التصميمية – حل المشكلات التصميمية – فهم الفراغات والعلاقات الوظيفية – الدقة في إعداد الرسومات – البحث الأكاديمي – العرض والتقديم المعماري – التفكير النقدي – الابتكار في التصميم."
-      ]
-    },
-    {
-      "id": "education",
-      "title": "التعليم",
-      "kind": "items",
-      "items": [
-        {
-          "name": {
-            "v": "المعهد العالي للهندسة — قسم الهندسة المعمارية",
-            "ph": true
-          },
-          "when": {
-            "v": "2022 — 2027",
-            "ph": true
-          },
-          "note": "مقررات حديثة: إدارة مشروعات، تنفيذ، تصميم معماري."
-        },
-        {
-          "name": "مشروع التخرج — تقدير",
-          "when": "B+",
-          "note": "مركز أبحاث وإنتاج السيارات الكهربائية",
-          "note_url": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center"
-        }
-      ]
-    },
-    {
-      "id": "services",
-      "title": "الخدمات",
-      "kind": "items",
-      "items": [
-        {
-          "name": "نمذجة Revit",
-          "when": "من المساقط",
-          "note": "ملف RVT ولوحات PDF جاهزة للطبع."
-        },
-        {
-          "name": "مساقط وواجهات وقطاعات",
-          "when": "رسم معماري",
-          "note": "من سكتش أو من الصفر."
-        },
-        {
-          "name": "إخراج داخلي وخارجي",
-          "when": "3ds Max وV-Ray",
-          "note": "إضاءة نهارية ونسخة ليلية."
-        }
-      ]
-    },
-    {
-      "id": "certs",
-      "title": "الشهادات",
-      "kind": "certs"
-    },
-    {
-      "id": "tools",
-      "title": "البرامج",
-      "kind": "text",
-      "body": [
-        "أوتوديسك ريفيت – أوتوديسك ثري دي ماكس – كورونا ريندر – في راي – لوميـون – أدوبي فوتوشوب – أدوبي إليستريتور – أوتوديسك أوتوكاد – نانو بانانا"
-      ]
-    },
-    {
-      "id": "langs",
-      "title": "اللغات",
-      "kind": "pairs",
-      "items": [
-        {
-          "k": "العربية",
-          "v": "اللغة الأم"
-        }
-      ]
-    },
-    {
-      "id": "contact",
-      "title": "تواصل",
-      "kind": "contact"
-    },
-    {
-      "id": "courses",
-      "title": "الدورات",
-      "kind": "items",
-      "items": [
-        {
-          "name": "ثري دي ماكس، كورونا وفيري للإظهار المعماري"
-        },
-        {
-          "name": "إنشاء وتطوير العائلات في ريفيت"
-        },
-        {
-          "name": "نمذجة معلومات البناء في الهندسة المعمارية"
-        },
-        {
-          "name": "الفوتوشوب المتقدم"
-        },
-        {
-          "name": "التصميم الداخلي والخارجي"
-        },
-        {
-          "name": "تصميم وتنسيق المواقع واللاندسكيب"
-        }
-      ]
-    }
+   {
+    "id": "about",
+    "title": "About",
+    "kind": "text",
+    "body": [
+     "I am an Architect and Multidisciplinary Designer with a strong interest in architecture, interior design, and 3D visualization. Skilled in transforming creative concepts into functional and aesthetically refined spaces, with knowledge of architectural design tools and digital visualization techniques. I aim to combine creative thinking, technical precision, and innovation to develop meaningful design solutions while continuously enhancing my professional skills and knowledge."
+    ]
+   },
+   {
+    "id": "experience",
+    "title": "Experience",
+    "kind": "items",
+    "items": [
+     {
+      "name": "Architectural Design Projects – Academic & Personal Projects."
+     },
+     {
+      "name": "Practical Training – The Arab Contractors."
+     },
+     {
+      "name": "Architectural Design & Drawings."
+     },
+     {
+      "name": "3D Modeling & Architectural Visualization."
+     },
+     {
+      "name": "Architectural Presentations."
+     }
+    ]
+   },
+   {
+    "id": "strengths",
+    "title": "Strengths",
+    "kind": "text",
+    "body": [
+     "Design Thinking – Architectural Analysis – Concept Development – Design Problem Solving – Spatial & Functional Understanding – Technical Drawing Accuracy – Academic Research – Architectural Presentation – Critical Thinking – Design Innovation."
+    ]
+   },
+   {
+    "id": "education",
+    "title": "Education",
+    "kind": "items",
+    "items": [
+     {
+      "name": "Higher Institute of Engineering — Department of Architecture",
+      "when": "2022 — 2027",
+      "note": "Coursework: project management, construction, architectural design."
+     },
+     {
+      "name": "Graduation project — grade",
+      "when": "B+",
+      "note": "Electric Vehicle Research & Production Center",
+      "note_url": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center"
+     }
+    ]
+   },
+   {
+    "id": "services",
+    "title": "Services",
+    "kind": "items",
+    "items": [
+     {
+      "name": "Revit modelling",
+      "when": "From drawings",
+      "note": "RVT model and print-ready PDF sheets."
+     },
+     {
+      "name": "Plans, elevations, sections",
+      "when": "Architectural drafting",
+      "note": "From a sketch or from scratch."
+     },
+     {
+      "name": "Interior and exterior rendering",
+      "when": "3ds Max and V-Ray",
+      "note": "Daylight, plus a night version."
+     }
+    ]
+   },
+   {
+    "id": "certs",
+    "title": "Certificates",
+    "kind": "certs"
+   },
+   {
+    "id": "tools",
+    "title": "Software",
+    "kind": "text",
+    "body": [
+     "Autodesk Revit – Autodesk 3ds Max – Corona Renderer – V-Ray – Lumion – Adobe Photoshop – Adobe Illustrator – Autodesk AutoCAD – Nano Banana AI"
+    ]
+   },
+   {
+    "id": "langs",
+    "title": "Languages",
+    "kind": "pairs",
+    "items": [
+     {
+      "k": "Arabic",
+      "v": "Native"
+     }
+    ]
+   },
+   {
+    "id": "contact",
+    "title": "Contact",
+    "kind": "contact"
+   },
+   {
+    "id": "courses",
+    "title": "Courses",
+    "kind": "items",
+    "items": [
+     {
+      "name": "3ds Max, Corona Renderer & V-Ray"
+     },
+     {
+      "name": "Revit Family Creation"
+     },
+     {
+      "name": "BIM Architecture"
+     },
+     {
+      "name": "Advanced Photoshop"
+     },
+     {
+      "name": "Interior & Exterior Design"
+     },
+     {
+      "name": "Landscape Design"
+     }
+    ]
+   }
   ],
   "projects": [
-    {
-      "slug": "graduation",
-      "ar": "مركز أبحاث وإنتاج السيارات الكهربائية",
-      "en": "Electric Vehicle Research & Production Center",
-      "kind": "مشروع التخرج · مع DEZN Architectura",
-      "year": {
-        "v": "2026"
-      },
-      "hero": "assets/img/projects/grad-cover.jpg",
-      "summary": "مركز متكامل لأبحاث وإنتاج السيارات الكهربائية: إنتاج صناعي وبحث وتطوير وتعليم متخصص، على مخطط عام ١ : ٤٠٠.",
-      "body": [
-        "The world is witnessing a rapid transformation in the transportation sector, driven by technological advancements and the growing demand for sustainable mobility solutions. Electric vehicles have emerged as a key component of this transformation, offering innovative alternatives to conventional transportation while reducing carbon emissions and dependence on fossil fuels.",
-        "In alignment with Egypt Vision 2030 and the national strategy for industrial development and green transformation, this project proposes an integrated research, development, and production campus dedicated to the electric vehicle industry.",
-        "The project aims to establish a comprehensive ecosystem that combines industrial production, advanced research, technological innovation, and specialized education. It focuses on localizing electric vehicle technologies, developing battery and energy systems, transferring global expertise, and preparing qualified professionals to support the future of the automotive industry.",
-        "By integrating scientific research with practical industrial applications, the campus seeks to transform innovation into tangible products, strengthen local manufacturing capabilities, and position Egypt as a competitive regional hub for electric vehicle production and technological development."
-      ],
-      "facts": [
-        {
-          "k": "النوع",
-          "v": "مشروع تخرج"
-        },
-        {
-          "k": "البرنامج",
-          "v": "إنتاج وبحث وتطوير وتعليم"
-        },
-        {
-          "k": "المخطط العام",
-          "v": "١ : ٤٠٠"
-        },
-        {
-          "k": "بالاشتراك مع",
-          "v": "DEZN Architectura"
-        },
-        {
-          "k": "السنة",
-          "v": "٢٠٢٦"
-        }
-      ],
-      "idea": "assets/img/projects/grad-idea.jpg",
-      "plan": "assets/img/projects/grad-plan.jpg",
-      "boards": [
-        {
-          "src": "assets/img/projects/grad-board1.jpg",
-          "caption": "لوحة المشروع: الموقع والتحليل"
-        },
-        {
-          "src": "assets/img/projects/grad-board2.jpg",
-          "caption": "لوحة المشروع: القطاعات والواجهات"
-        },
-        {
-          "src": "assets/img/projects/grad-board3.jpg",
-          "caption": "لوحة المشروع: الرندرات"
-        },
-        {
-          "src": "assets/img/projects/grad-shots1.jpg",
-          "caption": "رندرات المشروع من الشارع"
-        },
-        {
-          "src": "assets/img/projects/grad-boardwall.jpg",
-          "caption": "اللوحات معلّقة على الحيطة"
-        },
-        {
-          "src": "assets/img/projects/grad-boardall.jpg",
-          "caption": "اللوحات كاملة"
-        }
-      ],
-      "behance": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center",
-      "drawings": [],
-      "images": [],
-      "video": null
+   {
+    "slug": "graduation",
+    "ar": "Electric Vehicle Research & Production Center",
+    "en": "Electric Vehicle Research & Production Center",
+    "kind": "Graduation project · with DEZN Architectura",
+    "year": "2026",
+    "hero": "assets/img/projects/grad-cover.jpg",
+    "summary": "An integrated campus for electric vehicle research and production: industrial output, research and development, and specialised education, set out on a 1:400 master plan.",
+    "body": [
+     "The world is witnessing a rapid transformation in the transportation sector, driven by technological advancements and the growing demand for sustainable mobility solutions. Electric vehicles have emerged as a key component of this transformation, offering innovative alternatives to conventional transportation while reducing carbon emissions and dependence on fossil fuels.",
+     "In alignment with Egypt Vision 2030 and the national strategy for industrial development and green transformation, this project proposes an integrated research, development, and production campus dedicated to the electric vehicle industry.",
+     "The project aims to establish a comprehensive ecosystem that combines industrial production, advanced research, technological innovation, and specialized education. It focuses on localizing electric vehicle technologies, developing battery and energy systems, transferring global expertise, and preparing qualified professionals to support the future of the automotive industry.",
+     "By integrating scientific research with practical industrial applications, the campus seeks to transform innovation into tangible products, strengthen local manufacturing capabilities, and position Egypt as a competitive regional hub for electric vehicle production and technological development."
+    ],
+    "facts": [
+     {
+      "k": "Type",
+      "v": "Graduation project"
+     },
+     {
+      "k": "Programme",
+      "v": "Production, research, development and education"
+     },
+     {
+      "k": "Master plan",
+      "v": "1:400"
+     },
+     {
+      "k": "In collaboration with",
+      "v": "DEZN Architectura"
+     },
+     {
+      "k": "Year",
+      "v": "2026"
+     }
+    ],
+    "idea": "assets/img/projects/grad-idea.jpg",
+    "plan": "assets/img/projects/grad-plan.jpg",
+    "boards": [
+     {
+      "src": "assets/img/projects/grad-board1.jpg",
+      "caption": "Board: site and analysis"
+     },
+     {
+      "src": "assets/img/projects/grad-board2.jpg",
+      "caption": "Board: sections and elevations"
+     },
+     {
+      "src": "assets/img/projects/grad-board3.jpg",
+      "caption": "Board: renders"
+     },
+     {
+      "src": "assets/img/projects/grad-shots1.jpg",
+      "caption": "Renders from the street"
+     },
+     {
+      "src": "assets/img/projects/grad-boardwall.jpg",
+      "caption": "The boards on the wall"
+     },
+     {
+      "src": "assets/img/projects/grad-boardall.jpg",
+      "caption": "All boards"
+     }
+    ],
+    "behance": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center",
+    "drawings": [],
+    "images": [],
+    "video": null
+   },
+   {
+    "slug": "crafts-complex",
+    "ar": "Crafts complex",
+    "en": "Crafts complex",
+    "kind": "University project · Planning and rendering",
+    "year": "2025",
+    "summary": "A complex of craft workshops and exhibition halls on a 100 × 200 m site.",
+    "body": [
+     "A university project on a 100 × 200 m site, programmed as craft workshops and exhibition halls. I started with the site plan: workshops arranged around a central exhibition court, then the plans and elevations, and finally set out the sheet in Revit.",
+     "Detailed description — waiting for your text: the design decision, the materials, and the strength you want to bring forward."
+    ],
+    "facts": [
+     {
+      "k": "Type",
+      "v": "University project"
+     },
+     {
+      "k": "Site",
+      "v": "100 × 200 m"
+     },
+     {
+      "k": "Programme",
+      "v": "Workshops and exhibition halls"
+     },
+     {
+      "k": "Software",
+      "v": "Revit"
+     },
+     {
+      "k": "Year",
+      "v": "2025"
+     }
+    ],
+    "drawings": [
+     {
+      "t": "Site analysis",
+      "kind": ""
+     },
+     {
+      "t": "Plan",
+      "kind": ""
+     },
+     {
+      "t": "Elevation",
+      "kind": ""
+     }
+    ],
+    "video": null
+   },
+   {
+    "slug": "living-room",
+    "ar": "Living room",
+    "en": "Living room",
+    "kind": "Interior design · Model and render",
+    "year": "2025",
+    "summary": "An interior model of a living room, rendered in V-Ray in day and night versions.",
+    "body": [
+     "A living room in a private home: marble television wall, concealed lighting, a centre table. I built the model in 3ds Max, set the lighting and materials, and rendered it in V-Ray in two versions, day and night.",
+     "Description — waiting for your text: the size, the materials used, and the client."
+    ],
+    "facts": [
+     {
+      "k": "Type",
+      "v": "Interior · private home"
+     },
+     {
+      "k": "Scope",
+      "v": "Model and render"
+     },
+     {
+      "k": "Software",
+      "v": "3ds Max · V-Ray 7"
+     },
+     {
+      "k": "Year",
+      "v": "2025"
+     }
+    ],
+    "drawings": [
+     {
+      "t": "Render",
+      "kind": ""
+     },
+     {
+      "t": "Render",
+      "kind": ""
+     }
+    ],
+    "video": null
+   },
+   {
+    "slug": "project-3",
+    "ar": {
+     "v": "اسم المشروع",
+     "ph": true
     },
-    {
-      "slug": "crafts-complex",
-      "ar": "مجمع الحرف والورش",
-      "en": "Crafts complex",
-      "kind": "مشروع جامعي · تخطيط وإخراج",
-      "year": {
-        "v": "2025",
-        "ph": true
-      },
-      "hero": "assets/img/projects/crafts-complex-hero-a6w23.jpg",
-      "summary": "مجمع للورش الحرفية وقاعات العرض على أرض ١٠٠×٢٠٠ متر.",
-      "body": [
-        "مشروع جامعي على أرض ١٠٠×٢٠٠ متر، برنامجه ورش حرفية وقاعات عرض. اشتغلت على تخطيط الموقع أولًا: توزيع الورش حول فراغ عرض مركزي، ثم المساقط والواجهات، وأخيرًا أخرجت اللوحة على Revit.",
-        {
-          "v": "فقرة الوصف التفصيلي — تنتظر نصك: القرار التصميمي، والمواد، ونقطة القوة التي تريد إبرازها.",
-          "ph": true
-        }
-      ],
-      "facts": [
-        {
-          "k": "النوع",
-          "v": "مشروع جامعي"
-        },
-        {
-          "k": "الأرض",
-          "v": "١٠٠ × ٢٠٠ م"
-        },
-        {
-          "k": "البرنامج",
-          "v": "ورش وقاعات عرض"
-        },
-        {
-          "k": "البرامج",
-          "v": "Revit"
-        },
-        {
-          "k": "السنة",
-          "v": {
-            "v": "2025",
-            "ph": true
-          }
-        }
-      ],
-      "drawings": [
-        {
-          "kind": "تحليل موقع",
-          "caption": "مخطط الموقع",
-          "image": null
-        },
-        {
-          "kind": "مسقط",
-          "caption": "مسقط أفقي للدور الأرضي",
-          "image": null
-        },
-        {
-          "kind": "واجهة",
-          "caption": "الواجهة الرئيسية",
-          "image": "assets/img/projects/crafts-complex-d2-a6y2d.png"
-        },
-        {
-          "kind": "",
-          "caption": "",
-          "image": null
-        }
-      ],
-      "video": null,
-      "images": []
+    "en": "Project name",
+    "kind": "Type",
+    "year": "—",
+    "summary": null,
+    "body": [
+     "Description — waiting for your text."
+    ],
+    "facts": [],
+    "drawings": [],
+    "video": null
+   },
+   {
+    "slug": "project-4",
+    "ar": {
+     "v": "اسم المشروع",
+     "ph": true
     },
-    {
-      "slug": "living-room",
-      "ar": "غرفة معيشة، سكن خاص",
-      "en": "Living room",
-      "kind": "تصميم داخلي · موديل وإخراج",
-      "year": {
-        "v": "2025",
-        "ph": true
-      },
-      "hero": "assets/img/projects/living-room-hero-an85b.jpg",
-      "summary": "موديل داخلي لغرفة معيشة، مخرج بـ V-Ray في نسختين نهارية وليلية.",
-      "body": [
-        "غرفة معيشة في سكن خاص: جدار تلفزيون بالرخام، وإضاءة مخفية، وطاولة وسط. بنيت الموديل في 3ds Max، وضبطت الإضاءة والمواد، وأخرجت الصورة بـ V-Ray في نسختين: نهارية وليلية.",
-        {
-          "v": "فقرة الوصف — تنتظر نصك: المقاس، والمواد المستخدمة، والعميل.",
-          "ph": true
-        }
-      ],
-      "facts": [
-        {
-          "k": "النوع",
-          "v": "داخلي · سكن خاص"
-        },
-        {
-          "k": "النطاق",
-          "v": "موديل وإخراج"
-        },
-        {
-          "k": "البرامج",
-          "v": "3ds Max · V-Ray 7"
-        },
-        {
-          "k": "السنة",
-          "v": {
-            "v": "2025",
-            "ph": true
-          }
-        }
-      ],
-      "drawings": [
-        {
-          "kind": "إخراج",
-          "caption": "الإخراج الليلي",
-          "image": null
-        },
-        {
-          "kind": "إخراج",
-          "caption": "تفصيلة الجدار",
-          "image": null
-        }
-      ],
-      "video": null,
-      "images": []
-    },
-    {
-      "slug": "project-3",
-      "ar": {
-        "v": "اسم المشروع",
-        "ph": true
-      },
-      "en": {
-        "v": "Project name",
-        "ph": true
-      },
-      "kind": {
-        "v": "النوع",
-        "ph": true
-      },
-      "year": {
-        "v": "—",
-        "ph": true
-      },
-      "hero": "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/project-3/hero-csaxm.jpg",
-      "summary": null,
-      "body": [
-        {
-          "v": "الوصف — ينتظر نصك.",
-          "ph": true
-        }
-      ],
-      "facts": [],
-      "drawings": [],
-      "video": null,
-      "images": []
-    },
-    {
-      "slug": "project-4",
-      "ar": {
-        "v": "اسم المشروع",
-        "ph": true
-      },
-      "en": {
-        "v": "Project name",
-        "ph": true
-      },
-      "kind": {
-        "v": "النوع",
-        "ph": true
-      },
-      "year": {
-        "v": "—",
-        "ph": true
-      },
-      "hero": "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/project-4/hero-cscji.jpg",
-      "summary": null,
-      "body": [
-        {
-          "v": "الوصف — ينتظر نصك.",
-          "ph": true
-        }
-      ],
-      "facts": [],
-      "drawings": [],
-      "video": null,
-      "images": []
-    },
-    {
-      "slug": "project-5",
-      "ar": {
-        "v": "اسم المشروع",
-        "ph": true
-      },
-      "en": {
-        "v": "Project name",
-        "ph": true
-      },
-      "kind": {
-        "v": "النوع",
-        "ph": true
-      },
-      "year": {
-        "v": "—",
-        "ph": true
-      },
-      "hero": "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/project-5/hero-csduu.jpg",
-      "summary": null,
-      "body": [
-        {
-          "v": "الوصف — ينتظر نصك.",
-          "ph": true
-        }
-      ],
-      "facts": [],
-      "drawings": [],
-      "video": null,
-      "images": []
-    }
+    "en": "Project name",
+    "kind": "Type",
+    "year": "—",
+    "summary": null,
+    "body": [
+     "Description — waiting for your text."
+    ],
+    "facts": [],
+    "drawings": [],
+    "video": null
+   },
+   {
+    "slug": "project-5",
+    "ar": "Project name",
+    "en": "Project name",
+    "kind": "Type",
+    "year": "—",
+    "summary": null,
+    "body": [
+     "Description — waiting for your text."
+    ],
+    "facts": [],
+    "drawings": [],
+    "video": null
+   }
   ],
   "certs": [
-    {
-      "title": "شهادة BIM — Revit",
-      "issuer": {
-        "v": "الجهة",
-        "ph": true
-      },
-      "year": {
-        "v": "2025",
-        "ph": true
-      },
-      "image": "assets/cert/cert-0-aiknm.jpg"
-    },
-    {
-      "title": "شهادة التخرج",
-      "issuer": {
-        "v": "الجهة",
-        "ph": true
-      },
-      "year": {
-        "v": "2022",
-        "ph": true
-      },
-      "image": null
-    },
-    {
-      "title": {
-        "v": "اسم الشهادة",
-        "ph": true
-      },
-      "issuer": {
-        "v": "الجهة",
-        "ph": true
-      },
-      "year": {
-        "v": "—",
-        "ph": true
-      },
-      "image": null
-    }
+   {
+    "title": "BIM certificate — Revit",
+    "issuer": "Institution",
+    "year": "2025",
+    "image": null
+   },
+   {
+    "title": "Graduation certificate",
+    "issuer": "Higher Institute of Engineering",
+    "year": "2022",
+    "image": null
+   },
+   {
+    "title": "3ds Max certificate",
+    "issuer": "Creative",
+    "year": "2025",
+    "image": null
+   }
   ],
   "links": [
-    {
-      "id": "instagram",
-      "name": "Instagram",
-      "handle": "@ahmedredaza",
-      "icon": "instagram",
-      "url": "https://www.instagram.com/ahmedredaza/"
-    },
-    {
-      "id": "threads",
-      "name": "Threads",
-      "handle": "@ahmedredaza",
-      "icon": "threads",
-      "url": "https://www.threads.com/@ahmedredaza"
-    },
-    {
-      "id": "whatsapp",
-      "name": "WhatsApp",
-      "handle": "01148200023",
-      "icon": "whatsapp",
-      "url": "https://wa.me/201148200023",
-      "name_ar": "واتساب",
-      "name_en": "WhatsApp"
-    },
-    {
-      "id": "whatsapp2",
-      "name": "WhatsApp 2",
-      "name_ar": "واتساب ٢",
-      "name_en": "WhatsApp 2",
-      "handle": "01125500140",
-      "icon": "whatsapp",
-      "url": "https://wa.me/201125500140"
-    },
-    {
-      "id": "call",
-      "name": "Call",
-      "name_ar": "اتصال",
-      "name_en": "Call",
-      "handle": "01125500140",
-      "icon": "phone",
-      "url": "tel:+201125500140"
-    },
-    {
-      "id": "call2",
-      "name": "Call 2",
-      "name_ar": "اتصال ٢",
-      "name_en": "Call 2",
-      "handle": "01148200023",
-      "icon": "phone",
-      "url": "tel:+201148200023"
-    },
-    {
-      "id": "facebook",
-      "name": "Facebook",
-      "name_ar": "فيسبوك",
-      "name_en": "Facebook",
-      "handle": "ahmedredazar",
-      "icon": "facebook",
-      "url": "https://www.facebook.com/ahmedredazar/"
-    },
-    {
-      "id": "telegram",
-      "name": "Telegram",
-      "handle": "@ahmedredazar",
-      "icon": "telegram",
-      "url": "https://t.me/ahmedredazar"
-    },
-    {
-      "id": "behance",
-      "name": "Behance",
-      "handle": "ahmedelzarkawy",
-      "icon": "behance",
-      "url": "https://www.behance.net/ahmedelzarkawy"
-    },
-    {
-      "id": "bluesky",
-      "name": "Bluesky",
-      "handle": "@ahmedredazar.bsky.social",
-      "icon": "bluesky",
-      "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
-    },
-    {
-      "id": "linkedin",
-      "name": "LinkedIn",
-      "handle": "ahmed-reda-18a0151b4",
-      "icon": "linkedin",
-      "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
-    },
-    {
-      "id": "snapchat",
-      "name": "Snapchat",
-      "handle": "ahmedreda.zar",
-      "icon": "snapchat",
-      "url": "https://www.snapchat.com/add/ahmedreda.zar"
-    },
-    {
-      "id": "email",
-      "name": "البريد",
-      "handle": "ahmedredazark@gmail.com",
-      "icon": "gmail",
-      "url": "mailto:ahmedredazark@gmail.com"
-    },
-    {
-      "id": "proton",
-      "name": "Proton Mail",
-      "handle": "ahmdreda@proton.me",
-      "icon": "proton",
-      "url": "mailto:ahmdreda@proton.me"
-    }
-  ],
-  "en": {
-    "site": {
-      "name_ar": "Ahmed Reda",
-      "title_ar": "Architect",
-      "name_en": "Ahmed Reda",
-      "role_en": "Architect",
-      "hero_note_ar": "I take a project from the first idea to the drawing sheet: site planning, plans and elevations, then a 3D model, lighting and a final render.",
-      "avail_ar": "Available for freelance work: modelling, drafting and rendering.",
-      "city_ar": "Dakahlia, Egypt",
-      "email": "ahmedredazark@gmail.com",
-      "portrait": "assets/img/portrait-2.jpg",
-      "portrait_name_ar": "Ahmed Reda — Architect",
-      "bg": null,
-      "work_for": "For work and enquiries",
-      "all_links": "All accounts →"
-    },
-    "sections": [
-      {
-        "id": "about",
-        "title": "About",
-        "kind": "text",
-        "body": [
-          "I am an Architect and Multidisciplinary Designer with a strong interest in architecture, interior design, and 3D visualization. Skilled in transforming creative concepts into functional and aesthetically refined spaces, with knowledge of architectural design tools and digital visualization techniques. I aim to combine creative thinking, technical precision, and innovation to develop meaningful design solutions while continuously enhancing my professional skills and knowledge."
-        ]
-      },
-      {
-        "id": "experience",
-        "title": "Experience",
-        "kind": "items",
-        "items": [
-          {
-            "name": "Architectural Design Projects – Academic & Personal Projects."
-          },
-          {
-            "name": "Practical Training – The Arab Contractors."
-          },
-          {
-            "name": "Architectural Design & Drawings."
-          },
-          {
-            "name": "3D Modeling & Architectural Visualization."
-          },
-          {
-            "name": "Architectural Presentations."
-          }
-        ]
-      },
-      {
-        "id": "strengths",
-        "title": "Strengths",
-        "kind": "text",
-        "body": [
-          "Design Thinking – Architectural Analysis – Concept Development – Design Problem Solving – Spatial & Functional Understanding – Technical Drawing Accuracy – Academic Research – Architectural Presentation – Critical Thinking – Design Innovation."
-        ]
-      },
-      {
-        "id": "education",
-        "title": "Education",
-        "kind": "items",
-        "items": [
-          {
-            "name": "Higher Institute of Engineering — Department of Architecture",
-            "when": "2022 — 2027",
-            "note": "Coursework: project management, construction, architectural design."
-          },
-          {
-            "name": "Graduation project — grade",
-            "when": "B+",
-            "note": "Electric Vehicle Research & Production Center",
-            "note_url": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center"
-          }
-        ]
-      },
-      {
-        "id": "services",
-        "title": "Services",
-        "kind": "items",
-        "items": [
-          {
-            "name": "Revit modelling",
-            "when": "From drawings",
-            "note": "RVT model and print-ready PDF sheets."
-          },
-          {
-            "name": "Plans, elevations, sections",
-            "when": "Architectural drafting",
-            "note": "From a sketch or from scratch."
-          },
-          {
-            "name": "Interior and exterior rendering",
-            "when": "3ds Max and V-Ray",
-            "note": "Daylight, plus a night version."
-          }
-        ]
-      },
-      {
-        "id": "certs",
-        "title": "Certificates",
-        "kind": "certs"
-      },
-      {
-        "id": "tools",
-        "title": "Software",
-        "kind": "text",
-        "body": [
-          "Autodesk Revit – Autodesk 3ds Max – Corona Renderer – V-Ray – Lumion – Adobe Photoshop – Adobe Illustrator – Autodesk AutoCAD – Nano Banana AI"
-        ]
-      },
-      {
-        "id": "langs",
-        "title": "Languages",
-        "kind": "pairs",
-        "items": [
-          {
-            "k": "Arabic",
-            "v": "Native"
-          }
-        ]
-      },
-      {
-        "id": "contact",
-        "title": "Contact",
-        "kind": "contact"
-      },
-      {
-        "id": "courses",
-        "title": "Courses",
-        "kind": "items",
-        "items": [
-          {
-            "name": "3ds Max, Corona Renderer & V-Ray"
-          },
-          {
-            "name": "Revit Family Creation"
-          },
-          {
-            "name": "BIM Architecture"
-          },
-          {
-            "name": "Advanced Photoshop"
-          },
-          {
-            "name": "Interior & Exterior Design"
-          },
-          {
-            "name": "Landscape Design"
-          }
-        ]
-      }
-    ],
-    "projects": [
-      {
-        "slug": "graduation",
-        "ar": "Electric Vehicle Research & Production Center",
-        "en": "Electric Vehicle Research & Production Center",
-        "kind": "Graduation project · with DEZN Architectura",
-        "year": "2026",
-        "hero": "assets/img/projects/grad-cover.jpg",
-        "summary": "An integrated campus for electric vehicle research and production: industrial output, research and development, and specialised education, set out on a 1:400 master plan.",
-        "body": [
-          "The world is witnessing a rapid transformation in the transportation sector, driven by technological advancements and the growing demand for sustainable mobility solutions. Electric vehicles have emerged as a key component of this transformation, offering innovative alternatives to conventional transportation while reducing carbon emissions and dependence on fossil fuels.",
-          "In alignment with Egypt Vision 2030 and the national strategy for industrial development and green transformation, this project proposes an integrated research, development, and production campus dedicated to the electric vehicle industry.",
-          "The project aims to establish a comprehensive ecosystem that combines industrial production, advanced research, technological innovation, and specialized education. It focuses on localizing electric vehicle technologies, developing battery and energy systems, transferring global expertise, and preparing qualified professionals to support the future of the automotive industry.",
-          "By integrating scientific research with practical industrial applications, the campus seeks to transform innovation into tangible products, strengthen local manufacturing capabilities, and position Egypt as a competitive regional hub for electric vehicle production and technological development."
-        ],
-        "facts": [
-          {
-            "k": "Type",
-            "v": "Graduation project"
-          },
-          {
-            "k": "Programme",
-            "v": "Production, research, development and education"
-          },
-          {
-            "k": "Master plan",
-            "v": "1:400"
-          },
-          {
-            "k": "In collaboration with",
-            "v": "DEZN Architectura"
-          },
-          {
-            "k": "Year",
-            "v": "2026"
-          }
-        ],
-        "idea": "assets/img/projects/grad-idea.jpg",
-        "plan": "assets/img/projects/grad-plan.jpg",
-        "boards": [
-          {
-            "src": "assets/img/projects/grad-board1.jpg",
-            "caption": "Board: site and analysis"
-          },
-          {
-            "src": "assets/img/projects/grad-board2.jpg",
-            "caption": "Board: sections and elevations"
-          },
-          {
-            "src": "assets/img/projects/grad-board3.jpg",
-            "caption": "Board: renders"
-          },
-          {
-            "src": "assets/img/projects/grad-shots1.jpg",
-            "caption": "Renders from the street"
-          },
-          {
-            "src": "assets/img/projects/grad-boardwall.jpg",
-            "caption": "The boards on the wall"
-          },
-          {
-            "src": "assets/img/projects/grad-boardall.jpg",
-            "caption": "All boards"
-          }
-        ],
-        "behance": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center",
-        "drawings": [],
-        "images": [],
-        "video": null
-      },
-      {
-        "slug": "crafts-complex",
-        "ar": "Crafts complex",
-        "en": "Crafts complex",
-        "kind": "University project · Planning and rendering",
-        "year": "2025",
-        "summary": "A complex of craft workshops and exhibition halls on a 100 × 200 m site.",
-        "body": [
-          "A university project on a 100 × 200 m site, programmed as craft workshops and exhibition halls. I started with the site plan: workshops arranged around a central exhibition court, then the plans and elevations, and finally set out the sheet in Revit.",
-          "Detailed description — waiting for your text: the design decision, the materials, and the strength you want to bring forward."
-        ],
-        "facts": [
-          {
-            "k": "Type",
-            "v": "University project"
-          },
-          {
-            "k": "Site",
-            "v": "100 × 200 m"
-          },
-          {
-            "k": "Programme",
-            "v": "Workshops and exhibition halls"
-          },
-          {
-            "k": "Software",
-            "v": "Revit"
-          },
-          {
-            "k": "Year",
-            "v": "2025"
-          }
-        ],
-        "drawings": [
-          {
-            "t": "Site analysis",
-            "kind": ""
-          },
-          {
-            "t": "Plan",
-            "kind": ""
-          },
-          {
-            "t": "Elevation",
-            "kind": ""
-          }
-        ],
-        "video": null
-      },
-      {
-        "slug": "living-room",
-        "ar": "Living room",
-        "en": "Living room",
-        "kind": "Interior design · Model and render",
-        "year": "2025",
-        "summary": "An interior model of a living room, rendered in V-Ray in day and night versions.",
-        "body": [
-          "A living room in a private home: marble television wall, concealed lighting, a centre table. I built the model in 3ds Max, set the lighting and materials, and rendered it in V-Ray in two versions, day and night.",
-          "Description — waiting for your text: the size, the materials used, and the client."
-        ],
-        "facts": [
-          {
-            "k": "Type",
-            "v": "Interior · private home"
-          },
-          {
-            "k": "Scope",
-            "v": "Model and render"
-          },
-          {
-            "k": "Software",
-            "v": "3ds Max · V-Ray 7"
-          },
-          {
-            "k": "Year",
-            "v": "2025"
-          }
-        ],
-        "drawings": [
-          {
-            "t": "Render",
-            "kind": ""
-          },
-          {
-            "t": "Render",
-            "kind": ""
-          }
-        ],
-        "video": null
-      },
-      {
-        "slug": "project-3",
-        "ar": {
-          "v": "اسم المشروع",
-          "ph": true
-        },
-        "en": "Project name",
-        "kind": "Type",
-        "year": "—",
-        "summary": null,
-        "body": [
-          "Description — waiting for your text."
-        ],
-        "facts": [],
-        "drawings": [],
-        "video": null
-      },
-      {
-        "slug": "project-4",
-        "ar": {
-          "v": "اسم المشروع",
-          "ph": true
-        },
-        "en": "Project name",
-        "kind": "Type",
-        "year": "—",
-        "summary": null,
-        "body": [
-          "Description — waiting for your text."
-        ],
-        "facts": [],
-        "drawings": [],
-        "video": null
-      },
-      {
-        "slug": "project-5",
-        "ar": "Project name",
-        "en": "Project name",
-        "kind": "Type",
-        "year": "—",
-        "summary": null,
-        "body": [
-          "Description — waiting for your text."
-        ],
-        "facts": [],
-        "drawings": [],
-        "video": null
-      }
-    ],
-    "certs": [
-      {
-        "title": "BIM certificate — Revit",
-        "issuer": "Institution",
-        "year": "2025",
-        "image": null
-      },
-      {
-        "title": "Graduation certificate",
-        "issuer": "Institution",
-        "year": "2022",
-        "image": null
-      },
-      {
-        "title": "Certificate name",
-        "issuer": "Institution",
-        "year": "—",
-        "image": null
-      }
-    ],
-    "links": [
-      {
-        "id": "instagram",
-        "name": "Instagram",
-        "handle": "@ahmedredaza",
-        "icon": "instagram",
-        "url": "https://www.instagram.com/ahmedredaza/"
-      },
-      {
-        "id": "threads",
-        "name": "Threads",
-        "handle": "@ahmedredaza",
-        "icon": "threads",
-        "url": "https://www.threads.com/@ahmedredaza"
-      },
-      {
-        "id": "whatsapp",
-        "name": "WhatsApp",
-        "handle": "01148200023",
-        "icon": "whatsapp",
-        "url": "https://wa.me/201148200023"
-      },
-      {
-        "id": "whatsapp2",
-        "name": "WhatsApp 2",
-        "handle": "01125500140",
-        "icon": "whatsapp",
-        "url": "https://wa.me/201125500140"
-      },
-      {
-        "id": "call",
-        "name": "Call",
-        "handle": "01125500140",
-        "icon": "phone",
-        "url": "tel:+201125500140"
-      },
-      {
-        "id": "call2",
-        "name": "Call 2",
-        "handle": "01148200023",
-        "icon": "phone",
-        "url": "tel:+201148200023"
-      },
-      {
-        "id": "facebook",
-        "name": "Facebook",
-        "handle": "ahmedredazar",
-        "icon": "facebook",
-        "url": "https://www.facebook.com/ahmedredazar/"
-      },
-      {
-        "id": "telegram",
-        "name": "Telegram",
-        "handle": "@ahmedredazar",
-        "icon": "telegram",
-        "url": "https://t.me/ahmedredazar"
-      },
-      {
-        "id": "behance",
-        "name": "Behance",
-        "handle": "ahmedelzarkawy",
-        "icon": "behance",
-        "url": "https://www.behance.net/ahmedelzarkawy"
-      },
-      {
-        "id": "bluesky",
-        "name": "Bluesky",
-        "handle": "@ahmedredazar.bsky.social",
-        "icon": "bluesky",
-        "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
-      },
-      {
-        "id": "linkedin",
-        "name": "LinkedIn",
-        "handle": "ahmed-reda-18a0151b4",
-        "icon": "linkedin",
-        "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
-      },
-      {
-        "id": "snapchat",
-        "name": "Snapchat",
-        "handle": "ahmedreda.zar",
-        "icon": "snapchat",
-        "url": "https://www.snapchat.com/add/ahmedreda.zar"
-      },
-      {
-        "id": "email",
-        "name": "Email",
-        "handle": "ahmedredazark@gmail.com",
-        "icon": "gmail",
-        "url": "mailto:ahmedredazark@gmail.com"
-      },
-      {
-        "id": "proton",
-        "name": "Proton Mail",
-        "handle": "ahmdreda@proton.me",
-        "icon": "proton",
-        "url": "mailto:ahmdreda@proton.me"
-      }
-    ]
-  },
-  "hidden": [
-    "graduation"
-  ],
-  "contacts": []
+   {
+    "id": "instagram",
+    "name": "Instagram",
+    "handle": "@ahmedredaza",
+    "icon": "instagram",
+    "url": "https://www.instagram.com/ahmedredaza/"
+   },
+   {
+    "id": "threads",
+    "name": "Threads",
+    "handle": "@ahmedredaza",
+    "icon": "threads",
+    "url": "https://www.threads.com/@ahmedredaza"
+   },
+   {
+    "id": "whatsapp",
+    "name": "WhatsApp",
+    "handle": "01148200023",
+    "icon": "whatsapp",
+    "url": "https://wa.me/201148200023"
+   },
+   {
+    "id": "whatsapp2",
+    "name": "WhatsApp 2",
+    "handle": "01125500140",
+    "icon": "whatsapp",
+    "url": "https://wa.me/201125500140"
+   },
+   {
+    "id": "call",
+    "name": "Call",
+    "handle": "01125500140",
+    "icon": "phone",
+    "url": "tel:+201125500140"
+   },
+   {
+    "id": "call2",
+    "name": "Call 2",
+    "handle": "01148200023",
+    "icon": "phone",
+    "url": "tel:+201148200023"
+   },
+   {
+    "id": "facebook",
+    "name": "Facebook",
+    "handle": "ahmedredazar",
+    "icon": "facebook",
+    "url": "https://www.facebook.com/ahmedredazar/"
+   },
+   {
+    "id": "telegram",
+    "name": "Telegram",
+    "handle": "@ahmedredazar",
+    "icon": "telegram",
+    "url": "https://t.me/ahmedredazar"
+   },
+   {
+    "id": "behance",
+    "name": "Behance",
+    "handle": "ahmedelzarkawy",
+    "icon": "behance",
+    "url": "https://www.behance.net/ahmedelzarkawy"
+   },
+   {
+    "id": "bluesky",
+    "name": "Bluesky",
+    "handle": "@ahmedredazar.bsky.social",
+    "icon": "bluesky",
+    "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
+   },
+   {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "handle": "ahmed-reda-18a0151b4",
+    "icon": "linkedin",
+    "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
+   },
+   {
+    "id": "snapchat",
+    "name": "Snapchat",
+    "handle": "ahmedreda.zar",
+    "icon": "snapchat",
+    "url": "https://www.snapchat.com/add/ahmedreda.zar"
+   },
+   {
+    "id": "email",
+    "name": "Email",
+    "handle": "ahmedredazark@gmail.com",
+    "icon": "gmail",
+    "url": "mailto:ahmedredazark@gmail.com"
+   },
+   {
+    "id": "proton",
+    "name": "Proton Mail",
+    "handle": "ahmdreda@proton.me",
+    "icon": "proton",
+    "url": "mailto:ahmdreda@proton.me"
+   }
+  ]
+ },
+ "hidden": [],
+ "contacts": []
 }
