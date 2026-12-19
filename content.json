@@ -22,7 +22,31 @@
     "cover_role_en": "ARCHITECT",
     "cover_lede_en": "Turning architectural ideas into meaningful spaces through design, 3D modeling, and visualization.",
     "cover_note_en": "Available for Freelance Projects",
-    "links_slots": true
+    "links_slots": true,
+    "cover_e1_t": "السيرة",
+    "cover_e1_s": "السيرة الذاتية، الخبرة، والشهادات",
+    "cover_e1_url": "cv.html",
+    "cover_e2_t": "المشاريع",
+    "cover_e2_s": "مشروع التخرج، وروابط كل مشروع",
+    "cover_e2_url": "project.html?p=graduation",
+    "cover_e3_t": "برتفوليو",
+    "cover_e3_s": "أعمال مختارة، كل مشروع بصفحته",
+    "cover_e3_url": "work.html",
+    "cover_e4_t": "تواصل",
+    "cover_e4_s": "الإيميل، واتساب، وكل الحسابات",
+    "cover_e4_url": "links.html",
+    "cover_e1_t_en": "CV",
+    "cover_e1_s_en": "The CV, experience and certificates",
+    "cover_e1_url_en": "cv-en.html",
+    "cover_e2_t_en": "Projects",
+    "cover_e2_s_en": "The graduation project, and every project link",
+    "cover_e2_url_en": "project-en.html?p=graduation",
+    "cover_e3_t_en": "Portfolio",
+    "cover_e3_s_en": "Selected projects, each on its own page",
+    "cover_e3_url_en": "work-en.html",
+    "cover_e4_t_en": "Contact",
+    "cover_e4_s_en": "Email, WhatsApp and every account",
+    "cover_e4_url_en": "links-en.html"
   },
   "sections": [
     {
@@ -224,7 +248,13 @@
       "drawings": [],
       "images": [],
       "video": null,
-      "links": []
+      "links": [
+        {
+          "title": "",
+          "note": "",
+          "url": ""
+        }
+      ]
     },
     {
       "slug": "crafts-complex",
@@ -452,7 +482,7 @@
       "title": "شهادة BIM — Revit",
       "issuer": "ESB BIM",
       "year": "2025",
-      "image": "assets/cert/cert-0-aiknm.jpg"
+      "image": null
     },
     {
       "title": "شهادة التخرج",
@@ -1077,5 +1107,5 @@
   },
   "hidden": [],
   "contacts": [],
-  "updated_at": "2026-12-19T16:34:36.000Z"
+  "updated_at": "2026-12-19T17:42:33.137Z"
 }
