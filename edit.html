@@ -1273,8 +1273,13 @@
       if (!target || !source) return;
       var have = {};
       target.forEach(function (s) { if (s && s.id) have[s.id] = 1; });
-      var extra = source.filter(function (s) { return s && s.id && !have[s.id]; });
-      extra.forEach(function (s) { target.push(JSON.parse(JSON.stringify(s))); });
+      source.forEach(function (s, i) {
+        if (!s || !s.id || have[s.id]) return;
+        /* it takes the place it has in the file, so the editor shows the same
+           order the CV does */
+        target.splice(Math.min(i, target.length), 0, JSON.parse(JSON.stringify(s)));
+        have[s.id] = 1;
+      });
     }
     if (Array.isArray(db.sections) && Array.isArray(file.sections)) carry(db.sections, file.sections);
     if (file.en && file.en.sections) {
