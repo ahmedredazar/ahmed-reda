@@ -351,7 +351,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    under it, smaller and quiet, so the pair reads together and nothing breaks
    a phrase in half at any width */
 .sec .item.course { display: block; }
-.sec .item.course .name { display: block; line-height: 1.55; }
+.sec .item.course .name { display: block; line-height: 1.75; font-weight: 300;
+  unicode-bidi: plaintext; overflow-wrap: break-word; text-wrap: pretty; }
 .sec .item.course .c-p { display: block; font-weight: 500; }
 .sec .item.course .c-s { display: block; font-size: var(--step--1); color: var(--ink-3);
   line-height: 1.6; unicode-bidi: isolate; }
@@ -359,6 +360,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sec .item.course + .item.course { margin-block-start: 0.7rem; }
 @media (max-width: 560px) {
   .sec .item.course .c-s { font-size: calc(var(--step--1) * 0.95); }
+  .sec .item.course .name { line-height: 1.8; }
 }
 .sec .item .note { grid-column: 1 / -1; font-size: var(--step--1); color: var(--ink-2); line-height: 1.7; }
 /* the project name under the degree opens its gallery, in the same style as
