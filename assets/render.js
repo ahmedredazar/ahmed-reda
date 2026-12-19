@@ -10,6 +10,7 @@
   var EN = LANG === 'en';
   var T = EN ? {
     works: 'Work', allLinks: 'All accounts →', workFor: 'For work and enquiries',
+    downloadCv: 'Download CV (PDF)',
     open: 'Open →',
     imageSlot: 'Image — awaiting file', projectImage: 'Project image — awaiting file',
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
@@ -20,6 +21,7 @@
     behance: 'Full project on Behance'
   } : {
     works: 'الأعمال', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
+    downloadCv: 'تحميل السيرة PDF',
     open: 'افتح ←',
     imageSlot: 'صورة — بانتظار الملف', projectImage: 'صورة المشروع — بانتظار الملف',
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
@@ -107,6 +109,17 @@
     var hero = el('section', 'cv-hero');
     var left = el('div');
     left.appendChild(identity(site));
+
+    /* the CV as a file, only when he has put one in place for this language */
+    var pdf = (data.cv_pdf || {})[EN ? 'en' : 'ar'];
+    if (pdf && V(pdf.url)) {
+      var dl = el('a', 'cv-pdf', T.downloadCv);
+      var sep = V(pdf.url).indexOf('?') < 0 ? '?' : '&';
+      dl.href = V(pdf.url) + sep + 'download=' + encodeURIComponent(V(pdf.name) || 'CV.pdf');
+      dl.setAttribute('download', V(pdf.name) || 'CV.pdf');
+      dl.appendChild(el('span', 'arr', '\u2193'));
+      left.appendChild(dl);
+    }
 
     var aside = el('div', 'aside');
     if (site.hero_note_ar) aside.appendChild(field('p', null, site.hero_note_ar));
@@ -703,8 +716,10 @@
         var arBySlug = {};
         (data.projects || []).forEach(function (p) { arBySlug[p.slug] = p; });
         var hiddenList = data.hidden || [];
+        var cvPdf = data.cv_pdf || null;
         data = data.en;
         data.hidden = hiddenList;
+        data.cv_pdf = cvPdf;
         (data.projects || []).forEach(function (p) {
           var twin = arBySlug[p.slug];
           if (!twin) return;
