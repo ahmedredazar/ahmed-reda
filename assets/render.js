@@ -81,6 +81,19 @@
 
   function field(tag, cls, x) { return mark(el(tag, cls, V(x)), x); }
 
+  /* a project that lives somewhere else: a bare domain is fine, it gets the
+     scheme; anything that is not a web address is not a link */
+  function extUrl(x) {
+    var u = String(V(x) || '').trim();
+    if (!u) return '';
+    if (/^(javascript|data):/i.test(u)) return '';
+    if (!/^(https?:)?\/\//i.test(u)) {
+      if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(u)) return '';
+      u = 'https://' + u;
+    }
+    return u;
+  }
+
   function lockup(ar, en) {
     var l = el('span', 'lockup');
     l.appendChild(field('span', 'ar', ar));
@@ -737,8 +750,21 @@
       }
     }
     var head = el('div', 'proj-head proj-bar');
-    /* the name has the width of the page to itself */
-    head.appendChild(lockup(p.ar, p.en));
+    /* the name has the width of the page to itself, and when the project is
+       also on Behance the name itself is the way there: same size, same
+       weight, same colour until it is pointed at */
+    var nameBox = lockup(p.ar, p.en);
+    var nameUrl = extUrl(p.behance);
+    if (nameUrl) {
+      var nameLink = el('a', 'proj-title-link');
+      nameLink.href = nameUrl;
+      nameLink.target = '_blank';
+      nameLink.rel = 'noopener noreferrer';
+      nameLink.appendChild(nameBox);
+      head.appendChild(nameLink);
+    } else {
+      head.appendChild(nameBox);
+    }
     /* and the row under it carries the way back, the line and the full project */
     var row = el('div', 'proj-row');
     var back = el('a', 'back', T.backAll);

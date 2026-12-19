@@ -11,7 +11,7 @@
    visitor never sees the copy in this file first */
 try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.data&&b.data.site){window.__sbSite=b.data.site;}else{document.documentElement.className+=" sb-pending";}}catch(e){document.documentElement.className+=" sb-pending";}</script>
 <link rel="preconnect" href="https://bbvfqbecfpmhcjbazjar.supabase.co" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=02357e9c">
+<link rel="stylesheet" href="assets/style.css?v=3aad77ce">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -1427,15 +1427,16 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     g.appendChild(field('الاسم (إنجليزي)', p, 'en', { dir: 'ltr' }));
     g.appendChild(field('النوع', p, 'kind'));
     g.appendChild(field('السنة', p, 'year'));
+    g.appendChild(field('رابط المشروع على Behance — العنوان نفسه يبقى لينك', p, 'behance', { dir: 'ltr' }));
     box.appendChild(g);
 
     box.appendChild(el('h3', null, 'اللينكات'));
     box.appendChild(el('p', 'hint2', 'كل لينك: نص الزرار، وسطر صغير تحته (اختياري)، والرابط. أول لينك يبقى أول زرار في الصفحة.'));
     var list = el('div', 'gbox');
     if (!Array.isArray(p.links)) p.links = [];
-    if (!p.links.length && getV(p.behance)) {
-      p.links.push({ title: 'المشروع كامل على Behance', note: '', url: getV(p.behance) });
-    }
+    /* the project's own name already opens Behance, so no button is made
+       for it here; any button he adds below still stands */
+
     p.links.forEach(function (l, li) {
       var card = el('div', 'card');
       var head = el('div', 'card-head');
@@ -1557,7 +1558,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
          language he is editing in: they are the same on both sides */
       var canon = (state.projects.filter(function (x) { return x.slug === p.slug; })[0]) || p;
       card.appendChild(imageRow('صورة الفكرة — تظهر تحت الوصف', 'project:' + p.slug + ':idea', canon.idea || null, false));
-      card.appendChild(field('رابط Behance (اختياري)', canon, 'behance', { dir: 'ltr' }));
+      card.appendChild(field('رابط المشروع على Behance (اختياري) — العنوان نفسه يبقى لينك', canon, 'behance', { dir: 'ltr' }));
 
       /* extra images: any number, ordered, each opens its own page */
       var gh = el('div', 'f');
