@@ -458,14 +458,10 @@
     return box;
   }
 
+  /* the CV's foot is the mark and the line, nothing else: the contact block
+     that used to sit here repeated what the sheet already says above */
   function sheetFoot(site) {
     var f = el('footer', 'sheet-foot');
-    var c = el('div', 'contact');
-    c.appendChild(el('span', 'lbl', V(site.work_for) || T.workFor));
-    c.appendChild(field('span', 'mail', site.email));
-    contactList().forEach(function (x) { c.appendChild(contactLine(x)); });
-    c.appendChild(moreLinks());
-    f.appendChild(c);
     f.appendChild(footTail(site));
     return f;
   }
