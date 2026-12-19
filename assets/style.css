@@ -337,17 +337,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sec .item .name { font-weight: 500; }
 .sec .item .when { font-size: var(--step--1); color: var(--ink-3); letter-spacing: 0.04em; white-space: nowrap; }
 .sec .item .note { grid-column: 1 / -1; font-size: var(--step--1); color: var(--ink-2); line-height: 1.7; }
-/* the project name under the degree carries its gallery: a fine underline
-   in the accent ink, so it reads as a link and stays part of the line */
+/* the project name under the degree opens its gallery, in the same style as
+   the link from the CV into the accounts page */
 .sec .item .note a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.24em;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
 }
-.sec .item .note a:hover { text-decoration-color: currentColor; }
-.below .sec .item .note a { text-decoration-color: #9b9488; }
+.sec .item .note a:hover { color: var(--ink); }
+.below .sec .item .note a:hover { color: #f2ede3; }
 
 .sec dl { margin: 0; }
 .sec dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; padding-block: 0.42rem; }
