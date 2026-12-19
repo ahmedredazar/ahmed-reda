@@ -151,6 +151,21 @@
     border-top: 1px dashed color-mix(in srgb, var(--rule) 70%, transparent);
   }
   .panel-note { font-size: var(--step--1); color: var(--ink-3); }
+
+  /* one card per account, with the mark he will see on the button */
+  .acct-mark {
+    width: 2.1rem; height: 2.1rem; flex: none; display: grid; place-items: center;
+    border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+    border-radius: 6px; background: var(--paper-2); color: var(--ink-2);
+  }
+  .acct-mark .mk { width: 1.15rem; height: 1.15rem; display: block; }
+  .acct-mark .mk.mask {
+    background: currentColor;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+    -webkit-mask-size: contain; mask-size: contain;
+  }
+  .acct-mark .mk svg { display: block; width: 100%; height: 100%; fill: currentColor; }
   .group > h2 {
     font-family: var(--font-display); font-weight: 600; font-size: var(--step-1);
     margin-block-end: 0.2rem;
@@ -401,6 +416,13 @@
     <button class="btn ghost" id="add-contact">إضافة جهة تواصل</button>
   </section>
 
+  <section class="group" data-panel="links">
+    <h2>الحسابات</h2>
+    <p class="hint2">كل زر في صفحة التواصل: الأيقونة، الاسم بالعربي والإنجليزي، الظاهر (اليوزر أو الرقم)، والرابط. الترتيب هنا هو ترتيب الأزرار على الصفحة، وتقدر تضيف حساب أو تشيله.</p>
+    <div id="accounts"></div>
+    <button class="btn ghost" id="add-account" type="button">إضافة حساب</button>
+  </section>
+
   <section class="group" data-panel="sections">
     <h2>أقسام السيرة</h2>
     <p class="hint2">العنوان والنص لكل قسم. الأقسام من نوع «عناصر» أو «أزواج» يمكنك إضافة صفوف لها أو حذفها.</p>
@@ -450,6 +472,7 @@
   </div>
 </main>
 
+<script src="assets/icons.js?v=a07de63d" defer></script>
 <script src="assets/db.js?v=4cc10b12"></script>
 <script>
 (function () {
@@ -987,6 +1010,121 @@
     return bad;
   }
 
+  /* ---- the accounts on the contact page ----------------------------------
+     One card per button on links.html: the mark, the name in both languages,
+     the handle he wants shown, and the link. The order here is the order on the
+     page, and a button he adds lands at the end where he can see it. */
+  var ICON_CHOICES = [
+    ['instagram', 'إنستجرام'], ['threads', 'ثريدز'], ['facebook', 'فيسبوك'],
+    ['whatsapp', 'واتساب'], ['telegram', 'تليجرام'], ['phone', 'تليفون'],
+    ['behance', 'بيهانس'], ['bluesky', 'بلوسكاي'], ['snapchat', 'سناب شات'],
+    ['linkedin', 'لينكدإن'], ['gmail', 'جيميل'], ['proton', 'بروتون'], ['mail', 'بريد']
+  ];
+
+  function iconMark(name) {
+    var box = el('span', 'acct-mark');
+    var ic = window.SOCIAL_ICONS && window.SOCIAL_ICONS[name];
+    if (!ic) { box.textContent = '·'; return box; }
+    if (ic.mask) {
+      var m = el('span', 'mk mask');
+      m.style.setProperty('-webkit-mask-image', 'url("' + ic.mask + '")');
+      m.style.setProperty('mask-image', 'url("' + ic.mask + '")');
+      if (ic.ratio) m.style.setProperty('aspect-ratio', ic.ratio);
+      box.appendChild(m);
+    } else {
+      var s = el('span', 'mk');
+      s.innerHTML = '<svg viewBox="' + ic.vb + '" aria-hidden="true" focusable="false">' + ic.body + '</svg>';
+      box.appendChild(s);
+    }
+    return box;
+  }
+
+  function renderAccounts() {
+    var box = document.getElementById('accounts');
+    if (!box) return;
+    if (!Array.isArray(state.links)) state.links = [];
+    box.innerHTML = '';
+    state.links.forEach(function (l, i) {
+      var card = el('details', 'card');
+      card.open = true;
+      var head = el('summary', 'card-head');
+      head.appendChild(iconMark(getV(l.icon)));
+      var label = getV(l.name_ar) || getV(l.name) || getV(l.name_en) || 'حساب بلا اسم';
+      var handle = getV(l.handle);
+      head.appendChild(el('span', 'ttl', (i + 1) + ' — ' + label + (handle ? ' · ' + handle : '')));
+
+      var move = el('span', 'move');
+      [['↑', -1, 'فوق'], ['↓', 1, 'تحت']].forEach(function (m) {
+        var b = el('button', null, m[0]);
+        b.type = 'button';
+        b.title = 'حرّك ' + m[2];
+        b.setAttribute('aria-label', 'حرّك الحساب ' + m[2]);
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var to = i + m[1];
+          if (to < 0 || to >= state.links.length) return;
+          var moved = state.links.splice(i, 1)[0];
+          state.links.splice(to, 0, moved);
+          dirty = true;
+          updateChip('dirty');
+          saveDraftSoon();
+          renderAccounts();
+        });
+        move.appendChild(b);
+      });
+      head.appendChild(move);
+
+      var del = el('button', 'btn danger', 'حذف الحساب');
+      del.type = 'button';
+      del.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!confirm('حذف «' + label + '» من صفحة التواصل؟')) return;
+        state.links.splice(i, 1);
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+        renderAccounts();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+
+      var g = el('div', 'grid2');
+      g.appendChild(field('الاسم بالعربي', l, 'name_ar'));
+      g.appendChild(field('الاسم بالإنجليزي', l, 'name_en', { dir: 'ltr' }));
+      g.appendChild(field('الظاهر — اليوزر أو الرقم', l, 'handle', { dir: 'ltr' }));
+      g.appendChild(field('الرابط', l, 'url', { dir: 'ltr' }));
+
+      var ic = el('div', 'f');
+      ic.appendChild(el('label', null, 'الأيقونة'));
+      var sel = el('select');
+      ICON_CHOICES.forEach(function (c) {
+        var o = el('option', null, c[1]);
+        o.value = c[0];
+        if (getV(l.icon) === c[0]) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () {
+        l.icon = sel.value;
+        /* the mark beside the title follows the pick without rebuilding the
+           card under his cursor */
+        head.replaceChild(iconMark(sel.value), head.firstChild);
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+      });
+      ic.appendChild(sel);
+      g.appendChild(ic);
+      card.appendChild(g);
+
+      if (getV(l.id) === 'email' || getV(l.url).indexOf('mailto:') === 0) {
+        card.appendChild(el('p', 'hint2', 'ده عنوان بريد، وله خانته في صفحة «الإيميلات» كمان — تغييره هنا أو هناك بيغيّر الاتنين.'));
+      }
+      box.appendChild(card);
+    });
+  }
+
   function renderSections() {
     var box = document.getElementById('sections');
     box.innerHTML = '';
@@ -1468,6 +1606,7 @@
     renderSite();
     renderCover();
     renderContact();
+    renderAccounts();
     renderSections();
     renderCvPdf();
     renderProjects();
@@ -2388,6 +2527,7 @@
     ['cover', 'الكوفر'],
     ['emails', 'الإيميلات'],
     ['contact', 'التواصل'],
+    ['links', 'الحسابات'],
     ['sections', 'أقسام السيرة'],
     ['projects', 'المشاريع'],
     ['certs', 'الشهادات'],
@@ -2445,6 +2585,21 @@
   /* the pages exist before anything else is wired: this is the first thing
      after the tables it needs */
   buildTabs();
+
+  document.getElementById('add-account').addEventListener('click', function () {
+    if (!Array.isArray(state.links)) state.links = [];
+    state.links.push({
+      id: 'l-' + Date.now().toString(36), name: '', name_ar: '', name_en: '',
+      handle: '', icon: 'instagram', url: 'https://'
+    });
+    dirty = true;
+    updateChip('dirty');
+    saveDraftSoon();
+    renderAccounts();
+    var cards = document.querySelectorAll('#accounts .card');
+    var last = cards[cards.length - 1];
+    if (last) last.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
 
   document.getElementById('add-contact').addEventListener('click', function () {
     if (!Array.isArray(state.contacts)) state.contacts = [];
