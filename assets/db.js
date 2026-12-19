@@ -167,6 +167,64 @@ window.SB = (function () {
     return shape(data, projects);
   }
 
+  /* ---- one record is never allowed to lose what the other still has -------
+     Both roads write the same record, but a record can come back missing a
+     picture (an older editor state, a half-filled form). Whichever road is
+     newer, the page shows the whole of it: the newer road's words win, and
+     anything it leaves empty is filled from the other one. */
+  function speaks(x) {
+    if (x == null) return false;
+    if (typeof x === 'string') return x.trim() !== '';
+    if (Array.isArray(x)) return x.length > 0;
+    if (typeof x === 'object') return Object.keys(x).length > 0;
+    return true;
+  }
+
+  function fillGaps(target, source) {
+    if (!target || !source) return target;
+    Object.keys(source).forEach(function (k) {
+      if (!speaks(target[k]) && speaks(source[k])) target[k] = JSON.parse(JSON.stringify(source[k]));
+    });
+    return target;
+  }
+
+  function byKey(list, key) {
+    var out = {};
+    (list || []).forEach(function (x) { if (x && x[key]) out[x[key]] = x; });
+    return out;
+  }
+
+  /* the newer record, with the other one filling what it left empty */
+  function whole(newer, older) {
+    if (!newer) return older;
+    if (!older) return newer;
+    var out = JSON.parse(JSON.stringify(newer));
+    out.site = fillGaps(out.site || {}, older.site || {});
+    ['cv_pdf', 'hidden', 'sections', 'certs', 'links', 'contacts'].forEach(function (k) {
+      if (!speaks(out[k]) && speaks(older[k])) out[k] = JSON.parse(JSON.stringify(older[k]));
+    });
+    /* the blocks and the pictures, by their own name */
+    var dbSections = byKey(older.sections, 'id'), dbCerts = byKey(older.certs, 'title');
+    (out.sections || []).forEach(function (s) { if (s && dbSections[s.id]) fillGaps(s, dbSections[s.id]); });
+    (out.certs || []).forEach(function (c) { if (c && dbCerts[c.title]) fillGaps(c, dbCerts[c.title]); });
+    var dbProjects = byKey(older.projects, 'slug');
+    out.projects = out.projects || [];
+    out.projects.forEach(function (p) {
+      if (p && dbProjects[p.slug]) fillGaps(p, dbProjects[p.slug]);
+    });
+    /* a project the other record still publishes does not disappear */
+    (older.projects || []).forEach(function (p) {
+      if (!p || !p.slug || (out.projects.filter(function (q) { return q && q.slug === p.slug; }).length)) return;
+      var at = typeof p.sort_order === 'number' ? Math.min(p.sort_order, out.projects.length) : out.projects.length;
+      out.projects.splice(at, 0, JSON.parse(JSON.stringify(p)));
+    });
+    /* and its English twin, so the second language never loses a page either */
+    out.en = out.en || {};
+    var savedEn = (out.en.projects || []).concat((older.en && older.en.projects) || []);
+    out.en.projects = out.projects.map(function (p) { return englishProject(p, savedEn); });
+    return out;
+  }
+
   function content(opts) {
     var keep = cacheable(opts);
     if (keep) {
@@ -199,7 +257,10 @@ window.SB = (function () {
       var inDb = out[0];
       var file = out[1];
       var fileWritten = (file && Date.parse(file.updated_at || '')) || 0;
-      if (file && file.site && (!inDb.data || fileWritten > inDb.written)) return fromFile(file);
+      if (!(file && file.site)) return inDb.data;
+      var fromTheFile = fromFile(file);
+      if (!inDb.data) return fromTheFile;
+      if (fileWritten > inDb.written) return whole(fromTheFile, inDb.data);
       return inDb.data;
     }).then(function (data) {
       if (data) {

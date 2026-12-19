@@ -20,7 +20,7 @@
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
     drawing: 'Drawing — awaiting file', portrait: 'Your portrait — awaiting file',
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
-    backAll: '← Portfolio', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
+    backAll: '← Portfolio', backWork: '← Projects', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
     contactTitle: 'Contact', projectsTitle: 'Portfolio',
     gmail: 'Send via Gmail', 
     behance: 'Full project on Behance'
@@ -36,7 +36,7 @@
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
     drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
-    backAll: '→ برتفوليو', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
+    backAll: '→ برتفوليو', backWork: '→ المشاريع', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
     contactTitle: 'تواصل', projectsTitle: 'برتفوليو',
     gmail: 'إرسال عبر Gmail', 
     behance: 'المشروع كامل على Behance'
@@ -718,7 +718,8 @@
     if (!p) {
       document.title = T.noProject.replace(/\.$/, '') + ', ' + V(data.site.name_ar);
       var goneHead = el('div', 'proj-head');
-      var goneBack = el('a', 'back', T.backAll);
+      /* the note's own way back says what the link under it says */
+      var goneBack = el('a', 'back', T.backWork);
       goneBack.href = page('work.html');
       goneHead.appendChild(goneBack);
       app.appendChild(goneHead);

@@ -191,9 +191,14 @@
       "year": {
         "v": "2026"
       },
-      "hero": null,
-      "summary": "",
-      "body": [],
+      "hero": "assets/img/projects/grad-cover.jpg",
+      "summary": "مركز متكامل لأبحاث وإنتاج السيارات الكهربائية: إنتاج صناعي وبحث وتطوير وتعليم متخصص، على مخطط عام ١ : ٤٠٠.",
+      "body": [
+        "The world is witnessing a rapid transformation in the transportation sector, driven by technological advancements and the growing demand for sustainable mobility solutions. Electric vehicles have emerged as a key component of this transformation, offering innovative alternatives to conventional transportation while reducing carbon emissions and dependence on fossil fuels.",
+        "In alignment with Egypt Vision 2030 and the national strategy for industrial development and green transformation, this project proposes an integrated research, development, and production campus dedicated to the electric vehicle industry.",
+        "The project aims to establish a comprehensive ecosystem that combines industrial production, advanced research, technological innovation, and specialized education. It focuses on localizing electric vehicle technologies, developing battery and energy systems, transferring global expertise, and preparing qualified professionals to support the future of the automotive industry.",
+        "By integrating scientific research with practical industrial applications, the campus seeks to transform innovation into tangible products, strengthen local manufacturing capabilities, and position Egypt as a competitive regional hub for electric vehicle production and technological development."
+      ],
       "facts": [
         {
           "k": "النوع",
@@ -217,7 +222,7 @@
         }
       ],
       "idea": null,
-      "plan": null,
+      "plan": "assets/img/projects/grad-plan.jpg",
       "boards": [
         {
           "src": null,
@@ -244,7 +249,7 @@
           "caption": ""
         }
       ],
-      "behance": "",
+      "behance": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center",
       "drawings": [],
       "images": [],
       "video": null,
@@ -322,7 +327,12 @@
         }
       ],
       "video": null,
-      "images": [],
+      "images": [
+        "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/crafts-complex/img-1-ln8of.jpg",
+        "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/crafts-complex/img-2-lnanm.jpg",
+        "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/crafts-complex/img-3-lnbiv.jpg",
+        "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/crafts-complex/img-4-lncgc.jpg"
+      ],
       "boards": []
     },
     {
@@ -473,7 +483,9 @@
       "facts": [],
       "drawings": [],
       "video": null,
-      "images": [],
+      "images": [
+        "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/projects/project-5/img-1-cvr2e.jpg"
+      ],
       "boards": []
     }
   ],
