@@ -40,11 +40,11 @@
     a.href = page('links.html');
     return a;
   }
-  /* the copyright line carries the English name on every page, Arabic ones
-     included — it is the one line that reads the same everywhere */
+  /* the copyright line is his name in English, no year, on every page: the
+     one line that reads the same in both languages */
   function copyright(site) {
     var d = el('div', 'copy');
-    d.appendChild(el('span', null, '\u00a9 2026 '));
+    d.appendChild(el('span', null, '\u00a9 '));
     d.appendChild(nameLink(V(site.name_en)));
     return d;
   }
