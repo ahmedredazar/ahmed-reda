@@ -22,7 +22,7 @@
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
     backAll: '← Portfolio', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
     contactTitle: 'Contact', projectsTitle: 'Portfolio',
-    gmail: 'Send via Gmail', whatsapp: 'WhatsApp', whatsapp2: 'WhatsApp 2',
+    gmail: 'Send via Gmail', whatsapp: 'WhatsApp', whatsapp2: 'WhatsApp 2', call: 'Call', call2: 'Call 2',
     behance: 'Full project on Behance'
   } : {
     works: 'برتفوليو', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
@@ -38,7 +38,7 @@
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
     backAll: '→ برتفوليو', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
     contactTitle: 'تواصل', projectsTitle: 'برتفوليو',
-    gmail: 'إرسال عبر Gmail', whatsapp: 'واتساب', whatsapp2: 'واتساب ٢',
+    gmail: 'إرسال عبر Gmail', whatsapp: 'واتساب', whatsapp2: 'واتساب ٢', call: 'اتصال', call2: 'اتصال ٢',
     behance: 'المشروع كامل على Behance'
   };
   /* every internal link keeps the reader in the language they are reading */
@@ -368,6 +368,13 @@
     return a;
   }
 
+  /* a phone number opens the dialler in place: no new tab */
+  function telLink(label, href) {
+    var a = el('a', 'wa', label);
+    a.href = href;
+    return a;
+  }
+
   function emailLine(mail) {
     var wrap = el('div', 'email-line');
     var addr = el('p', 'addr');
@@ -382,6 +389,10 @@
     row.appendChild(waLink(T.whatsapp, whatsappHref()));
     row.appendChild(waLink(T.whatsapp2, 'https://wa.me/201125500140'));
     wrap.appendChild(row);
+    var calls = el('div', 'wa-row');
+    calls.appendChild(telLink(T.call, 'tel:+201125500140'));
+    calls.appendChild(telLink(T.call2, 'tel:+201148200023'));
+    wrap.appendChild(calls);
     return wrap;
   }
 
