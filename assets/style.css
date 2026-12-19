@@ -1714,9 +1714,10 @@ body.has-bg .wall figure { background-color: var(--paper); }
   .sheet-head .head-cv { grid-column: 1 / -1; justify-self: start; }
 }
 
-/* the copyright line: a touch larger than the legal type it sits in, still a
-   quiet line at the foot of the page */
-footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
+/* the copyright line: a touch larger than the legal type it sits in, and in
+   the site's own ink — the same brown as the signature beside it, so the pair
+   reads as one mark instead of a grey afterthought */
+footer .copy { font-size: 1.15em; letter-spacing: 0.08em; color: var(--accent); }
 /* the line reads «© Ahmed Reda» in every language: on the Arabic pages the
    neutral © would otherwise jump to the far side of the Latin name */
 footer .legal .copy { display: inline-block; direction: ltr; unicode-bidi: isolate; }
