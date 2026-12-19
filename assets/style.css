@@ -818,7 +818,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .proj-bar .lockup { --lk-size: var(--step-3); --lk-bar: 2rem; max-width: 100%; }
 /* the name is also the way onto Behance: nothing about it moves, and the
    accent only shows up when the pointer or the keyboard reaches it */
-.proj-title-link { display: block; color: inherit; text-decoration: none; }
+.proj-title-link { display: block; width: 100%; max-width: 100%; color: inherit;
+  text-decoration: none; }
 .proj-title-link:hover .lockup .ar,
 .proj-title-link:focus-visible .lockup .ar { color: var(--accent); }
 .proj-title-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
