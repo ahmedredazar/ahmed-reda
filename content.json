@@ -445,10 +445,7 @@
  "certs": [
   {
    "title": "شهادة BIM — Revit",
-   "issuer": {
-    "v": "الجهة",
-    "ph": true
-   },
+   "issuer": "كريتيف",
    "year": {
     "v": "2025",
     "ph": true
@@ -943,7 +940,7 @@
   "certs": [
    {
     "title": "BIM certificate — Revit",
-    "issuer": "Institution",
+    "issuer": "Creative",
     "year": "2025",
     "image": null
    },
