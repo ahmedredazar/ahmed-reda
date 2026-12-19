@@ -9,8 +9,21 @@
 // cap and a site-wide daily cap, so one visitor cannot spend the free quota for
 // everybody, and the site cannot run past what the free tiers allow.
 
+const ALLOWED = ['https://ahmedredazar.github.io'];
+
+function corsFor(req: Request): Record<string, string> {
+  const origin = req.headers.get('origin') ?? '';
+  return {
+    'Access-Control-Allow-Origin': ALLOWED.includes(origin) ? origin : ALLOWED[0],
+    'Vary': 'Origin',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Max-Age': '86400',
+  };
+}
+
 const CORS = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': ALLOWED[0],
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Max-Age': '86400',
@@ -47,10 +60,12 @@ const SYSTEM_EN = `You are DEZN, the assistant on Ahmed Reda's architecture port
 - You can talk architecture, design, drawing, software (Revit, AutoCAD, SketchUp) and study questions.
 - No long code dumps, no encyclopedic essays, no promises the site cannot keep.`;
 
+let lastCors: Record<string, string> = CORS;
+
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    headers: { ...lastCors, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   });
 }
 
@@ -205,7 +220,8 @@ function pollinationsImageUrl(prompt: string): string {
 // ---- the handler -----------------------------------------------------------
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  lastCors = corsFor(req);
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: lastCors });
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
 
   let body: any;
@@ -300,8 +316,8 @@ Deno.serve(async (req) => {
         return json({
           error: 'no-provider',
           message: lang === 'ar'
-            ? 'الشات لسه ماتوصلش بمفتاح. صاحبه بيفعّله.'
-            : 'The chat is not connected to a key yet.',
+            ? 'الشات مش متاح دلوقتي. جرب تاني بعد شوية.'
+            : 'The chat is not available right now. Try again shortly.',
         }, 503);
       }
     }
