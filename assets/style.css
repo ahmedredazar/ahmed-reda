@@ -321,7 +321,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* a wide sheet still reads in a line a person can follow: the prose stops at a
    reading measure, while the rows beside it (dates, issuers, numbers) run the
    full width of their column */
-.cv-grid .sec p { max-width: 68ch; }
+.cv-grid .sec p { max-width: 60ch; }
 
 /* the sheet's second column: a hairline down the middle, like a drawing sheet
    divided into note columns */
