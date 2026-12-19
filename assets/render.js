@@ -645,6 +645,22 @@
         /* a project that only exists in the repo file still reaches the wall:
            the database stays the source of truth for everything it holds */
         if (file && file.hidden) db.hidden = file.hidden;
+        /* a section that only exists in the repo file still reaches the CV:
+           the database stays the source of truth for everything it holds */
+        if (file && file.sections && file.sections.length) {
+          var haveSec = {};
+          (db.sections || []).forEach(function (s) { if (s && s.id) haveSec[s.id] = 1; });
+          var extraSec = file.sections.filter(function (s) { return s && s.id && !haveSec[s.id]; });
+          if (extraSec.length) db.sections = (db.sections || []).concat(extraSec);
+        }
+        if (file && file.en && file.en.sections && file.en.sections.length) {
+          db.en = db.en || {};
+          var enSecs = db.en.sections || [];
+          var haveEnSec = {};
+          enSecs.forEach(function (s) { if (s && s.id) haveEnSec[s.id] = 1; });
+          var extraEnSec = file.en.sections.filter(function (s) { return s && s.id && !haveEnSec[s.id]; });
+          if (extraEnSec.length) db.en.sections = enSecs.concat(extraEnSec);
+        }
         if (file && file.sections) carryNoteLinks(file.sections, db.sections || []);
         if (file && file.en && file.en.sections) {
           carryNoteLinks(file.en.sections, (db.en && db.en.sections) || []);
