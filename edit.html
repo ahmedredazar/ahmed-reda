@@ -78,15 +78,16 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   .pub-wait { font-size: var(--step--1); color: var(--ink-2); font-variant-numeric: tabular-nums;
               min-width: 8.5rem; }
   .pub-wait.is-late { color: #8a5a00; }
-  /* the status line is a small square next to the publish button: the words
-     open from it on hover (desktop) or a tap (phone) instead of taking a row */
-  .st-wrap { position: relative; display: inline-flex; }
+  /* the small squares next to the publish button: the words live in a panel
+     that opens from them instead of taking a row of the page */
+  .pop-wrap { position: relative; display: inline-flex; }
+  .pop-wrap[hidden] { display: none; }
   .ed-pub .btn.st-btn {
     width: 2.3rem; height: 2.3rem; padding: 0; flex: none;
     display: grid; place-items: center; line-height: 1;
     font-family: var(--font-display); font-size: 1.05rem;
   }
-  .ed-pub .status {
+  .ed-pub .ed-pop {
     position: absolute; inset-block-start: calc(100% + .5rem); inset-inline-end: 0;
     z-index: 60; margin: 0; width: max-content; max-width: min(26rem, 82vw);
     padding: .55rem .75rem; border: 1px solid var(--rule); border-radius: 6px;
@@ -96,19 +97,25 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     transition: opacity .16s ease, transform .16s ease, visibility .16s;
     pointer-events: none;
   }
-  .st-wrap:hover .status, .st-wrap:focus-within .status, .st-wrap.is-open .status {
+  /* the gap between a square and its panel is still part of the square, so the
+     mouse can travel down into it without the panel closing under it */
+  .pop-wrap > .ed-pop::before {
+    content: ''; position: absolute; inset-inline: 0; inset-block-end: 100%; height: .6rem;
+  }
+  .pop-wrap.is-open > .ed-pop,
+  .pop-wrap.hover-open:hover > .ed-pop,
+  .pop-wrap.hover-open:focus-within > .ed-pop {
     opacity: 1; visibility: visible; transform: none; pointer-events: auto;
   }
+  .ed-pub .ed-pop.draft-pop { display: grid; gap: .55rem; max-width: min(21rem, 82vw); }
+  .draft-acts { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .draft-acts .btn { padding: .35em .85em; }
   /* a narrow screen has no room to hang the panel off one button: it opens
      across the bar instead, still inside the page */
   @media (max-width: 760px) {
-    .st-wrap { position: static; }
-    .ed-pub .status { inset-inline: 0; width: auto; max-width: none; }
+    .pop-wrap { position: static; }
+    .ed-pub .ed-pop, .ed-pub .ed-pop.draft-pop { inset-inline: 0; width: auto; max-width: none; }
   }
-  .draft-banner { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: center;
-                  text-align: center;
-                  margin-block: 1rem; padding: .8rem 1rem; border: 1px solid var(--accent);
-                  border-radius: 10px; background: var(--paper-2); font-size: var(--step--1); }
   .card-thumb { width: 44px; height: 33px; object-fit: cover; border-radius: 6px;
                 border: 1px solid var(--rule); flex: none; }
   .card-head { display: flex; align-items: center; gap: .6rem; }
@@ -423,9 +430,19 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       </div>
       <div class="ed-pub">
         <button class="btn" id="publish" type="button">احفظ وانشر</button>
-        <span class="st-wrap" id="st-wrap">
+        <span class="pop-wrap hover-open" id="st-wrap">
           <button class="btn st-btn" id="status-btn" type="button" aria-expanded="false" aria-controls="status" aria-label="حالة النشر" title="حالة النشر">i</button>
-          <span class="status" id="status" role="status">جاهز.</span>
+          <span class="ed-pop status" id="status" role="status">جاهز.</span>
+        </span>
+        <span class="pop-wrap" id="draft-wrap" hidden>
+          <button class="btn st-btn" id="draft-btn" type="button" aria-expanded="false" aria-controls="draft-panel" aria-label="تعديلات محفوظة" title="تعديلات محفوظة">↺</button>
+          <span class="ed-pop draft-pop" id="draft-panel" role="dialog" aria-label="تعديلات محفوظة">
+            <span id="draft-text">عندك تعديلات محفوظة من آخر مرة.</span>
+            <span class="draft-acts">
+              <button class="btn" id="draft-restore" type="button">استرجعها</button>
+              <button class="btn ghost" id="draft-discard" type="button">امسحها</button>
+            </span>
+          </span>
         </span>
         <span class="chip" id="state-chip">محفوظ على جهازك</span>
         <span class="pub-wait" id="publish-countdown" hidden></span>
@@ -433,12 +450,6 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     </div>
 
     <nav class="ed-tabs" aria-label="صفحات النشر"></nav>
-
-  <div class="draft-banner" id="draft-banner" hidden>
-    <span id="draft-text">عندك تعديلات محفوظة من آخر مرة.</span>
-    <button class="btn" id="draft-restore" type="button">استرجعها</button>
-    <button class="btn ghost" id="draft-discard" type="button">امسحها</button>
-  </div>
 
   <section class="group" data-panel="cv-pdf">
     <h2>السيرة PDF</h2>
@@ -696,7 +707,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     try { d = JSON.parse(raw); } catch (e) { clearDraft(); return; }
     if (!d || !d.state) { clearDraft(); return; }
     if (JSON.stringify(d.state) === JSON.stringify(BASE_STATE)) { clearDraft(); return; }
-    var banner = document.getElementById('draft-banner');
+    var banner = document.getElementById('draft-wrap');
     var text = document.getElementById('draft-text');
     if (!banner) return;
     var when = new Date(d.at || Date.now());
@@ -704,6 +715,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     banner.hidden = false;
     document.getElementById('draft-restore').onclick = function () {
       if (currentUser && (!hydrated || !d.db || !sameDbSnapshot(d.base, BASE_STATE))) {
+        setDraftOpen(false);
         status('المسودة من نسخة أقدم. سيبها محفوظة عشان ما تكتبش فوق تعديلات الموقع.', 'warn');
         return;
       }
@@ -780,6 +792,23 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     stWrap.classList.toggle('is-open', !!on);
     stBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
+  var draftWrap = document.getElementById('draft-wrap');
+  var draftBtn = document.getElementById('draft-btn');
+  function setDraftOpen(on) {
+    if (!draftWrap || !draftBtn) return;
+    draftWrap.classList.toggle('is-open', !!on);
+    draftBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) draftBtn.blur();
+  }
+  if (draftBtn) {
+    /* the saved-work square opens on a click only: it holds a delete, and a
+       stray hover must never put that one tap away */
+    draftBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setDraftOpen(!draftWrap.classList.contains('is-open'));
+    });
+  }
+
   if (stBtn) {
     stBtn.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -792,9 +821,10 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
        click itself must not immediately close what it just opened */
     document.addEventListener('pointerdown', function (e) {
       if (!stWrap.contains(e.target)) setStatusOpen(false);
+      if (!draftWrap || !draftWrap.contains(e.target)) setDraftOpen(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setStatusOpen(false);
+      if (e.key === 'Escape') { setStatusOpen(false); setDraftOpen(false); }
     });
     syncStatusBtn(null);
   }
