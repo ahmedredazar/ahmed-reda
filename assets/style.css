@@ -1450,3 +1450,18 @@ footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
   .sheet-head nav a.cv-pdf { font-size: 0.72rem; padding: 0 0.5rem; height: 1.7rem; }
   .sheet-head nav a.cv-pdf { min-width: 2rem; padding: 0 0.4rem; }
 }
+
+/* phone: the two controls are one box, pixel for pixel */
+@media (max-width: 640px) {
+  .sheet-head nav a.lang,
+  .sheet-head nav a.cv-pdf {
+    height: 1.7rem;
+    min-width: 2rem;
+    padding: 0 0.4rem;
+    font-size: 0.72rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    gap: 0;
+  }
+  .sheet-head nav a.cv-pdf .arr { font-size: 0.8rem; }
+}
