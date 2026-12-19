@@ -130,7 +130,9 @@
     /* the CV as a file: in the bar for every reader. With a file it downloads
        that language's PDF; without one it goes to the upload field */
     var pdf = (data.cv_pdf || {})[EN ? 'en' : 'ar'];
-    var dl = el('a', 'cv-pdf', T.downloadCv);
+    var dl = el('a', 'cv-pdf');
+    dl.setAttribute('aria-label', T.downloadCv);
+    dl.appendChild(el('span', 'cv-pdf-full', T.downloadCv));
     if (!(pdf && V(pdf.url))) {
       dl.href = 'edit.html?cvpdf=' + (EN ? 'en' : 'ar') + '#cv-pdf';
       dl.title = T.cvMissing;
@@ -162,8 +164,12 @@
     dl.appendChild(el('span', 'arr', '\u2193'));
     /* the bar carries it: it sits with the name and the nav, and only the
        old board page, which has no bar, keeps it under the name */
-    var slot = document.querySelector('.head-cv');
-    if (slot) slot.appendChild(dl); else left.appendChild(dl);
+    var nav = document.querySelector('.sheet-head nav');
+    if (nav) nav.appendChild(dl);
+    else {
+      var slot = document.querySelector('.head-cv');
+      if (slot) slot.appendChild(dl); else left.appendChild(dl);
+    }
 
     var aside = el('div', 'aside');
     if (site.hero_note_ar) aside.appendChild(field('p', null, site.hero_note_ar));
