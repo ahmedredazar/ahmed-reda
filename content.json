@@ -561,6 +561,13 @@
       "handle": "ahmedredazark@gmail.com",
       "icon": "gmail",
       "url": "mailto:ahmedredazark@gmail.com"
+    },
+    {
+      "id": "proton",
+      "name": "Proton Mail",
+      "handle": "ahmdreda@proton.me",
+      "icon": "mail",
+      "url": "mailto:ahmdreda@proton.me"
     }
   ],
   "en": {
@@ -1008,6 +1015,13 @@
         "handle": "ahmedredazark@gmail.com",
         "icon": "gmail",
         "url": "mailto:ahmedredazark@gmail.com"
+      },
+      {
+        "id": "proton",
+        "name": "Proton Mail",
+        "handle": "ahmdreda@proton.me",
+        "icon": "mail",
+        "url": "mailto:ahmdreda@proton.me"
       }
     ]
   },
