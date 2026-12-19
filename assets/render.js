@@ -117,6 +117,25 @@
       var sep = V(pdf.url).indexOf('?') < 0 ? '?' : '&';
       dl.href = V(pdf.url) + sep + 'download=' + encodeURIComponent(V(pdf.name) || 'CV.pdf');
       dl.setAttribute('download', V(pdf.name) || 'CV.pdf');
+      /* the file lives on storage, another origin, where the download
+         attribute is ignored: pull it in and hand it over as a file, and
+         fall back to the plain link if that is not possible */
+      dl.addEventListener('click', function (ev) {
+        if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+        ev.preventDefault();
+        fetch(V(pdf.url))
+          .then(function (res) { if (!res.ok) throw new Error('http'); return res.blob(); })
+          .then(function (blob) {
+            var href = URL.createObjectURL(blob);
+            var a = el('a');
+            a.href = href;
+            a.download = V(pdf.name) || 'CV.pdf';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(href); if (a.parentNode) a.parentNode.removeChild(a); }, 5000);
+          })
+          .catch(function () { window.location.href = dl.href; });
+      });
       dl.appendChild(el('span', 'arr', '\u2193'));
       left.appendChild(dl);
     }
