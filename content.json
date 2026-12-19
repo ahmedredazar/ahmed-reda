@@ -25,51 +25,48 @@
     },
     {
       "id": "experience",
-      "title": "الخبرة ونقاط القوة",
-      "kind": "groups",
-      "groups": [
+      "title": "الخبرة العملية",
+      "kind": "items",
+      "items": [
         {
-          "title": "الخبرة العملية",
-          "items": [
-            {
-              "name": "مشروعات التصميم المعماري – أكاديمية وشخصية."
-            },
-            {
-              "name": "تدريب عملي – شركة المقاولون العرب."
-            },
-            {
-              "name": "التصميم المعماري وإعداد المخططات."
-            },
-            {
-              "name": "النمذجة والإظهار المعماري ثلاثي الأبعاد."
-            },
-            {
-              "name": "إعداد وتنسيق العروض المعمارية."
-            }
-          ]
+          "name": "مشروعات التصميم المعماري – أكاديمية وشخصية."
         },
         {
-          "title": "نقاط القوة",
-          "items": [
-            {
-              "name": "التفكير الإبداعي وحل المشكلات."
-            },
-            {
-              "name": "الاهتمام بالتفاصيل والدقة التقنية."
-            },
-            {
-              "name": "إدارة الوقت والتنظيم."
-            },
-            {
-              "name": "العمل الجماعي والتواصل."
-            },
-            {
-              "name": "سرعة التعلم والقدرة على التكيف."
-            },
-            {
-              "name": "التفكير التحليلي والابتكار."
-            }
-          ]
+          "name": "تدريب عملي – شركة المقاولون العرب."
+        },
+        {
+          "name": "التصميم المعماري وإعداد المخططات."
+        },
+        {
+          "name": "النمذجة والإظهار المعماري ثلاثي الأبعاد."
+        },
+        {
+          "name": "إعداد وتنسيق العروض المعمارية."
+        }
+      ]
+    },
+    {
+      "id": "strengths",
+      "title": "نقاط القوة",
+      "kind": "items",
+      "items": [
+        {
+          "name": "التفكير الإبداعي وحل المشكلات."
+        },
+        {
+          "name": "الاهتمام بالتفاصيل والدقة التقنية."
+        },
+        {
+          "name": "إدارة الوقت والتنظيم."
+        },
+        {
+          "name": "العمل الجماعي والتواصل."
+        },
+        {
+          "name": "سرعة التعلم والقدرة على التكيف."
+        },
+        {
+          "name": "التفكير التحليلي والابتكار."
         }
       ]
     },
@@ -643,51 +640,48 @@
       },
       {
         "id": "experience",
-        "title": "Experience & strengths",
-        "kind": "groups",
-        "groups": [
+        "title": "Experience",
+        "kind": "items",
+        "items": [
           {
-            "title": "Experience",
-            "items": [
-              {
-                "name": "Architectural Design Projects – Academic & Personal Projects."
-              },
-              {
-                "name": "Practical Training – The Arab Contractors."
-              },
-              {
-                "name": "Architectural Design & Drawings."
-              },
-              {
-                "name": "3D Modeling & Architectural Visualization."
-              },
-              {
-                "name": "Architectural Presentations."
-              }
-            ]
+            "name": "Architectural Design Projects – Academic & Personal Projects."
           },
           {
-            "title": "Strengths",
-            "items": [
-              {
-                "name": "Creative Thinking & Problem Solving."
-              },
-              {
-                "name": "Attention to Detail & Technical Precision."
-              },
-              {
-                "name": "Time Management & Organization."
-              },
-              {
-                "name": "Teamwork & Communication."
-              },
-              {
-                "name": "Fast Learning & Adaptability."
-              },
-              {
-                "name": "Analytical Thinking & Innovation."
-              }
-            ]
+            "name": "Practical Training – The Arab Contractors."
+          },
+          {
+            "name": "Architectural Design & Drawings."
+          },
+          {
+            "name": "3D Modeling & Architectural Visualization."
+          },
+          {
+            "name": "Architectural Presentations."
+          }
+        ]
+      },
+      {
+        "id": "strengths",
+        "title": "Strengths",
+        "kind": "items",
+        "items": [
+          {
+            "name": "Creative Thinking & Problem Solving."
+          },
+          {
+            "name": "Attention to Detail & Technical Precision."
+          },
+          {
+            "name": "Time Management & Organization."
+          },
+          {
+            "name": "Teamwork & Communication."
+          },
+          {
+            "name": "Fast Learning & Adaptability."
+          },
+          {
+            "name": "Analytical Thinking & Innovation."
           }
         ]
       },
