@@ -107,44 +107,9 @@
     {
       "id": "tools",
       "title": "البرامج",
-      "kind": "pairs",
-      "items": [
-        {
-          "k": "أوتوديسك ريفيت (Autodesk Revit)",
-          "v": ""
-        },
-        {
-          "k": "أوتوديسك ثري دي ماكس (Autodesk 3ds Max)",
-          "v": ""
-        },
-        {
-          "k": "كورونا ريندر (Corona Renderer)",
-          "v": ""
-        },
-        {
-          "k": "في راي (V-Ray)",
-          "v": ""
-        },
-        {
-          "k": "لوميـون (Lumion)",
-          "v": ""
-        },
-        {
-          "k": "أدوبي فوتوشوب (Adobe Photoshop)",
-          "v": ""
-        },
-        {
-          "k": "أدوبي إليستريتور (Adobe Illustrator)",
-          "v": ""
-        },
-        {
-          "k": "أوتوديسك أوتوكاد (Autodesk AutoCAD)",
-          "v": ""
-        },
-        {
-          "k": "نانو بانانا (Nano Banana AI)",
-          "v": ""
-        }
+      "kind": "text",
+      "body": [
+        "أوتوديسك ريفيت (Autodesk Revit) – أوتوديسك ثري دي ماكس (Autodesk 3ds Max) – كورونا ريندر (Corona Renderer) – في راي (V-Ray) – لوميـون (Lumion) – أدوبي فوتوشوب (Adobe Photoshop) – أدوبي إليستريتور (Adobe Illustrator) – أوتوديسك أوتوكاد (Autodesk AutoCAD) – نانو بانانا (Nano Banana AI)"
       ]
     },
     {
@@ -699,44 +664,9 @@
       {
         "id": "tools",
         "title": "Software",
-        "kind": "pairs",
-        "items": [
-          {
-            "k": "Autodesk Revit",
-            "v": ""
-          },
-          {
-            "k": "Autodesk 3ds Max",
-            "v": ""
-          },
-          {
-            "k": "Corona Renderer",
-            "v": ""
-          },
-          {
-            "k": "V-Ray",
-            "v": ""
-          },
-          {
-            "k": "Lumion",
-            "v": ""
-          },
-          {
-            "k": "Adobe Photoshop",
-            "v": ""
-          },
-          {
-            "k": "Adobe Illustrator",
-            "v": ""
-          },
-          {
-            "k": "Autodesk AutoCAD",
-            "v": ""
-          },
-          {
-            "k": "Nano Banana AI",
-            "v": ""
-          }
+        "kind": "text",
+        "body": [
+          "Autodesk Revit – Autodesk 3ds Max – Corona Renderer – V-Ray – Lumion – Adobe Photoshop – Adobe Illustrator – Autodesk AutoCAD – Nano Banana AI"
         ]
       },
       {
