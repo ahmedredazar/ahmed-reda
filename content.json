@@ -10,7 +10,9 @@
     "email": "ahmedredazark@gmail.com",
     "portrait": "assets/img/portrait-2.jpg",
     "portrait_name_ar": "مهندس أحمد رضا",
-    "bg": null
+    "bg": null,
+    "work_for": "للعمل والاستفسار",
+    "all_links": "كل الحسابات ←"
   },
   "sections": [
     {
@@ -582,7 +584,9 @@
       "email": "ahmedredazark@gmail.com",
       "portrait": "assets/img/portrait-2.jpg",
       "portrait_name_ar": "Ahmed Reda — Architect",
-      "bg": null
+      "bg": null,
+      "work_for": "For work and enquiries",
+      "all_links": "All accounts →"
     },
     "sections": [
       {
@@ -1027,5 +1031,6 @@
   },
   "hidden": [
     "graduation"
-  ]
+  ],
+  "contacts": []
 }

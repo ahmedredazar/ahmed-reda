@@ -274,6 +274,7 @@ window.SB = (function () {
 
   function saveSite(data) {
     var payload = { site: data.site, sections: data.sections, certs: data.certs, links: data.links,
+                    contacts: data.contacts || [],
                     cv_pdf: data.cv_pdf || null,
                     en: data.en, updated_at: new Date().toISOString() };
     return fetch(URL + '/rest/v1/site_content?on_conflict=id', {

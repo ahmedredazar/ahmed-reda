@@ -6,7 +6,7 @@
 <title>صفحة النشر — أحمد رضا</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=83b8878f">
+<link rel="stylesheet" href="assets/style.css?v=2c05fade">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -346,6 +346,14 @@
   </section>
 
   <section class="group">
+    <h2>التواصل</h2>
+    <p class="hint2">كل ما يظهر في قسم «تواصل» وفي تذييل الصفحة: السطر الصغير اللي فوق الإيميل، ولينك «كل الحسابات»، وأي جهة تواصل تانية تضيفها (تليفون، إيميل تاني، لينك). الإيميل نفسه في بلوك «الإيميلات» فوق.</p>
+    <div class="grid2" id="contact-labels"></div>
+    <div id="contact-list"></div>
+    <button class="btn ghost" id="add-contact">إضافة جهة تواصل</button>
+  </section>
+
+  <section class="group">
     <h2>أقسام السيرة</h2>
     <p class="hint2">العنوان والنص لكل قسم. الأقسام من نوع «عناصر» أو «أزواج» يمكنك إضافة صفوف لها أو حذفها.</p>
     <div id="sections"></div>
@@ -389,7 +397,7 @@
   </div>
 </main>
 
-<script src="assets/db.js?v=2ae48a3f"></script>
+<script src="assets/db.js?v=63221e4e"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -771,6 +779,72 @@
     box.innerHTML = '';
     emailTargets().forEach(function (t) {
       box.appendChild(field(t.label, t.obj, t.key, { dir: 'ltr' }));
+    });
+  }
+
+  /* ---- the contact block -------------------------------------------------
+     The two lines that were fixed in the code are now his: the small line
+     above the email, and the accounts link. Under them, the contact entries
+     he adds, each with a label in both languages and a value, optionally a
+     link. They show on the CV page and in the footer, in the reader's
+     language. */
+  function renderContact() {
+    if (!Array.isArray(state.contacts)) state.contacts = [];
+    var labels = document.getElementById('contact-labels');
+    if (labels) {
+      labels.innerHTML = '';
+      var arSite = state.site;
+      var enSite = state.en && state.en.site;
+      /* the two lines used to live in the code: start each field from what the
+         site already shows, so the block opens with his words in it */
+      if (arSite) {
+        if (!getV(arSite.work_for)) arSite.work_for = 'للعمل والاستفسار';
+        if (!getV(arSite.all_links)) arSite.all_links = 'كل الحسابات ←';
+      }
+      if (enSite) {
+        if (!getV(enSite.work_for)) enSite.work_for = 'For work and enquiries';
+        if (!getV(enSite.all_links)) enSite.all_links = 'All accounts →';
+      }
+      if (arSite) {
+        labels.appendChild(field('السطر الصغير فوق الإيميل (عربي)', arSite, 'work_for'));
+        labels.appendChild(field('لينك «كل الحسابات» (عربي)', arSite, 'all_links'));
+      }
+      if (enSite) {
+        labels.appendChild(field('The small line above the email (English)', enSite, 'work_for', { dir: 'ltr' }));
+        labels.appendChild(field('The accounts link (English)', enSite, 'all_links', { dir: 'ltr' }));
+      }
+    }
+
+    var box = document.getElementById('contact-list');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!state.contacts.length) {
+      box.appendChild(el('p', 'hint2', 'مفيش جهات تواصل زيادة. الإيميل لوحده ظاهر في القسم والتذييل.'));
+    }
+    state.contacts.forEach(function (c, i) {
+      var card = el('div', 'card');
+      var head = el('div', 'card-head');
+      head.appendChild(el('span', 'ttl', (i + 1) + ' — ' + (getV(c.label_ar) || getV(c.value) || 'جهة تواصل')));
+      var del = el('button', 'btn danger', 'حذف');
+      del.type = 'button';
+      del.addEventListener('click', function () {
+        if (!confirm('حذف «' + (getV(c.label_ar) || getV(c.value) || 'جهة التواصل') + '» من صفحة التواصل؟')) return;
+        state.contacts.splice(i, 1);
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+        renderContact();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+
+      var grid = el('div', 'grid2');
+      grid.appendChild(field('التسمية (عربي)', c, 'label_ar'));
+      grid.appendChild(field('التسمية (إنجليزي)', c, 'label_en', { dir: 'ltr' }));
+      grid.appendChild(field('القيمة اللي تظهر', c, 'value', { dir: 'ltr' }));
+      grid.appendChild(field('الرابط — اختياري', c, 'url', { dir: 'ltr', placeholder: 'tel:… أو mailto:… أو https://…' }));
+      card.appendChild(grid);
+      box.appendChild(card);
     });
   }
 
@@ -1185,6 +1259,7 @@
 
   function renderAll() {
     renderSite();
+    renderContact();
     renderSections();
     renderCvPdf();
     renderProjects();
@@ -2026,6 +2101,18 @@
     storeDel(TOKEN_KEY);
     document.getElementById('tok').value = '';
     status('تم حذف التوكن من هذا المتصفح.');
+  });
+
+  document.getElementById('add-contact').addEventListener('click', function () {
+    if (!Array.isArray(state.contacts)) state.contacts = [];
+    state.contacts.push({ id: 'c-' + Date.now().toString(36), label_ar: '', label_en: '', value: '', url: '' });
+    dirty = true;
+    updateChip('dirty');
+    saveDraftSoon();
+    renderContact();
+    var cards = document.querySelectorAll('#contact-list .card');
+    var last = cards[cards.length - 1];
+    if (last) last.scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
 
   document.getElementById('add-project').addEventListener('click', function () {

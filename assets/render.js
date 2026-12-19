@@ -216,6 +216,49 @@
     app.appendChild(sheetFoot(site));
   }
 
+  /* ---- the contact lines -------------------------------------------------
+     Everything he adds from the publishing page under «التواصل»: a phone, a
+     second address, a link. Each one shows a small label and the value; the
+     site email keeps its own field and stays the first line. */
+  function contactList() {
+    var all = (window.__content && window.__content.contacts) || [];
+    return all.filter(function (c) { return c && V(c.value); });
+  }
+
+  function contactLabel(c) {
+    return EN ? (V(c.label_en) || V(c.label_ar)) : (V(c.label_ar) || V(c.label_en));
+  }
+
+  function contactLine(c) {
+    var wrap = el('div', 'c-item');
+    var label = contactLabel(c);
+    if (label) wrap.appendChild(el('span', 'lbl', label));
+    var val = el('p', 'val');
+    if (V(c.url)) {
+      var a = el('a');
+      a.href = V(c.url);
+      if (/^https?:/i.test(V(c.url))) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.appendChild(field('span', null, c.value));
+      val.appendChild(a);
+    } else {
+      val.appendChild(field('span', null, c.value));
+    }
+    wrap.appendChild(val);
+    return wrap;
+  }
+
+  /* the board keeps its contact in one compact line */
+  function contactInline() {
+    var frag = document.createDocumentFragment();
+    contactList().forEach(function (c) {
+      var label = contactLabel(c);
+      frag.appendChild(document.createTextNode(' \u00b7 '));
+      if (label) frag.appendChild(el('span', 'lbl', label + ': '));
+      frag.appendChild(field('span', null, c.value));
+    });
+    return frag;
+  }
+
   function section(s, i) {
     var sec = el('section', 'sec');
     sec.appendChild(el('span', 'n num', pad(i + 1)));
@@ -263,6 +306,7 @@
       body.appendChild(certList());
     } else if (s.kind === 'contact') {
       body.appendChild(field('p', null, window.__content.site.email));
+      contactList().forEach(function (c) { body.appendChild(contactLine(c)); });
       body.appendChild(moreLinks());
     }
     box.appendChild(body);
@@ -274,7 +318,8 @@
   function data_site_email() { return _email; }
 
   function moreLinks() {
-    var a = el('a', 'more-links', T.allLinks);
+    var site = (window.__content && window.__content.site) || {};
+    var a = el('a', 'more-links', V(site.all_links) || T.allLinks);
     a.href = page('links.html');
     return a;
   }
@@ -346,8 +391,9 @@
   function sheetFoot(site) {
     var f = el('footer', 'sheet-foot');
     var c = el('div', 'contact');
-    c.appendChild(el('span', 'lbl', T.workFor));
+    c.appendChild(el('span', 'lbl', V(site.work_for) || T.workFor));
     c.appendChild(field('span', 'mail', site.email));
+    contactList().forEach(function (x) { c.appendChild(contactLine(x)); });
     c.appendChild(moreLinks());
     f.appendChild(c);
     f.appendChild(signatureBlock());
@@ -387,6 +433,7 @@
         (s.items || []).forEach(function (i) { p2.appendChild(field('span', null, i.k)); });
       } else if (s.kind === 'contact') {
         p2.appendChild(field('span', null, site.email));
+        p2.appendChild(contactInline());
         p2.appendChild(moreLinks());
         p2.id = 'contact';
       }
@@ -800,9 +847,11 @@
         (data.projects || []).forEach(function (p) { arBySlug[p.slug] = p; });
         var hiddenList = data.hidden || [];
         var cvPdf = data.cv_pdf || null;
+        var contactRows = data.contacts || [];
         data = data.en;
         data.hidden = hiddenList;
         data.cv_pdf = cvPdf;
+        data.contacts = contactRows;
         (data.projects || []).forEach(function (p) {
           var twin = arBySlug[p.slug];
           if (!twin) return;
