@@ -838,6 +838,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 640px) {
   .proj-bar { gap: 0.7rem; }
   .proj-bar .lockup { --lk-size: var(--step-2); }
+  /* a long project name gets a second line on a phone rather than running
+     off both edges of it */
+  .proj-bar .lockup .ar { white-space: normal; overflow-wrap: anywhere; }
   .proj-bar .proj-row { gap: 0.45rem 0.8rem; }
 }
 
