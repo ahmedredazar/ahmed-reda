@@ -5,11 +5,11 @@ window.SOCIAL_ICONS = {
  /* Proton: the P of his own logo, kept as a shape and painted with the
     page's ink — a mask, so no brand purple can leak into the button */
  "mail": {
-  "mask": "assets/icons/proton-p.png",
+  "mask": "assets/icons/proton-p.png?v=2",
   "ratio": "292 / 374"
  },
  "proton": {
-  "mask": "assets/icons/proton-p.png",
+  "mask": "assets/icons/proton-p.png?v=2",
   "ratio": "292 / 374"
  },
  "instagram": {
