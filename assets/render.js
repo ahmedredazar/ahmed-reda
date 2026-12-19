@@ -22,7 +22,7 @@
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
     backAll: '← Portfolio', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
     contactTitle: 'Contact', projectsTitle: 'Portfolio',
-    gmail: 'Send via Gmail',
+    gmail: 'Send via Gmail', whatsapp: 'WhatsApp',
     behance: 'Full project on Behance'
   } : {
     works: 'برتفوليو', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
@@ -38,7 +38,7 @@
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
     backAll: '→ برتفوليو', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
     contactTitle: 'تواصل', projectsTitle: 'برتفوليو',
-    gmail: 'إرسال عبر Gmail',
+    gmail: 'إرسال عبر Gmail', whatsapp: 'واتساب',
     behance: 'المشروع كامل على Behance'
   };
   /* every internal link keeps the reader in the language they are reading */
@@ -349,6 +349,15 @@
     return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(V(mail));
   }
 
+  /* the WhatsApp number comes from the accounts list so it stays editable */
+  function whatsappHref() {
+    var links = (window.__content && window.__content.links) || [];
+    for (var i = 0; i < links.length; i++) {
+      if (links[i] && links[i].id === 'whatsapp' && V(links[i].url)) return V(links[i].url);
+    }
+    return 'https://wa.me/201148200023';
+  }
+
   function emailLine(mail) {
     var wrap = el('div', 'email-line');
     var addr = el('p', 'addr');
@@ -359,6 +368,11 @@
     m.title = T.gmail;
     addr.appendChild(m);
     wrap.appendChild(addr);
+    var wa = el('a', 'wa', T.whatsapp);
+    wa.href = whatsappHref();
+    wa.target = '_blank';
+    wa.rel = 'noopener noreferrer';
+    wrap.appendChild(wa);
     return wrap;
   }
 
