@@ -21,7 +21,7 @@
     contactTitle: 'Contact', projectsTitle: 'Portfolio',
     behance: 'Full project on Behance'
   } : {
-    works: 'Portfolio', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
+    works: 'برتفوليو', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
     downloadCv: 'تحميل السيرة PDF',
     cvMissing: 'ملف السيرة مش مرفوع لسه — بيفتح خانة الرفع',
     open: 'افتح ←',
@@ -29,8 +29,8 @@
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
     drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
-    backAll: '→ Portfolio', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
-    contactTitle: 'تواصل', projectsTitle: 'Portfolio',
+    backAll: '→ برتفوليو', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
+    contactTitle: 'تواصل', projectsTitle: 'برتفوليو',
     behance: 'المشروع كامل على Behance'
   };
   /* every internal link keeps the reader in the language they are reading */
@@ -279,7 +279,7 @@
     lead.appendChild(el('span', 't', T.works));
     lead.appendChild(el('span', 'c num', pad(wallProjects(data).length)));
     a.appendChild(lead);
-    a.appendChild(el('span', 'go', 'Portfolio ←'));
+    a.appendChild(el('span', 'go', 'برتفوليو ←'));
     return a;
   }
 
