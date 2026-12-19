@@ -108,14 +108,14 @@ async function record(row: Record<string, unknown>): Promise<void> {
 async function geminiChat(messages: Msg[], system: string): Promise<{ text: string; provider: string }> {
   const key = Deno.env.get('GEMINI_API_KEY');
   if (!key) throw new Error('no-gemini-key');
-  const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.5-flash';
+  const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.5-flash-lite';
   const body = {
     systemInstruction: { parts: [{ text: system }] },
     contents: messages.map((m) => ({
       role: m.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: m.content }],
     })),
-    generationConfig: { temperature: 0.85, maxOutputTokens: 900, topP: 0.95 },
+    generationConfig: { temperature: 0.85, maxOutputTokens: 1200, topP: 0.95 },
   };
   const r = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
@@ -145,6 +145,36 @@ async function pollinationsChat(messages: Msg[], lang: string): Promise<{ text: 
   const text = (await r.text()).trim();
   if (!r.ok || !text || text.length < 2) throw new Error(`fallback-text:${r.status}`);
   return { text: text.slice(0, 4000), provider: 'pollinations' };
+}
+
+// The free image models are trained on English. An Arabic request goes through
+// the chat model first, which turns it into a short English prompt; without a
+// chat key the original words are used as they are.
+async function imagePrompt(prompt: string, lang: string): Promise<string> {
+  if (lang !== 'ar') return prompt;
+  const key = Deno.env.get('GEMINI_API_KEY');
+  if (!key) return prompt;
+  try {
+    const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.5-flash-lite';
+    const r = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: 'You turn an image request into one short English prompt for an image model. Architecture, materials, light, mood. No preamble, no quotes, at most 40 words, only the prompt itself.' }] },
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.5, maxOutputTokens: 200 },
+        }),
+      },
+    );
+    const data = await r.json().catch(() => null);
+    const parts = data?.candidates?.[0]?.content?.parts ?? [];
+    const text = parts.filter((x: any) => x && x.text && x.thought !== true).map((x: any) => x.text).join(' ').trim();
+    return text ? text.slice(0, 500) : prompt;
+  } catch {
+    return prompt;
+  }
 }
 
 async function cloudflareImage(prompt: string): Promise<{ dataUrl: string; provider: string }> {
@@ -235,8 +265,9 @@ Deno.serve(async (req) => {
         }, 429);
       }
     }
+    const enPrompt = await imagePrompt(prompt, lang);
     try {
-      const img = await cloudflareImage(prompt);
+      const img = await cloudflareImage(enPrompt);
       provider = img.provider;
       out = { kind: 'image', image: img.dataUrl, prompt };
     } catch (e) {
@@ -245,7 +276,7 @@ Deno.serve(async (req) => {
         return json({ error: 'image-failed', message: lang === 'ar' ? 'الصورة ماجاتش. جرب تاني.' : 'The image did not come back. Try again.' }, 502);
       }
       provider = 'pollinations';
-      out = { kind: 'image', imageUrl: pollinationsImageUrl(prompt), prompt, fallback: true };
+      out = { kind: 'image', imageUrl: pollinationsImageUrl(enPrompt), prompt, fallback: true };
     }
   } else {
     try {
