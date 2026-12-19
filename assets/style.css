@@ -225,7 +225,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .sheet-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 1.25rem;
   padding-block: 1.15rem 0.7rem;
@@ -1319,3 +1319,12 @@ body.has-bg .wall figure { background-color: var(--paper); }
 .foot-name:hover { color: var(--ink); border-bottom-color: var(--accent); }
 .board-head .who a { color: inherit; }
 .board-head .who a:hover { color: #d8734f; }
+
+/* the CV file lives in the bar: same pill, no extra top margin, and on a phone
+   it drops to a row of its own instead of squeezing the nav */
+.head-cv { display: flex; align-items: center; }
+.head-cv .cv-pdf { margin-block-start: 0; }
+@media (max-width: 640px) {
+  .sheet-head { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.7rem; }
+  .sheet-head .head-cv { grid-column: 1 / -1; justify-self: start; }
+}

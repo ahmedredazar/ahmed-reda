@@ -150,7 +150,10 @@
           .catch(function () { window.location.href = dl.href; });
       });
       dl.appendChild(el('span', 'arr', '\u2193'));
-      left.appendChild(dl);
+      /* the bar carries it: it sits with the name and the nav, and only the
+         old board page, which has no bar, keeps it under the name */
+      var slot = document.querySelector('.head-cv');
+      if (slot) slot.appendChild(dl); else left.appendChild(dl);
     }
 
     var aside = el('div', 'aside');
