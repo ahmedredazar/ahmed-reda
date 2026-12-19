@@ -1291,7 +1291,7 @@ body[data-lang="en"] .entry:focus-visible .arr { transform: translateX(0.35rem);
 @media (max-width: 640px) {
   .welcome-mark { width: min(62vw, 15rem); }
   .welcome-lede { font-size: var(--step-0); }
-  .entries { --col-n: 1.7rem; --col-mid: 14.5rem; --col-arr: 1.7rem; }
+  .entries { --col-n: 1.7rem; --col-mid: 17rem; --col-arr: 1.7rem; }
   .entry .s { font-size: 0.8rem; }
 }
 @media print { .entries { display: none; } }
