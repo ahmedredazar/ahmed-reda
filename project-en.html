@@ -45,6 +45,15 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     <a class="lang" href="project.html" hreflang="ar" lang="ar" aria-label="النسخة العربية">ع</a>
     <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ico-moon"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></g><g class="ico-sun"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g></svg></button>
   </nav>
+<script>/* one page serves the graduation project and the rest of the wall;
+   the graduation project has its own item in the nav, so it is lit here,
+   while the page is still being parsed and before anything is painted */
+if (/(?:^|[?&])p=graduation(?:&|$)/.test(location.search)) {
+  var na = document.querySelectorAll('.sheet-head nav a'), ni;
+  for (ni = 0; ni < na.length; ni++) na[ni].removeAttribute('aria-current');
+  var np = document.querySelector('.sheet-head nav a[data-projects]');
+  if (np) np.setAttribute('aria-current', 'page');
+}</script>
 </header>
 
 <main class="wrap" id="app"></main>
