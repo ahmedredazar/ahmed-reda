@@ -128,6 +128,29 @@
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .group { border-bottom: 1px solid var(--rule); padding-block: clamp(1.2rem, 2.6vw, 1.9rem); }
+  .group[data-panel] { border-bottom: none; padding-block: clamp(1rem, 2.2vw, 1.6rem); }
+  .group[data-panel][hidden] { display: none; }
+
+  /* the editor is pages, not one long sheet: the bar switches, each page ends
+     with its own save button */
+  .ed-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    padding-block: 0.7rem 0.9rem; border-bottom: 1.5px solid var(--rule);
+    position: sticky; top: 0; z-index: 5; background: var(--paper);
+  }
+  .ed-tabs button {
+    font: inherit; font-size: var(--step--1); line-height: 1.2; padding: 0.45em 0.85em;
+    border-radius: 999px; cursor: pointer; color: var(--ink-2);
+    border: 1px solid color-mix(in srgb, var(--rule) 85%, transparent); background: var(--paper-2);
+  }
+  .ed-tabs button:hover { color: var(--ink); border-color: var(--ink-2); }
+  .ed-tabs button.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .panel-actions {
+    display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+    margin-block-start: 1.3rem; padding-block-start: 1rem;
+    border-top: 1px dashed color-mix(in srgb, var(--rule) 70%, transparent);
+  }
+  .panel-note { font-size: var(--step--1); color: var(--ink-3); }
   .group > h2 {
     font-family: var(--font-display); font-weight: 600; font-size: var(--step-1);
     margin-block-end: 0.2rem;
@@ -311,7 +334,7 @@
     <div class="ed-strip">
       <span class="ed-title">صفحة النشر</span>
       <div class="ed-acts">
-        <a class="btn quiet" href="#cv-pdf">ملفات السيرة PDF</a>
+        <a class="btn quiet" href="#/cv-pdf" data-goto="cv-pdf">ملفات السيرة PDF</a>
         <button class="btn quiet" id="signout" type="button">تسجيل خروج</button>
         <button class="btn quiet" id="pw-open" type="button">تغيير كلمة السر</button>
       </div>
@@ -333,11 +356,11 @@
       </div>
       <div class="ed-pub">
         <span class="chip" id="state-chip">محفوظ على جهازك</span>
-        <button class="btn ghost quiet" id="download" type="button">تنزيل نسخة</button>
-        <button class="btn" id="publish" type="button">نشر</button>
       </div>
     </div>
     <p class="status" id="status">جاهز.</p>
+
+    <nav class="ed-tabs" aria-label="صفحات النشر"></nav>
 
   <div class="draft-banner" id="draft-banner" hidden>
     <span id="draft-text">عندك تعديلات محفوظة من آخر مرة.</span>
@@ -345,32 +368,32 @@
     <button class="btn ghost" id="draft-discard" type="button">امسحها</button>
   </div>
 
-  <section class="group">
+  <section class="group" data-panel="cv-pdf">
     <h2>السيرة PDF</h2>
     <p class="hint2">ارفع ملف PDF لكل لغة. زر التحميل في شريط السيرة بيحمّل ملف اللغة دي، ولو مفيش ملف بيفتح الصفحة دي عند خانة الرفع.</p>
     <div id="cv-pdf"></div>
   </section>
 
-  <section class="group">
+  <section class="group" data-panel="site">
     <h2>بياناتك</h2>
     <p class="hint2">الاسم، السطر تحت الاسم، الجملة الكبيرة، البريد. تُستخدم في كل الصفحات.</p>
     <div class="grid2" id="site-fields"></div>
   </section>
 
-  <section class="group">
+  <section class="group" data-panel="cover">
     <h2>الكوفر</h2>
     <p class="hint2">سطور صفحة البداية: التحية، الاسم، المسمى، وبعدهم الجملة — كل سطر في خانته، عربي وإنجليزي. اللي تكتبه هنا يظهر على الصفحة بنفس الترتيب، والمعاينة تحتها بتشوفها زي ما هي على الصفحة بالظبط.</p>
     <div class="grid2" id="cover-fields"></div>
     <div class="cover-preview" id="cover-preview"></div>
   </section>
 
-  <section class="group">
+  <section class="group" data-panel="emails">
     <h2>الإيميلات</h2>
     <p class="hint2">كل عنوان يظهر على الموقع. غيّره هنا وينشر مع باقي التعديلات.</p>
     <div class="grid2" id="email-fields"></div>
   </section>
 
-  <section class="group">
+  <section class="group" data-panel="contact">
     <h2>التواصل</h2>
     <p class="hint2">كل ما يظهر في قسم «تواصل» وفي تذييل الصفحة: السطر الصغير اللي فوق الإيميل، ولينك «كل الحسابات»، وأي جهة تواصل تانية تضيفها (تليفون، إيميل تاني، لينك). الإيميل نفسه في بلوك «الإيميلات» فوق.</p>
     <div class="grid2" id="contact-labels"></div>
@@ -378,27 +401,27 @@
     <button class="btn ghost" id="add-contact">إضافة جهة تواصل</button>
   </section>
 
-  <section class="group">
+  <section class="group" data-panel="sections">
     <h2>أقسام السيرة</h2>
     <p class="hint2">العنوان والنص لكل قسم. الأقسام من نوع «عناصر» أو «أزواج» يمكنك إضافة صفوف لها أو حذفها.</p>
     <div id="sections"></div>
   </section>
 
-  <section class="group">
+  <section class="group" data-panel="projects">
     <h2>المشاريع</h2>
     <p class="hint2">لكل مشروع صورة رئيسية، بيانات اختيارية، وصف، وقائمة رسومات (مساقط، واجهات، لوحات) بترتيبها.</p>
     <div id="projects"></div>
     <button class="btn ghost" id="add-project">إضافة مشروع</button>
   </section>
 
-  <section class="group">
+  <section class="group" data-panel="certs">
     <h2>الشهادات</h2>
     <p class="hint2">كل شهادة لها عنوان وجهة وسنة وصورة؛ الصورة هي ما يفتح عند الضغط عليها في السيرة.</p>
     <div id="certs"></div>
     <button class="btn ghost" id="add-cert">إضافة شهادة</button>
   </section>
 
-  <section class="group">
+  <section class="group" data-panel="publish">
     <h2>النشر</h2>
     <p class="hint2">
       التوكن من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens،
@@ -417,6 +440,11 @@
       بدون توكن: «تنزيل نسخة» يعطيك content.json، ترفعه على GitHub بنفسك من صفحة المستودع.
       الصور تحتاج التوكن، لأنها تُرفع مع النشر.
     </p>
+    <div class="panel-actions">
+      <button class="btn" id="publish" type="button">احفظ وانشر</button>
+      <button class="btn ghost quiet" id="download" type="button">تنزيل نسخة</button>
+      <span class="panel-note">«احفظ وانشر» بيحفظ كل الصفحات مع بعض، زي ما هي دايماً.</span>
+    </div>
   </section>
 
   </div>
@@ -2331,6 +2359,7 @@
 
   document.getElementById('publish').addEventListener('click', publish);
   document.getElementById('download').addEventListener('click', download);
+  buildTabs();
 
   document.getElementById('save-token').addEventListener('click', function () {
     var v = document.getElementById('tok').value.trim();
@@ -2348,6 +2377,70 @@
      switch dims the line so a placeholder is visible before it is published */
   ['input', 'change'].forEach(function (ev) {
     document.getElementById('cover-fields').addEventListener(ev, coverPreview);
+  });
+
+  /* ---- one page per job ---------------------------------------------------
+     Nine pages, not one long sheet: the bar switches between them, only the
+     chosen one is on screen, and every page ends with its own save button so
+     nothing has to be hunted for. The publish page keeps the two buttons that
+     only make sense there. */
+  var TABS = [
+    ['site', 'بياناتك'],
+    ['cover', 'الكوفر'],
+    ['emails', 'الإيميلات'],
+    ['contact', 'التواصل'],
+    ['sections', 'أقسام السيرة'],
+    ['projects', 'المشاريع'],
+    ['certs', 'الشهادات'],
+    ['cv-pdf', 'السيرة PDF'],
+    ['publish', 'النشر']
+  ];
+
+  function panelOf(name) { return document.querySelector('[data-panel="' + name + '"]'); }
+
+  function showPanel(name) {
+    if (!panelOf(name)) name = TABS[0][0];
+    TABS.forEach(function (t) {
+      var p = panelOf(t[0]);
+      if (p) p.hidden = t[0] !== name;
+      var b = document.querySelector('.ed-tabs [data-tab="' + t[0] + '"]');
+      if (b) b.classList.toggle('is-on', t[0] === name);
+    });
+    try { history.replaceState(null, '', '#/' + name); } catch (e) { /* file:// */ }
+    window.scrollTo(0, 0);
+  }
+
+  function buildTabs() {
+    var bar = document.querySelector('.ed-tabs');
+    if (!bar) return;
+    bar.innerHTML = '';
+    TABS.forEach(function (t) {
+      var b = el('button', null, t[1]);
+      b.type = 'button';
+      b.setAttribute('data-tab', t[0]);
+      b.addEventListener('click', function () { showPanel(t[0]); });
+      bar.appendChild(b);
+    });
+    /* the publish page already carries its own two buttons in the markup */
+    TABS.forEach(function (t) {
+      var p = panelOf(t[0]);
+      if (!p || t[0] === 'publish' || p.querySelector('.panel-actions')) return;
+      var row = el('div', 'panel-actions');
+      var b = el('button', 'btn', 'احفظ وانشر');
+      b.type = 'button';
+      b.addEventListener('click', publish);
+      row.appendChild(b);
+      row.appendChild(el('span', 'panel-note', 'بيحفظ كل الصفحات مع بعض، زي ما هي دايماً.'));
+      p.appendChild(row);
+    });
+    showPanel((location.hash || '').replace(/^#\//, '') || TABS[0][0]);
+  }
+
+  document.querySelectorAll('[data-goto]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      showPanel(a.getAttribute('data-goto'));
+    });
   });
 
   document.getElementById('add-contact').addEventListener('click', function () {
