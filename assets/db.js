@@ -282,7 +282,9 @@ window.SB = (function () {
     return fetch(URL + '/auth/v1/otp', {
       method: 'POST',
       headers: { apikey: KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, create_user: true })
+      /* never create an account from the page: only the account that already
+         exists can ask for a link, so the site cannot mint new sign-ins */
+      body: JSON.stringify({ email: email, create_user: false })
     }).then(function (r) {
       if (r.ok) return { ok: true };
       return r.text().then(function (t) { return { ok: false, message: t.slice(0, 200) }; });
