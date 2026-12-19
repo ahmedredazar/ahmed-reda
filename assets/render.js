@@ -414,7 +414,9 @@
     lead.appendChild(el('span', 't', T.works));
     lead.appendChild(el('span', 'c num', pad(wallProjects(data).length)));
     a.appendChild(lead);
-    a.appendChild(el('span', 'go', EN ? '\u2190 ' + T.works : T.works + ' \u2190'));
+    /* the arrow points the way the reader moves: into the page in English,
+       back out of it in Arabic */
+    a.appendChild(el('span', 'go', EN ? T.works + ' \u2192' : T.works + ' \u2190'));
     wrap.appendChild(a);
 
     /* the same link again for each CV file, right under the band: one for the
