@@ -167,14 +167,9 @@
       "year": {
         "v": "2026"
       },
-      "hero": "assets/img/projects/grad-cover.jpg",
-      "summary": "مركز متكامل لأبحاث وإنتاج السيارات الكهربائية: إنتاج صناعي وبحث وتطوير وتعليم متخصص، على مخطط عام ١ : ٤٠٠.",
-      "body": [
-        "The world is witnessing a rapid transformation in the transportation sector, driven by technological advancements and the growing demand for sustainable mobility solutions. Electric vehicles have emerged as a key component of this transformation, offering innovative alternatives to conventional transportation while reducing carbon emissions and dependence on fossil fuels.",
-        "In alignment with Egypt Vision 2030 and the national strategy for industrial development and green transformation, this project proposes an integrated research, development, and production campus dedicated to the electric vehicle industry.",
-        "The project aims to establish a comprehensive ecosystem that combines industrial production, advanced research, technological innovation, and specialized education. It focuses on localizing electric vehicle technologies, developing battery and energy systems, transferring global expertise, and preparing qualified professionals to support the future of the automotive industry.",
-        "By integrating scientific research with practical industrial applications, the campus seeks to transform innovation into tangible products, strengthen local manufacturing capabilities, and position Egypt as a competitive regional hub for electric vehicle production and technological development."
-      ],
+      "hero": null,
+      "summary": "",
+      "body": [],
       "facts": [
         {
           "k": "النوع",
@@ -197,35 +192,35 @@
           "v": "٢٠٢٦"
         }
       ],
-      "idea": "assets/img/projects/grad-idea.jpg",
-      "plan": "assets/img/projects/grad-plan.jpg",
+      "idea": null,
+      "plan": null,
       "boards": [
         {
-          "src": "assets/img/projects/grad-board1.jpg",
+          "src": null,
           "caption": "لوحة المشروع: الموقع والتحليل"
         },
         {
-          "src": "assets/img/projects/grad-board2.jpg",
-          "caption": "لوحة المشروع: القطاعات والواجهات"
+          "src": null,
+          "caption": ""
         },
         {
-          "src": "assets/img/projects/grad-board3.jpg",
-          "caption": "لوحة المشروع: الرندرات"
+          "src": null,
+          "caption": ""
         },
         {
-          "src": "assets/img/projects/grad-shots1.jpg",
-          "caption": "رندرات المشروع من الشارع"
+          "src": null,
+          "caption": ""
         },
         {
-          "src": "assets/img/projects/grad-boardwall.jpg",
-          "caption": "اللوحات معلّقة على الحيطة"
+          "src": null,
+          "caption": ""
         },
         {
-          "src": "assets/img/projects/grad-boardall.jpg",
-          "caption": "اللوحات كاملة"
+          "src": null,
+          "caption": ""
         }
       ],
-      "behance": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center",
+      "behance": "",
       "drawings": [],
       "images": [],
       "video": null
