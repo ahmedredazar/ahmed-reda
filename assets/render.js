@@ -22,7 +22,7 @@
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
     backAll: '← Portfolio', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
     contactTitle: 'Contact', projectsTitle: 'Portfolio',
-    gmail: 'Send via Gmail', whatsapp: 'WhatsApp', whatsapp2: 'WhatsApp 2', call: 'Call', call2: 'Call 2', facebook: 'Facebook',
+    gmail: 'Send via Gmail', 
     behance: 'Full project on Behance'
   } : {
     works: 'برتفوليو', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
@@ -38,7 +38,7 @@
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
     backAll: '→ برتفوليو', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
     contactTitle: 'تواصل', projectsTitle: 'برتفوليو',
-    gmail: 'إرسال عبر Gmail', whatsapp: 'واتساب', whatsapp2: 'واتساب ٢', call: 'اتصال', call2: 'اتصال ٢', facebook: 'فيسبوك',
+    gmail: 'إرسال عبر Gmail', 
     behance: 'المشروع كامل على Behance'
   };
   /* every internal link keeps the reader in the language they are reading */
@@ -349,32 +349,6 @@
     return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(V(mail));
   }
 
-  /* two WhatsApp lines under the email. The first number is the one in the
-     accounts list, so it follows any change there; the second is the
-     alternative number and lives here until it is confirmed. */
-  function whatsappHref() {
-    var links = (window.__content && window.__content.links) || [];
-    for (var i = 0; i < links.length; i++) {
-      if (links[i] && links[i].id === 'whatsapp' && V(links[i].url)) return V(links[i].url);
-    }
-    return 'https://wa.me/201148200023';
-  }
-
-  function waLink(label, href) {
-    var a = el('a', 'wa', label);
-    a.href = href;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    return a;
-  }
-
-  /* a phone number opens the dialler in place: no new tab */
-  function telLink(label, href) {
-    var a = el('a', 'wa', label);
-    a.href = href;
-    return a;
-  }
-
   function emailLine(mail) {
     var wrap = el('div', 'email-line');
     var addr = el('p', 'addr');
@@ -385,17 +359,6 @@
     m.title = T.gmail;
     addr.appendChild(m);
     wrap.appendChild(addr);
-    var row = el('div', 'wa-row');
-    row.appendChild(waLink(T.whatsapp, whatsappHref()));
-    row.appendChild(waLink(T.whatsapp2, 'https://wa.me/201125500140'));
-    wrap.appendChild(row);
-    var calls = el('div', 'wa-row');
-    calls.appendChild(telLink(T.call, 'tel:+201125500140'));
-    calls.appendChild(telLink(T.call2, 'tel:+201148200023'));
-    wrap.appendChild(calls);
-    var social = el('div', 'wa-row');
-    social.appendChild(waLink(T.facebook, 'https://www.facebook.com/ahmedredazar/'));
-    wrap.appendChild(social);
     return wrap;
   }
 
@@ -616,8 +579,9 @@
       } else if (!isMail) { a.target = '_blank'; a.rel = 'noopener noreferrer me'; }
       /* the visible button is the mark alone; the name and handle stay for
          screen readers and as the hover tooltip */
-      a.setAttribute('aria-label', l.name + ' — ' + l.handle);
-      a.title = l.name + ' — ' + l.handle;
+      var lname = (EN ? (l.name_en || l.name) : (l.name_ar || l.name)) || '';
+      a.setAttribute('aria-label', lname + ' — ' + l.handle);
+      a.title = lname + ' — ' + l.handle;
       var ic = window.SOCIAL_ICONS && window.SOCIAL_ICONS[l.icon];
       if (ic && ic.mask) {
         /* a brand shape kept as a silhouette: the button's own ink paints it */

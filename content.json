@@ -503,7 +503,45 @@
       "name": "WhatsApp",
       "handle": "01148200023",
       "icon": "whatsapp",
-      "url": "https://wa.me/201148200023"
+      "url": "https://wa.me/201148200023",
+      "name_ar": "واتساب",
+      "name_en": "WhatsApp"
+    },
+    {
+      "id": "whatsapp2",
+      "name": "WhatsApp 2",
+      "name_ar": "واتساب ٢",
+      "name_en": "WhatsApp 2",
+      "handle": "01125500140",
+      "icon": "whatsapp",
+      "url": "https://wa.me/201125500140"
+    },
+    {
+      "id": "call",
+      "name": "Call",
+      "name_ar": "اتصال",
+      "name_en": "Call",
+      "handle": "01125500140",
+      "icon": "phone",
+      "url": "tel:+201125500140"
+    },
+    {
+      "id": "call2",
+      "name": "Call 2",
+      "name_ar": "اتصال ٢",
+      "name_en": "Call 2",
+      "handle": "01148200023",
+      "icon": "phone",
+      "url": "tel:+201148200023"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "name_ar": "فيسبوك",
+      "name_en": "Facebook",
+      "handle": "ahmedredazar",
+      "icon": "facebook",
+      "url": "https://www.facebook.com/ahmedredazar/"
     },
     {
       "id": "telegram",

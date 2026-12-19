@@ -1136,23 +1136,14 @@ html[data-theme="dark"] .theme-btn .ico-sun { display: block; }
 /* contact: the address itself is the link to a Gmail compose window */
 .sec .email-line { margin: 0 0 .2rem; }
 .sec .email-line .addr { margin: 0; }
-.sec .email-line .wa-row {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: .1rem 1.1rem; margin-top: .15rem;
-}
 .sec .email-line .addr a,
 .sec .email-line .addr a:hover,
 .sec .email-line .addr a:focus,
-.sec .email-line .addr a:active,
-.sec .email-line .wa,
-.sec .email-line .wa:hover,
-.sec .email-line .wa:focus,
-.sec .email-line .wa:active {
+.sec .email-line .addr a:active {
   color: var(--accent); text-decoration: none; border-bottom: 0;
   unicode-bidi: plaintext;
 }
-.sec .email-line .addr a:hover,
-.sec .email-line .wa:hover { color: var(--ink); }
+.sec .email-line .addr a:hover { color: var(--ink); }
 
 .more-links {
   display: inline-block;
