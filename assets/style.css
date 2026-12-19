@@ -1714,11 +1714,14 @@ body.has-bg .wall figure { background-color: var(--paper); }
    picture, so it takes the accent of whichever paper is up — the deep brown
    on the light sheet, the warm one at night — and never carries a cream box
    of its own. The box is fixed, so the header never jumps while it loads. */
-.sheet-head .where a.wordmark {
+.sheet-head .where .wordmark {
   display: inline-flex;
   align-items: center;
   line-height: 0;
-  padding-bottom: 0;
+  /* the signature is the way home: the target reaches past the drawing, and
+     the negative margin keeps the drawing exactly where it was */
+  padding: 0.5rem 0.45rem;
+  margin: -0.5rem -0.45rem;
   color: var(--accent);
   border-bottom-color: transparent;
 }
@@ -1734,8 +1737,8 @@ body.has-bg .wall figure { background-color: var(--paper); }
   mask: url("signature.svg") no-repeat center / contain;
   transition: opacity 200ms ease;
 }
-.sheet-head .wordmark:hover .sig,
-.sheet-head .wordmark:focus-visible .sig { opacity: 0.72; }
+.sheet-head a.wordmark:hover .sig,
+.sheet-head a.wordmark:focus-visible .sig { opacity: 0.72; }
 
 @media (max-width: 640px) {
   .sheet-head .wordmark .sig { height: 24px; width: calc(24px * 1074 / 467); }
