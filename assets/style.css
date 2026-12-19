@@ -1422,6 +1422,8 @@ footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
 /* the line reads «© Ahmed Reda» in every language: on the Arabic pages the
    neutral © would otherwise jump to the far side of the Latin name */
 footer .legal .copy { display: inline-block; direction: ltr; unicode-bidi: isolate; }
+/* the same line on the wall pages: © first, then the name */
+footer .copy { direction: ltr; unicode-bidi: isolate; }
 
 /* a brand mark kept as a silhouette: painted with the button's ink, so it
    follows the same colour as every other mark and the accent on hover */
