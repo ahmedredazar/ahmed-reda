@@ -1439,3 +1439,14 @@ footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
   .sheet-head nav a.cv-pdf .cv-pdf-full { display: none; }
   .sheet-head .head-cv { display: none; }
 }
+
+/* phone: the name keeps its size and the nav takes the rest of the row, so
+   the language switch and the download pill stay on that one line */
+@media (max-width: 640px) {
+  .sheet-head { grid-template-columns: auto minmax(0, 1fr); }
+  .sheet-head nav { justify-content: flex-end; gap: 0.4rem 0.5rem; flex-wrap: nowrap; }
+  .sheet-head nav a { font-size: 0.72rem; }
+  .sheet-head nav a.lang,
+  .sheet-head nav a.cv-pdf { font-size: 0.72rem; padding: 0 0.5rem; height: 1.7rem; }
+  .sheet-head nav a.cv-pdf { min-width: 2rem; padding: 0 0.4rem; }
+}
