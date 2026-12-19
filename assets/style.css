@@ -773,10 +773,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .cv-grid > div + div { border-inline-start: 0; padding-inline-start: 0; }
   .sec { grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0 0.7rem; }
   .works-cta .lead .t { font-size: var(--step-1); }
-  .sheet-foot { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
-  .sheet-foot .legal { text-align: start; }
-  .wall-foot { grid-template-columns: minmax(0, 1fr); }
-  .wall-foot > :last-child { justify-self: start; }
+  /* the CV sheet's foot: the contact block keeps the full width, then his
+     hand and the copyright sit side by side, centred */
+  .sheet-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.7rem 0.9rem; }
+  .sheet-foot .contact { flex: 1 1 100%; }
+  .sheet-foot .foot-sign { flex: 0 0 auto; }
+  .sheet-foot .foot-sign .signature { width: 4.6rem; }
+  .sheet-foot .legal { text-align: start; white-space: nowrap; }
+  /* the foot on a phone: his hand sits beside the copyright line, the pair
+     centred on one line — never the signature under the name */
+  .wall-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.85rem; }
+  .wall-foot > :last-child { justify-self: auto; }
+  .wall-foot .copy { white-space: nowrap; }
+  .wall-foot .foot-sign { flex: 0 0 auto; }
+  .wall-foot .foot-sign .signature { width: 4.6rem; }
 
   .cv-panel .panel-inner { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: start; }
   .cv-panel .me .identity { --id-name: clamp(2.1rem, 12vw, 3.2rem); }
