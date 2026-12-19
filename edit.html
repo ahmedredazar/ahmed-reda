@@ -78,6 +78,33 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   .pub-wait { font-size: var(--step--1); color: var(--ink-2); font-variant-numeric: tabular-nums;
               min-width: 8.5rem; }
   .pub-wait.is-late { color: #8a5a00; }
+  /* the status line is a small square next to the publish button: the words
+     open from it on hover (desktop) or a tap (phone) instead of taking a row */
+  .st-wrap { position: relative; display: inline-flex; }
+  .ed-pub .btn.st-btn {
+    width: 2.3rem; height: 2.3rem; padding: 0; flex: none;
+    display: grid; place-items: center; line-height: 1;
+    font-family: var(--font-display); font-size: 1.05rem;
+  }
+  .ed-pub .status {
+    position: absolute; inset-block-start: calc(100% + .5rem); inset-inline-end: 0;
+    z-index: 60; margin: 0; width: max-content; max-width: min(26rem, 82vw);
+    padding: .55rem .75rem; border: 1px solid var(--rule); border-radius: 6px;
+    background: var(--paper); box-shadow: 0 8px 20px rgba(0,0,0,.10);
+    line-height: 1.55; text-align: start;
+    opacity: 0; visibility: hidden; transform: translateY(-.15rem);
+    transition: opacity .16s ease, transform .16s ease, visibility .16s;
+    pointer-events: none;
+  }
+  .st-wrap:hover .status, .st-wrap:focus-within .status, .st-wrap.is-open .status {
+    opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+  }
+  /* a narrow screen has no room to hang the panel off one button: it opens
+     across the bar instead, still inside the page */
+  @media (max-width: 760px) {
+    .st-wrap { position: static; }
+    .ed-pub .status { inset-inline: 0; width: auto; max-width: none; }
+  }
   .draft-banner { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: center;
                   text-align: center;
                   margin-block: 1rem; padding: .8rem 1rem; border: 1px solid var(--accent);
@@ -396,11 +423,14 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       </div>
       <div class="ed-pub">
         <button class="btn" id="publish" type="button">احفظ وانشر</button>
+        <span class="st-wrap" id="st-wrap">
+          <button class="btn st-btn" id="status-btn" type="button" aria-expanded="false" aria-controls="status" aria-label="حالة النشر" title="حالة النشر">i</button>
+          <span class="status" id="status" role="status">جاهز.</span>
+        </span>
         <span class="chip" id="state-chip">محفوظ على جهازك</span>
         <span class="pub-wait" id="publish-countdown" hidden></span>
       </div>
     </div>
-    <p class="status" id="status">جاهز.</p>
 
     <nav class="ed-tabs" aria-label="صفحات النشر"></nav>
 
@@ -729,6 +759,43 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   function isPh(x) { return !!(x && typeof x === 'object' && x.ph); }
   function setV(obj, key, text, ph) { obj[key] = ph ? { v: text, ph: true } : text; }
 
+  /* the square next to the publish button: the glyph says what kind of news
+     it is, and the sentence itself lives in the panel it opens */
+  var stWrap = document.getElementById('st-wrap');
+  var stBtn = document.getElementById('status-btn');
+  function syncStatusBtn(cls) {
+    if (!stBtn) return;
+    var glyph = 'i', label = 'حالة النشر';
+    if (cls === 'ok') { glyph = '✓'; label = 'تم'; }
+    else if (cls === 'err') { glyph = '!'; label = 'فيه خطأ'; }
+    else if (cls === 'warn') { glyph = '!'; label = 'تنبيه'; }
+    else if (cls === 'busy') { glyph = '⋯'; label = 'بيشتغل'; }
+    stBtn.textContent = glyph;
+    stBtn.className = 'btn st-btn' + (cls ? ' st-' + cls : '');
+    stBtn.setAttribute('aria-label', label);
+    stBtn.title = label;
+  }
+  function setStatusOpen(on) {
+    if (!stWrap || !stBtn) return;
+    stWrap.classList.toggle('is-open', !!on);
+    stBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if (stBtn) {
+    stBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setStatusOpen(!stWrap.classList.contains('is-open'));
+    });
+    /* pointerdown, not click: a publish click can auto-open the panel, and the
+       click itself must not immediately close what it just opened */
+    document.addEventListener('pointerdown', function (e) {
+      if (!stWrap.contains(e.target)) setStatusOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setStatusOpen(false);
+    });
+    syncStatusBtn(null);
+  }
+
   function status(msg, cls) {
     if (!statusEl) return;
     statusEl.textContent = msg;
@@ -741,6 +808,9 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       a.textContent = 'نسخة ' + lastCommit.sha;
       statusEl.appendChild(a);
     }
+    syncStatusBtn(cls);
+    /* a failure or a warning opens itself: nothing that matters waits for a hover */
+    if (cls === 'err' || cls === 'warn') setStatusOpen(true);
   }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function norm(t) { try { return JSON.stringify(JSON.parse(t)); } catch (e) { return t; } }
