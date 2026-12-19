@@ -341,11 +341,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .sec h2 {
-  /* a step up from the body and near-black, so the section names read as
-     headings without shouting over the words under them */
+  /* a step up from the body and in the accent, the same red as the name and
+     the small numbers, so a section name reads before the words under it;
+     the numbers themselves stay grey, which keeps the page off a wall of red */
   font-size: var(--step-1);
   font-weight: 600;
-  color: var(--ink);
+  color: var(--accent);
   letter-spacing: 0;
   margin-block-end: 0.7rem;
 }
