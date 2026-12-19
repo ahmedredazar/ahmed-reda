@@ -12,6 +12,9 @@
     works: 'Portfolio', allLinks: 'All accounts →', workFor: 'For work and enquiries',
     downloadCv: 'Download CV (PDF)',
     cvMissing: 'No CV file uploaded yet — opens the upload field',
+    cvAr: 'Download CV (Arabic)', cvEn: 'Download CV (English)',
+    cvMissingAr: 'The Arabic CV is not uploaded yet — opens the upload field',
+    cvMissingEn: 'The English CV is not uploaded yet — opens the upload field',
     open: 'Open →',
     imageSlot: 'Image — awaiting file', projectImage: 'Project image — awaiting file',
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
@@ -24,6 +27,9 @@
     works: 'برتفوليو', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
     downloadCv: 'تحميل السيرة PDF',
     cvMissing: 'ملف السيرة مش مرفوع لسه — بيفتح خانة الرفع',
+    cvAr: 'تحميل السيرة (عربي)', cvEn: 'تحميل السيرة (إنجليزي)',
+    cvMissingAr: 'ملف السيرة العربي مش مرفوع لسه — بيفتح خانة الرفع',
+    cvMissingEn: 'ملف السيرة الإنجليزي مش مرفوع لسه — بيفتح خانة الرفع',
     open: 'افتح ←',
     imageSlot: 'صورة — بانتظار الملف', projectImage: 'صورة المشروع — بانتظار الملف',
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
@@ -120,6 +126,49 @@
 
   /* ---- CV as a drawing sheet (direction A) -------------------------------- */
 
+  /* ---- the CV file -------------------------------------------------------
+     One behaviour for every CV link on the site. Each link carries the file of
+     its own language, whatever page the reader is on; when that file has not
+     been uploaded yet the link opens the upload field instead. */
+  function cvFile(data, lang) {
+    var pdf = (data.cv_pdf || {})[lang];
+    return (pdf && V(pdf.url)) ? pdf : null;
+  }
+
+  function wireCv(a, data, lang, missingTitle) {
+    var pdf = cvFile(data, lang);
+    if (!pdf) {
+      a.href = 'edit.html?cvpdf=' + lang + '#cv-pdf';
+      a.title = missingTitle;
+      a.classList.add('cv-missing');
+      return a;
+    }
+    var name = V(pdf.name) || 'CV.pdf';
+    var sep = V(pdf.url).indexOf('?') < 0 ? '?' : '&';
+    a.href = V(pdf.url) + sep + 'download=' + encodeURIComponent(name);
+    a.setAttribute('download', name);
+    /* the file lives on storage, another origin, where the download
+       attribute is ignored: pull it in and hand it over as a file, and
+       fall back to the plain link if that is not possible */
+    a.addEventListener('click', function (ev) {
+      if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+      ev.preventDefault();
+      fetch(V(pdf.url))
+        .then(function (res) { if (!res.ok) throw new Error('http'); return res.blob(); })
+        .then(function (blob) {
+          var href = URL.createObjectURL(blob);
+          var x = el('a');
+          x.href = href;
+          x.download = name;
+          document.body.appendChild(x);
+          x.click();
+          setTimeout(function () { URL.revokeObjectURL(href); if (x.parentNode) x.parentNode.removeChild(x); }, 5000);
+        })
+        .catch(function () { window.location.href = a.href; });
+    });
+    return a;
+  }
+
   function renderSheet(data, app) {
     var site = data.site;
 
@@ -129,7 +178,6 @@
 
     /* the CV as a file: in the bar for every reader. With a file it downloads
        that language's PDF; without one it goes to the upload field */
-    var pdf = (data.cv_pdf || {})[EN ? 'en' : 'ar'];
     var dl = el('a', 'cv-pdf');
     dl.setAttribute('aria-label', T.downloadCv);
     dl.appendChild(el('span', 'cv-pdf-full', T.downloadCv));
@@ -137,34 +185,8 @@
       '<svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
       '<path d="M12 3.5v10.2M12 13.7l3.9-3.9M12 13.7 8.1 9.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<path d="M4.6 17.2v1.1A2.4 2.4 0 0 0 7 20.7h10a2.4 2.4 0 0 0 2.4-2.4v-1.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
-    if (!(pdf && V(pdf.url))) {
-      dl.href = 'edit.html?cvpdf=' + (EN ? 'en' : 'ar') + '#cv-pdf';
-      dl.title = T.cvMissing;
-      dl.classList.add('cv-pdf-empty');
-    } else {
-      var sep = V(pdf.url).indexOf('?') < 0 ? '?' : '&';
-      dl.href = V(pdf.url) + sep + 'download=' + encodeURIComponent(V(pdf.name) || 'CV.pdf');
-      dl.setAttribute('download', V(pdf.name) || 'CV.pdf');
-      /* the file lives on storage, another origin, where the download
-         attribute is ignored: pull it in and hand it over as a file, and
-         fall back to the plain link if that is not possible */
-      dl.addEventListener('click', function (ev) {
-        if (!window.fetch || !window.URL || !URL.createObjectURL) return;
-        ev.preventDefault();
-        fetch(V(pdf.url))
-          .then(function (res) { if (!res.ok) throw new Error('http'); return res.blob(); })
-          .then(function (blob) {
-            var href = URL.createObjectURL(blob);
-            var a = el('a');
-            a.href = href;
-            a.download = V(pdf.name) || 'CV.pdf';
-            document.body.appendChild(a);
-            a.click();
-            setTimeout(function () { URL.revokeObjectURL(href); if (a.parentNode) a.parentNode.removeChild(a); }, 5000);
-          })
-          .catch(function () { window.location.href = dl.href; });
-      });
-    }
+    wireCv(dl, data, EN ? 'en' : 'ar', T.cvMissing);
+    if (dl.classList.contains('cv-missing')) dl.classList.add('cv-pdf-empty');
     dl.appendChild(el('span', 'arr', '\u2193'));
     /* the bar carries it: it sits with the name and the nav, and only the
        old board page, which has no bar, keeps it under the name */
@@ -283,14 +305,28 @@
   }
 
   function worksCta(data) {
+    var wrap = el('div', 'works-end');
     var a = el('a', 'works-cta');
     a.href = page('work.html');
     var lead = el('span', 'lead');
     lead.appendChild(el('span', 't', T.works));
     lead.appendChild(el('span', 'c num', pad(wallProjects(data).length)));
     a.appendChild(lead);
-    a.appendChild(el('span', 'go', 'برتفوليو ←'));
-    return a;
+    a.appendChild(el('span', 'go', EN ? '\u2190 ' + T.works : T.works + ' \u2190'));
+    wrap.appendChild(a);
+
+    /* the same link again for each CV file, right under the band: one for the
+       Arabic CV and one for the English, whatever language is being read */
+    var row = el('div', 'cv-dl');
+    [[ 'ar', T.cvAr, T.cvMissingAr ], [ 'en', T.cvEn, T.cvMissingEn ]].forEach(function (it) {
+      var link = el('a', 'cv-dl-link');
+      link.appendChild(el('span', null, it[1]));
+      link.appendChild(el('span', 'arr', '\u2193'));
+      wireCv(link, data, it[0], it[2]);
+      row.appendChild(link);
+    });
+    wrap.appendChild(row);
+    return wrap;
   }
 
   /* his own hand, signed once at the foot of the sheet: full ink, upright,

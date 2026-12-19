@@ -373,6 +373,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .works-cta .go { font-size: var(--step--1); color: var(--ink-2); white-space: nowrap; }
 .works-cta:hover .go { color: var(--accent); }
 
+/* the CV files at the foot of the sheet: the same link as the band above it,
+   one for the Arabic CV and one for the English */
+.works-end { margin-block-start: clamp(1.4rem, 3vw, 2.2rem); }
+.works-end .works-cta { margin-block-start: 0; }
+.cv-dl { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem 1.5rem; padding-block-start: 0.6rem; }
+.cv-dl-link { font-size: var(--step--1); color: var(--ink-2); white-space: nowrap; transition: color 160ms ease; }
+.cv-dl-link:hover { color: var(--accent); }
+.cv-dl-link .arr { font-size: 0.92em; margin-inline-start: 0.3em; }
+.cv-dl-link.cv-missing { color: var(--ink-3); }
+
 .sheet-foot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -947,7 +957,7 @@ dialog.lightbox .close:hover { color: var(--ink); border-color: var(--ink); }
 
 @media print {
   body { background: #fff; color: #000; }
-  .sheet-head nav, .works-cta, .board-head, .wall-head nav, dialog, .hint { display: none; }
+  .sheet-head nav, .works-cta, .cv-dl, .board-head, .wall-head nav, dialog, .hint { display: none; }
   .cv-hero { padding-block: 0.4rem 1rem; }
   .sheet-head { padding-block: 0 0.6rem; }
   .sec { break-inside: avoid; }
