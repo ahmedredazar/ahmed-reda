@@ -1348,3 +1348,7 @@ footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
   mask-size: contain;
 }
 @media (max-width: 640px) { .sbtn .mark.mask { height: 32px; } }
+
+/* the line that says the CV file is not uploaded yet, at the upload field */
+.cvpdf-note { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; border: 1px solid var(--accent);
+  border-radius: 10px; color: var(--accent); font-size: var(--step--1); }

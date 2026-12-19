@@ -11,6 +11,7 @@
   var T = EN ? {
     works: 'Portfolio', allLinks: 'All accounts →', workFor: 'For work and enquiries',
     downloadCv: 'Download CV (PDF)',
+    cvMissing: 'No CV file uploaded yet — opens the upload field',
     open: 'Open →',
     imageSlot: 'Image — awaiting file', projectImage: 'Project image — awaiting file',
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
@@ -22,6 +23,7 @@
   } : {
     works: 'Portfolio', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
     downloadCv: 'تحميل السيرة PDF',
+    cvMissing: 'ملف السيرة مش مرفوع لسه — بيفتح خانة الرفع',
     open: 'افتح ←',
     imageSlot: 'صورة — بانتظار الملف', projectImage: 'صورة المشروع — بانتظار الملف',
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
@@ -125,10 +127,15 @@
     var left = el('div');
     left.appendChild(identity(site));
 
-    /* the CV as a file, only when he has put one in place for this language */
+    /* the CV as a file: in the bar for every reader. With a file it downloads
+       that language's PDF; without one it goes to the upload field */
     var pdf = (data.cv_pdf || {})[EN ? 'en' : 'ar'];
-    if (pdf && V(pdf.url)) {
-      var dl = el('a', 'cv-pdf', T.downloadCv);
+    var dl = el('a', 'cv-pdf', T.downloadCv);
+    if (!(pdf && V(pdf.url))) {
+      dl.href = 'edit.html?cvpdf=' + (EN ? 'en' : 'ar') + '#cv-pdf';
+      dl.title = T.cvMissing;
+      dl.classList.add('cv-pdf-empty');
+    } else {
       var sep = V(pdf.url).indexOf('?') < 0 ? '?' : '&';
       dl.href = V(pdf.url) + sep + 'download=' + encodeURIComponent(V(pdf.name) || 'CV.pdf');
       dl.setAttribute('download', V(pdf.name) || 'CV.pdf');
@@ -151,12 +158,12 @@
           })
           .catch(function () { window.location.href = dl.href; });
       });
-      dl.appendChild(el('span', 'arr', '\u2193'));
-      /* the bar carries it: it sits with the name and the nav, and only the
-         old board page, which has no bar, keeps it under the name */
-      var slot = document.querySelector('.head-cv');
-      if (slot) slot.appendChild(dl); else left.appendChild(dl);
     }
+    dl.appendChild(el('span', 'arr', '\u2193'));
+    /* the bar carries it: it sits with the name and the nav, and only the
+       old board page, which has no bar, keeps it under the name */
+    var slot = document.querySelector('.head-cv');
+    if (slot) slot.appendChild(dl); else left.appendChild(dl);
 
     var aside = el('div', 'aside');
     if (site.hero_note_ar) aside.appendChild(field('p', null, site.hero_note_ar));

@@ -6,7 +6,7 @@
 <title>صفحة النشر — أحمد رضا</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=e168802e">
+<link rel="stylesheet" href="assets/style.css?v=44ca7655">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -346,7 +346,7 @@
 
   <section class="group">
     <h2>السيرة PDF</h2>
-    <p class="hint2">ارفع ملف PDF لكل لغة. زر التحميل يظهر في صفحة السيرة لما يكون في ملف مرفوع للغة دي، ويختفي لما مفيش.</p>
+    <p class="hint2">ارفع ملف PDF لكل لغة. زر التحميل في شريط السيرة بيحمّل ملف اللغة دي، ولو مفيش ملف بيفتح الصفحة دي عند خانة الرفع.</p>
     <div id="cv-pdf"></div>
   </section>
 
@@ -1203,6 +1203,14 @@
     var box = document.getElementById('cv-pdf');
     if (!box) return;
     box.innerHTML = '';
+    /* arriving from the CV button with no file in place: say it here, plainly */
+    var want = null;
+    try { want = new URLSearchParams(location.search).get('cvpdf'); } catch (e) {}
+    if (want === 'ar' || want === 'en') {
+      box.appendChild(el('p', 'cvpdf-note', want === 'en'
+        ? 'ملف السيرة الإنجليزية مش مرفوع لسه. اختار الملف من الخانة اللي تحت، وبعدين اضغط «نشر».'
+        : 'ملف السيرة العربية مش مرفوع لسه. اختار الملف من الخانة اللي تحت، وبعدين اضغط «نشر».'));
+    }
     [['ar', 'السيرة العربية'], ['en', 'السيرة الإنجليزية']].forEach(function (pair) {
       var lang = pair[0];
       var card = el('div', 'f');
