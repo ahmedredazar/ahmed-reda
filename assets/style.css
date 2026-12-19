@@ -435,11 +435,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cv-dl-link.cv-missing { color: var(--ink-3); }
 
 .sheet-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
+  gap: 1rem 1.2rem;
   padding-block-start: clamp(1.4rem, 3vw, 2.2rem);
+}
+.sheet-foot .contact { flex: 1 1 100%; }
+
+/* the signature and the copyright travel together, centred and laid out left
+   to right: the line holds the same place on every page and in both
+   languages, instead of sliding to the far edge the way a mirrored grid did */
+.foot-tail {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  direction: ltr;
 }
 
 .sheet-foot .contact {
@@ -458,7 +472,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   max-width: 100%;
 }
 .sheet-foot .contact .lbl { display: block; font-size: var(--step--1); color: var(--ink-3); margin-block-end: 0.25rem; }
-.sheet-foot .legal { font-size: 0.7rem; color: var(--ink-3); letter-spacing: 0.1em; text-align: end; line-height: 1.9; }
+.sheet-foot .legal { font-size: 0.7rem; color: var(--ink-3); letter-spacing: 0.1em; text-align: center; line-height: 1.9; }
+.sheet-foot .legal .copy { white-space: nowrap; }
 
 /* ==========================================================================
    DIRECTION B — البورد
@@ -752,17 +767,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .plate:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .wall-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
+  gap: 0.8rem 1rem;
   margin-block-start: clamp(1.2rem, 3vw, 2rem);
   padding-block: clamp(1.2rem, 3vw, 2rem);
   border-top: 1px solid var(--rule);
   font-size: var(--step--1);
   color: var(--ink-3);
 }
-.wall-foot > :last-child { justify-self: end; }
+.wall-foot .foot-tail { flex: 1 1 100%; }
+.wall-foot .foot-tail .copy { white-space: nowrap; }
 
 /* touch: no hover, so the plate nearest the middle of the screen is the live
    one (set by a few lines of JS); the rest keep the muted cast, a touch
@@ -818,18 +835,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .cv-grid > div + div { border-inline-start: 0; padding-inline-start: 0; }
   .sec { grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0 0.7rem; }
   .works-cta .lead .t { font-size: var(--step-1); }
-  /* the CV sheet's foot: the contact block keeps the full width, then his
-     hand and the copyright sit side by side, centred */
-  .sheet-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.7rem 0.9rem; }
-  .sheet-foot .contact { flex: 1 1 100%; }
+  /* the feet keep the same shape on a narrow screen, only smaller */
+  .sheet-foot { gap: 0.7rem 0.9rem; }
   .sheet-foot .foot-sign { flex: 0 0 auto; }
   .sheet-foot .foot-sign .signature { width: 4.6rem; }
-  .sheet-foot .legal { text-align: start; white-space: nowrap; }
-  /* the foot on a phone: his hand sits beside the copyright line, the pair
-     centred on one line — never the signature under the name */
-  .wall-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.85rem; }
-  .wall-foot > :last-child { justify-self: auto; }
-  .wall-foot .copy { white-space: nowrap; }
+  .wall-foot { gap: 0.5rem 0.85rem; }
   .wall-foot .foot-sign { flex: 0 0 auto; }
   .wall-foot .foot-sign .signature { width: 4.6rem; }
 

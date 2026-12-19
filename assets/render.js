@@ -433,6 +433,19 @@
 
   /* his own hand, signed once at the foot of the sheet: full ink, upright,
      centred in the space between the work rule and the contact block */
+  /* the signature and the copyright as one pair. The pair is laid out left to
+     right, so the line cannot slide to the other side of the page when the
+     language changes, and it is centred, so it cannot drift with the width
+     either: the same place on every page, in both languages. */
+  function footTail(site) {
+    var tail = el('div', 'foot-tail');
+    tail.appendChild(signatureBlock());
+    var legal = el('div', 'legal');
+    legal.appendChild(copyright(site));
+    tail.appendChild(legal);
+    return tail;
+  }
+
   function signatureBlock() {
     var box = el('div', 'foot-sign');
     var sg = el('img', 'signature');
@@ -453,10 +466,7 @@
     contactList().forEach(function (x) { c.appendChild(contactLine(x)); });
     c.appendChild(moreLinks());
     f.appendChild(c);
-    f.appendChild(signatureBlock());
-    var legal = el('div', 'legal');
-    legal.appendChild(copyright(site));
-    f.appendChild(legal);
+    f.appendChild(footTail(site));
     return f;
   }
 
@@ -561,8 +571,7 @@
     app.appendChild(wall);
 
     var foot = el('footer', 'wall-foot');
-    foot.appendChild(copyright(data.site));
-    foot.appendChild(signatureBlock());
+    foot.appendChild(footTail(data.site));
     app.appendChild(foot);
   }
 
@@ -617,8 +626,7 @@
     app.appendChild(grid);
 
     var foot = el('footer', 'wall-foot links-foot');
-    foot.appendChild(copyright(data.site));
-    foot.appendChild(signatureBlock());
+    foot.appendChild(footTail(data.site));
     app.appendChild(foot);
   }
 
@@ -685,8 +693,7 @@
       gone.appendChild(goneLink);
       app.appendChild(gone);
       var goneFoot = el('footer', 'wall-foot');
-      goneFoot.appendChild(copyright(data.site));
-      goneFoot.appendChild(signatureBlock());
+      goneFoot.appendChild(footTail(data.site));
       app.appendChild(goneFoot);
       return;
     }
@@ -821,8 +828,7 @@
     app.appendChild(end);
 
     var foot = el('footer', 'wall-foot');
-    foot.appendChild(copyright(data.site));
-    foot.appendChild(signatureBlock());
+    foot.appendChild(footTail(data.site));
     app.appendChild(foot);
   }
 
