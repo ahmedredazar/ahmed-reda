@@ -497,7 +497,7 @@
 </main>
 
 <script src="assets/icons.js?v=b8e4bb55" defer></script>
-<script src="assets/db.js?v=8dba6025"></script>
+<script src="assets/db.js?v=d46439d2"></script>
 <script>
 (function () {
   var OWNER = 'ahmedredazar';
@@ -2476,6 +2476,9 @@
       }
 
       status('بكتب المحتوى على GitHub…', 'busy');
+      /* the moment of this publish travels with the file, so the site can tell
+         it from a database publish and show whichever came last */
+      state.updated_at = new Date().toISOString();
       var res = await putFile('content.json', b64utf8(JSON.stringify(state, null, 2)), 'تحديث السيرة والأعمال');
       var sha = (res && res.commit && res.commit.sha) ? res.commit.sha : '';
       BASE_SHA = (res && res.content && res.content.sha) ? res.content.sha : BASE_SHA;

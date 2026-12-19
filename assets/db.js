@@ -79,39 +79,87 @@ window.SB = (function () {
     return localized;
   }
 
-  /* the whole site, or null when the database has nothing to say */
+  /* the whole site, or null when neither the database nor the file has it.
+     The repo's content.json is the same record as the database row: the
+     publishing page writes it when it goes through GitHub instead of the
+     database. Whichever of the two was written last is the site, so a publish
+     is never ignored because it took the other road. */
+  function fileRecord() {
+    return fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  /* the renderer's shape, whichever road the record came by */
+  function shape(data, projects) {
+    data.projects = projects;
+    if (!data.en) data.en = {};
+    var savedEnglish = data.en.projects;
+    data.en.projects = data.projects.map(function (p) { return englishProject(p, savedEnglish); });
+    return data;
+  }
+
+  function fromFile(file) {
+    var data = {
+      site: file.site || {},
+      sections: file.sections || {},
+      certs: file.certs || [],
+      links: file.links || [],
+      contacts: file.contacts || [],
+      cv_pdf: file.cv_pdf || null,
+      hidden: file.hidden || [],
+      en: file.en || {}
+    };
+    return shape(data, (file.projects || []).map(function (p, i) {
+      var copy = Object.assign({}, p);
+      copy.sort_order = i;
+      return copy;
+    }));
+  }
+
+  function fromDb(row, rows) {
+    var data = row.data || {};
+    if (!data.site) return null;
+    var projects = rows.map(toProject);
+    /* the projects table has no column for the idea image, the boards or the
+       Behance link, so those ride inside the site record and are put back on
+       the row here: a project keeps everything it had before it moved in. */
+    var extras = data.project_extras || {};
+    projects.forEach(function (p) {
+      var e = extras[p.slug];
+      if (!e) return;
+      if (e.idea) p.idea = e.idea;
+      if (e.boards && e.boards.length) p.boards = e.boards;
+      if (e.behance) p.behance = e.behance;
+      if (e.links && e.links.length) p.links = e.links;
+    });
+    return shape(data, projects);
+  }
+
   function content(opts) {
     var readHeaders = opts && opts.publicRead ? headers({ Authorization: 'Bearer ' + KEY }) : headers();
-    return Promise.all([
-      fetch(URL + '/rest/v1/site_content?id=eq.main&select=data', { headers: readHeaders, cache: 'no-store' }),
+    var db = Promise.all([
+      fetch(URL + '/rest/v1/site_content?id=eq.main&select=data,updated_at', { headers: readHeaders, cache: 'no-store' }),
       fetch(URL + '/rest/v1/projects?select=*&published=eq.true&order=sort_order.asc', { headers: readHeaders, cache: 'no-store' })
     ]).then(function (res) {
-      if (!res[0].ok || !res[1].ok) return null;
+      if (!res[0].ok || !res[1].ok) return { data: null, written: 0 };
       return Promise.all([res[0].json(), res[1].json()]);
     }).then(function (out) {
-      if (!out) return null;
+      if (!out || !out.length) return { data: null, written: 0 };
       var rows = out[0] || [];
       var projects = out[1] || [];
-      if (!rows.length && !projects.length) return null;   /* nothing stored yet */
-      var data = (rows[0] && rows[0].data) ? rows[0].data : {};
-      if (!data.site) return null;
-      data.projects = projects.map(toProject);
-      /* the projects table has no column for the idea image, the boards or the
-         Behance link, so those ride inside the site record and are put back on
-         the row here: a project keeps everything it had before it moved in. */
-      var extras = data.project_extras || {};
-      data.projects.forEach(function (p) {
-        var e = extras[p.slug];
-        if (!e) return;
-        if (e.idea) p.idea = e.idea;
-        if (e.boards && e.boards.length) p.boards = e.boards;
-        if (e.behance) p.behance = e.behance;
-      if (e.links && e.links.length) p.links = e.links;
-      });
-      if (!data.en) data.en = {};
-      var savedEnglish = data.en.projects;
-      data.en.projects = data.projects.map(function (project) { return englishProject(project, savedEnglish); });
-      return data;
+      if (!rows.length && !projects.length) return { data: null, written: 0 };
+      var row = rows[0] || {};
+      var written = Date.parse(row.updated_at || '') || 0;
+      return { data: fromDb(row, projects), written: written };
+    }).catch(function () { return { data: null, written: 0 }; });
+
+    return Promise.all([db, fileRecord()]).then(function (out) {
+      var inDb = out[0];
+      var file = out[1];
+      var fileWritten = (file && Date.parse(file.updated_at || '')) || 0;
+      if (file && file.site && (!inDb.data || fileWritten > inDb.written)) return fromFile(file);
+      return inDb.data;
     }).then(function (data) {
       if (data) return data;
       /* a session that went stale must not hide the live site behind the repo
