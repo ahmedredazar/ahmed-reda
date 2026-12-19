@@ -698,6 +698,22 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   function clearDraft() {
     try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
   }
+  function hideDraftMark() {
+    var w = document.getElementById('draft-wrap');
+    if (w) w.hidden = true;
+  }
+
+  /* a saved copy only matters if restoring it would change the page: the same
+     content in another key order, or a field the form no longer has, is not
+     unsaved work and must not raise the mark */
+  function draftIsDifferent(s) {
+    if (!s) return false;
+    var base = BASE_STATE || {};
+    var a = {};
+    Object.keys(s).forEach(function (k) { if (k in base) a[k] = s[k]; });
+    Object.keys(base).forEach(function (k) { if (!(k in a)) a[k] = base[k]; });
+    return canon(a) !== canon(base);
+  }
 
   function draftOnLoad() {
     var raw = null;
@@ -706,7 +722,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     var d = null;
     try { d = JSON.parse(raw); } catch (e) { clearDraft(); return; }
     if (!d || !d.state) { clearDraft(); return; }
-    if (JSON.stringify(d.state) === JSON.stringify(BASE_STATE)) { clearDraft(); return; }
+    if (!draftIsDifferent(d.state)) { clearDraft(); hideDraftMark(); return; }
     var banner = document.getElementById('draft-wrap');
     var text = document.getElementById('draft-text');
     if (!banner) return;
@@ -721,6 +737,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       }
       state = d.state;
       banner.hidden = true;
+      setDraftOpen(false);
       dirty = true;
       updateChip('dirty');
       renderAll();
@@ -2303,6 +2320,9 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       BASE_STATE = JSON.parse(JSON.stringify(db));
       renderAll();
       updateChip('live');
+      /* the mark is judged against what is published right now, not the copy
+         this page booted from */
+      draftOnLoad();
       /* a publish that was already running when the page opened keeps its
          countdown instead of being wiped by the "live" state above */
       runPublishWait();
@@ -2699,7 +2719,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
 
       var secs = await waitForSite(JSON.stringify(state, null, 2));
       BASE_STATE = JSON.parse(JSON.stringify(state));
-      clearDraft(); dirty = false; finishPublishWait();
+      clearDraft(); hideDraftMark(); dirty = false; finishPublishWait();
       if (secs) status('اتنشر ✓' + mergedNote + ' وظهر على الموقع بعد ' + secs + ' ثانية. لو الصفحة مفتوحة عندك، اعمل تحديث لها.', 'ok');
       else status('اتنشر ✓ على GitHub، لكن الموقع لسه بيوري النسخة القديمة بعد ٣ دقايق. التغيير مش ضايع: افتح النسخة وشوف حالة النشر، أو جرّب تحديث الصفحة بعد شوية.', 'warn');
     } catch (e) {
