@@ -617,7 +617,24 @@
 
   loadContent()
     .then(function (data) {
-      if (EN && data.en) data = data.en;   /* the English mirror */
+      if (EN && data.en) {
+        /* the English mirror keeps the images, the plan and the hidden list
+           from the Arabic side when its own copy leaves them out */
+        var arBySlug = {};
+        (data.projects || []).forEach(function (p) { arBySlug[p.slug] = p; });
+        var hiddenList = data.hidden || [];
+        data = data.en;
+        data.hidden = hiddenList;
+        (data.projects || []).forEach(function (p) {
+          var twin = arBySlug[p.slug];
+          if (!twin) return;
+          if (!p.hero) p.hero = twin.hero;
+          if (!p.plan) p.plan = twin.plan;
+          if (!p.idea) p.idea = twin.idea;
+          if (!p.boards) p.boards = twin.boards;
+          if (!p.behance) p.behance = twin.behance;
+        });
+      }
       window.__content = data;
 
       /* a background image, when the site has one: the paper veil keeps the
