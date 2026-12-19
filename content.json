@@ -51,22 +51,34 @@
       "kind": "items",
       "items": [
         {
-          "name": "التفكير الإبداعي وحل المشكلات."
+          "name": "التفكير التصميمي"
         },
         {
-          "name": "الاهتمام بالتفاصيل والدقة التقنية."
+          "name": "التحليل المعماري"
         },
         {
-          "name": "إدارة الوقت والتنظيم."
+          "name": "تطوير المفاهيم التصميمية"
         },
         {
-          "name": "العمل الجماعي والتواصل."
+          "name": "حل المشكلات التصميمية"
         },
         {
-          "name": "سرعة التعلم والقدرة على التكيف."
+          "name": "فهم الفراغات والعلاقات الوظيفية"
         },
         {
-          "name": "التفكير التحليلي والابتكار."
+          "name": "الدقة في إعداد الرسومات"
+        },
+        {
+          "name": "البحث الأكاديمي"
+        },
+        {
+          "name": "العرض والتقديم المعماري"
+        },
+        {
+          "name": "التفكير النقدي"
+        },
+        {
+          "name": "الابتكار في التصميم"
         }
       ]
     },
@@ -666,22 +678,34 @@
         "kind": "items",
         "items": [
           {
-            "name": "Creative Thinking & Problem Solving."
+            "name": "Design Thinking"
           },
           {
-            "name": "Attention to Detail & Technical Precision."
+            "name": "Architectural Analysis"
           },
           {
-            "name": "Time Management & Organization."
+            "name": "Concept Development"
           },
           {
-            "name": "Teamwork & Communication."
+            "name": "Design Problem Solving"
           },
           {
-            "name": "Fast Learning & Adaptability."
+            "name": "Understanding Spaces & Functional Relationships"
           },
           {
-            "name": "Analytical Thinking & Innovation."
+            "name": "Precision in Drawing Production"
+          },
+          {
+            "name": "Academic Research"
+          },
+          {
+            "name": "Architectural Presentation"
+          },
+          {
+            "name": "Critical Thinking"
+          },
+          {
+            "name": "Design Innovation"
           }
         ]
       },
