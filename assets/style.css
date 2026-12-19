@@ -1117,9 +1117,10 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   margin-block-start: clamp(1.3rem, 3.6vw, 2rem);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.45rem, 1rem + 1.6vw, 2.05rem);
-  line-height: 1.45;
+  font-size: clamp(1.28rem, 0.95rem + 1.25vw, 1.75rem);
+  line-height: 1.5;
   color: var(--ink);
+  text-wrap: balance;
 }
 .welcome-role {
   margin-block-start: 0.2rem;
