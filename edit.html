@@ -783,7 +783,10 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   if (stBtn) {
     stBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      setStatusOpen(!stWrap.classList.contains('is-open'));
+      var open = !stWrap.classList.contains('is-open');
+      setStatusOpen(open);
+      /* a second tap closes it: focus alone must not hold the panel open */
+      if (!open) stBtn.blur();
     });
     /* pointerdown, not click: a publish click can auto-open the panel, and the
        click itself must not immediately close what it just opened */
