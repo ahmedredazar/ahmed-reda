@@ -1045,6 +1045,10 @@
     if (!Array.isArray(state.links)) state.links = [];
     box.innerHTML = '';
     state.links.forEach(function (l, i) {
+      /* a link that only ever carried one name opens with that name in both
+         boxes, so nothing looks empty when he opens the card */
+      if (!getV(l.name_ar)) l.name_ar = getV(l.name) || getV(l.name_en) || '';
+      if (!getV(l.name_en)) l.name_en = getV(l.name) || getV(l.name_ar) || '';
       var card = el('details', 'card');
       card.open = true;
       var head = el('summary', 'card-head');
