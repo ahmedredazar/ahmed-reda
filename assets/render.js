@@ -20,7 +20,7 @@
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
     drawing: 'Drawing — awaiting file', portrait: 'Your portrait — awaiting file',
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
-    backAll: '← Portfolio', backWork: '← Projects', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
+    backAll: '← CV', backWork: '← Projects', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
     contactTitle: 'Contact', projectsTitle: 'Portfolio',
     gmail: 'Send via Gmail', 
     behance: 'Full project on Behance'
@@ -36,7 +36,7 @@
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
     drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
-    backAll: '→ برتفوليو', backWork: '→ المشاريع', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
+    backAll: '→ السيرة', backWork: '→ المشاريع', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
     contactTitle: 'تواصل', projectsTitle: 'برتفوليو',
     gmail: 'إرسال عبر Gmail', 
     behance: 'المشروع كامل على Behance'
@@ -769,7 +769,8 @@
     /* and the row under it carries the way back, the line and the full project */
     var row = el('div', 'proj-row');
     var back = el('a', 'back', T.backAll);
-    back.href = page('work.html');
+    /* the way back under a project's title is the CV, not the wall */
+    back.href = page('cv.html');
     row.appendChild(back);
     var meta = el('div', 'meta');
     if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
