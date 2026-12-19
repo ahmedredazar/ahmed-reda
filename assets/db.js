@@ -150,7 +150,12 @@ window.SB = (function () {
       var projects = out[1] || [];
       if (!rows.length && !projects.length) return { data: null, written: 0 };
       var row = rows[0] || {};
-      var written = Date.parse(row.updated_at || '') || 0;
+      /* the publishing page stamps the moment inside the record itself; the
+         table's own column is only a fallback */
+      var written = Math.max(
+        Date.parse(row.updated_at || '') || 0,
+        Date.parse((row.data && row.data.updated_at) || '') || 0
+      );
       return { data: fromDb(row, projects), written: written };
     }).catch(function () { return { data: null, written: 0 }; });
 
