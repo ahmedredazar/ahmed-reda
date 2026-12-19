@@ -1465,3 +1465,9 @@ footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
   }
   .sheet-head nav a.cv-pdf .arr { font-size: 0.8rem; }
 }
+
+.sheet-head nav a.cv-pdf .dl-ico { display: none; width: 0.95rem; height: 0.95rem; }
+@media (max-width: 640px) {
+  .sheet-head nav a.cv-pdf .arr { display: none; }
+  .sheet-head nav a.cv-pdf .dl-ico { display: block; }
+}
