@@ -412,7 +412,7 @@
     a.href = page('work.html');
     var lead = el('span', 'lead');
     lead.appendChild(el('span', 't', T.works));
-    lead.appendChild(el('span', 'c num', pad(wallProjects(data).length)));
+    lead.appendChild(el('span', 'c num', pad(wallList(data).length)));
     a.appendChild(lead);
     /* the arrow points the way the reader moves: into the page in English,
        back out of it in Arabic */
@@ -547,16 +547,23 @@
     });
   }
 
+  /* the graduation project is reached from the header, so it keeps its own
+     page and stays off the wall */
+  var WALL_OFF = ['graduation'];
+  function wallList(data) {
+    return wallProjects(data).filter(function (p) { return WALL_OFF.indexOf(p.slug) < 0; });
+  }
+
   function renderWall(data, app) {
     var intro = el('div', 'wall-intro');
     intro.appendChild(el('h1', null, T.projectsTitle));
-    intro.appendChild(el('span', 'count num', pad(wallProjects(data).length)));
+    intro.appendChild(el('span', 'count num', pad(wallList(data).length)));
     app.appendChild(intro);
     app.classList.add('wall-page');
 
     var wall = el('div', 'wall');
     wall.id = 'wall';
-    wallProjects(data).forEach(function (p, i) {
+    wallList(data).forEach(function (p, i) {
       var a = el('a', 'plate');
       a.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
       /* the wall carries the image alone; the name belongs to the project page */
