@@ -1197,11 +1197,17 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   margin-inline: auto;
   max-width: 40rem;
   border-top: 2px solid var(--ink);
+  /* one column for the numbers, one for the arrows, and the same middle for
+     every row: the four numbers sit on one line and the four arrows on
+     another, whatever the width of the word beside them */
+  --col-n: 2.2rem;
+  --col-mid: 19rem;
+  --col-arr: 2.2rem;
 }
 .entry {
   position: relative;
   display: grid;
-  grid-template-columns: 2.2rem auto 2.2rem;
+  grid-template-columns: var(--col-n) minmax(0, var(--col-mid)) var(--col-arr);
   grid-template-areas: "n t arr" "n s arr";
   align-items: center;
   justify-content: center;
@@ -1285,7 +1291,7 @@ body[data-lang="en"] .entry:focus-visible .arr { transform: translateX(0.35rem);
 @media (max-width: 640px) {
   .welcome-mark { width: min(62vw, 15rem); }
   .welcome-lede { font-size: var(--step-0); }
-  .entry { grid-template-columns: 1.7rem auto 1.7rem; }
+  .entries { --col-n: 1.7rem; --col-mid: 14.5rem; --col-arr: 1.7rem; }
   .entry .s { font-size: 0.8rem; }
 }
 @media print { .entries { display: none; } }
