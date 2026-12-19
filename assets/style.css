@@ -1288,6 +1288,14 @@ body.has-bg .wall figure { background-color: var(--paper); }
   transition: color 160ms ease, border-color 160ms ease; }
 .behance-btn:hover { color: var(--accent); border-color: var(--accent); }
 .behance-btn .arr { font-size: 0.95em; line-height: 1; }
+/* the CV as a file: the same small pill as the project's gallery button */
+.cv-pdf { display: inline-flex; align-items: center; gap: 0.45rem; margin-block-start: 1.1rem;
+  padding: 0.45rem 0.9rem; border: 1px solid var(--rule); border-radius: 999px;
+  font-size: var(--step--1); color: var(--ink-2); text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease; }
+.cv-pdf:hover { color: var(--accent); border-color: var(--accent); }
+.cv-pdf .arr { font-size: 0.95em; line-height: 1; }
+@media print { .cv-pdf { display: none; } }
 .proj-idea img { width: 100%; height: auto; display: block; }
 .boards-stack { display: grid; gap: clamp(1rem, 2.4vw, 1.8rem);
   margin-block: clamp(1.2rem, 2.6vw, 2rem) 0; }
