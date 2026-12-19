@@ -141,43 +141,39 @@
       "kind": "pairs",
       "items": [
         {
-          "k": "Autodesk Revit",
-          "v": "التصميم والنمذجة المعمارية"
-        },
-        {
-          "k": "Autodesk 3ds Max",
-          "v": "النمذجة ثلاثية الأبعاد"
-        },
-        {
-          "k": "Lumion",
-          "v": "الإظهار المعماري"
-        },
-        {
-          "k": "Adobe Photoshop",
-          "v": "التصميم والمعالجة البصرية"
-        },
-        {
-          "k": "التصميم المعماري",
+          "k": "أوتوديسك ريفيت (Autodesk Revit)",
           "v": ""
         },
         {
-          "k": "التصميم الداخلي",
+          "k": "أوتوديسك ثري دي ماكس (Autodesk 3ds Max)",
           "v": ""
         },
         {
-          "k": "النمذجة ثلاثية الأبعاد",
+          "k": "كورونا ريندر (Corona Renderer)",
           "v": ""
         },
         {
-          "k": "الإخراج المعماري",
+          "k": "في راي (V-Ray)",
           "v": ""
         },
         {
-          "k": "التصميم الجرافيكي",
+          "k": "لوميـون (Lumion)",
           "v": ""
         },
         {
-          "k": "إعداد العروض البصرية",
+          "k": "أدوبي فوتوشوب (Adobe Photoshop)",
+          "v": ""
+        },
+        {
+          "k": "أدوبي إليستريتور (Adobe Illustrator)",
+          "v": ""
+        },
+        {
+          "k": "أوتوديسك أوتوكاد (Autodesk AutoCAD)",
+          "v": ""
+        },
+        {
+          "k": "نانو بانانا (Nano Banana AI)",
           "v": ""
         }
       ]
@@ -769,42 +765,38 @@
         "items": [
           {
             "k": "Autodesk Revit",
-            "v": "architectural design and modelling"
+            "v": ""
           },
           {
             "k": "Autodesk 3ds Max",
-            "v": "3D modelling"
+            "v": ""
+          },
+          {
+            "k": "Corona Renderer",
+            "v": ""
+          },
+          {
+            "k": "V-Ray",
+            "v": ""
           },
           {
             "k": "Lumion",
-            "v": "architectural visualisation"
+            "v": ""
           },
           {
             "k": "Adobe Photoshop",
-            "v": "design and image processing"
-          },
-          {
-            "k": "Architectural Design",
             "v": ""
           },
           {
-            "k": "Interior Design",
+            "k": "Adobe Illustrator",
             "v": ""
           },
           {
-            "k": "3D Modeling",
+            "k": "Autodesk AutoCAD",
             "v": ""
           },
           {
-            "k": "Architectural Rendering",
-            "v": ""
-          },
-          {
-            "k": "Graphic Design",
-            "v": ""
-          },
-          {
-            "k": "Visual Presentation",
+            "k": "Nano Banana AI",
             "v": ""
           }
         ]
