@@ -1091,7 +1091,7 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   flex: 1 1 auto;
   display: flex;
   align-items: center;
-  padding-block: clamp(1.4rem, 4vh, 2.6rem) clamp(1.8rem, 5vh, 3rem);
+  padding-block: clamp(0.5rem, 1.4vh, 1.1rem) clamp(1.4rem, 4vh, 2.6rem);
 }
 .welcome-inner {
   width: 100%;
@@ -1113,20 +1113,20 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   mask: url('signature.svg') no-repeat center / contain;
 }
 
-.welcome-role {
-  margin-block-start: clamp(0.9rem, 2.6vw, 1.35rem);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--step-1);
-  color: var(--ink-2);
-}
 .welcome-greeting {
-  margin-block-start: 0.25rem;
+  margin-block-start: clamp(0.9rem, 2.6vw, 1.35rem);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.45rem, 1rem + 1.6vw, 2.05rem);
   line-height: 1.45;
   color: var(--ink);
+}
+.welcome-role {
+  margin-block-start: 0.2rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-1);
+  color: var(--ink-2);
 }
 .welcome-lede {
   margin-block-start: 0.7rem;
@@ -1225,7 +1225,7 @@ body[data-lang="en"] .entry:focus-visible .arr { transform: translateX(0.35rem);
   .welcome-mark { width: clamp(8.5rem, 20vw, 12.5rem); }
   .welcome-lede { max-width: 44ch; font-size: var(--step-0); line-height: 1.75; }
   .entry { padding-block: 0.85rem; }
-  .welcome-main { padding-block: 1rem 1.4rem; }
+  .welcome-main { padding-block: 0.4rem 1rem; }
   .entries { margin-block-start: 1.3rem; }
 }
 
