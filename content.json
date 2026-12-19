@@ -939,5 +939,10 @@
         "url": "mailto:ahmedredazark@gmail.com"
       }
     ]
-  }
+  },
+  "hidden": [
+    "project-3",
+    "project-4",
+    "project-5"
+  ]
 }
