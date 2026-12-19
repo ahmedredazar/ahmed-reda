@@ -1276,9 +1276,10 @@ body[data-lang="en"] .entry:focus-visible .arr { transform: translateX(0.35rem);
   .welcome-mark { width: clamp(8.5rem, 20vw, 12.5rem); }
   .welcome-name { font-size: var(--step-2); }
   .welcome-lede { max-width: 44ch; font-size: var(--step-0); line-height: 1.75; }
-  .entry { padding-block: 0.85rem; }
-  .welcome-main { padding-block: 0.4rem 1rem; }
-  .entries { margin-block-start: 1.3rem; }
+  .entry { padding-block: 0.66rem; }
+  .welcome-main { padding-block: 0.2rem 0.7rem; }
+  .entries { margin-block-start: 1.05rem; }
+  .welcome-mark { width: clamp(7.5rem, 17vw, 10.5rem); }
 }
 
 @media (max-width: 640px) {
