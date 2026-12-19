@@ -204,28 +204,28 @@
       "kind": "items",
       "items": [
         {
-          "name": "3ds Max Corona & V-Ray"
+          "name": "3ds Max, Corona Renderer & V-Ray – ثري دي ماكس، كورونا وفيري للإظهار المعماري"
         },
         {
-          "name": "Revit Family"
+          "name": "Revit Family Creation – إنشاء وتطوير العائلات في ريفيت"
         },
         {
-          "name": "BIM Architect"
+          "name": "BIM Architecture – نمذجة معلومات البناء في الهندسة المعمارية"
         },
         {
-          "name": "Master Photoshop"
+          "name": "Advanced Photoshop – الفوتوشوب المتقدم"
         },
         {
-          "name": "تصميم داخلي وخارجي"
+          "name": "Interior & Exterior Design – التصميم الداخلي والخارجي"
         },
         {
-          "name": "لاند سكيب (Landscape)"
+          "name": "Landscape Design – تصميم وتنسيق المواقع واللاندسكيب"
         },
         {
-          "name": "الستريتور (Illustrator)"
+          "name": "Adobe Illustrator – التصميم باستخدام أدوبي إليستريتور"
         },
         {
-          "name": "AI / Nano Banana"
+          "name": "AI Tools & Nano Banana – أدوات الذكاء الاصطناعي وتطبيقاتها في التصميم والتصور المعماري"
         }
       ]
     }
@@ -831,28 +831,28 @@
         "kind": "items",
         "items": [
           {
-            "name": "3ds Max Corona & V-Ray"
+            "name": "3ds Max, Corona Renderer & V-Ray"
           },
           {
-            "name": "Revit Family"
+            "name": "Revit Family Creation"
           },
           {
-            "name": "BIM Architect"
+            "name": "BIM Architecture"
           },
           {
-            "name": "Master Photoshop"
+            "name": "Advanced Photoshop"
           },
           {
-            "name": "Interior & Exterior design"
+            "name": "Interior & Exterior Design"
           },
           {
-            "name": "Landscape"
+            "name": "Landscape Design"
           },
           {
-            "name": "Illustrator"
+            "name": "Adobe Illustrator"
           },
           {
-            "name": "AI / Nano Banana"
+            "name": "AI Tools & Nano Banana"
           }
         ]
       }
