@@ -134,6 +134,34 @@
       "id": "contact",
       "title": "تواصل",
       "kind": "contact"
+    },
+    {
+      "id": "courses",
+      "title": "الدورات",
+      "kind": "items",
+      "items": [
+        {
+          "name": "3ds Max Corona & V-Ray"
+        },
+        {
+          "name": "Revit Family"
+        },
+        {
+          "name": "BIM Architect"
+        },
+        {
+          "name": "Master Photoshop"
+        },
+        {
+          "name": "تصميم داخلي وخارجي"
+        },
+        {
+          "name": "لاند سكيب (Landscape)"
+        },
+        {
+          "name": "الستريتور (Illustrator)"
+        }
+      ]
     }
   ],
   "projects": [
@@ -645,6 +673,34 @@
         "id": "contact",
         "title": "Contact",
         "kind": "contact"
+      },
+      {
+        "id": "courses",
+        "title": "Courses",
+        "kind": "items",
+        "items": [
+          {
+            "name": "3ds Max Corona & V-Ray"
+          },
+          {
+            "name": "Revit Family"
+          },
+          {
+            "name": "BIM Architect"
+          },
+          {
+            "name": "Master Photoshop"
+          },
+          {
+            "name": "Interior & Exterior design"
+          },
+          {
+            "name": "Landscape"
+          },
+          {
+            "name": "Illustrator"
+          }
+        ]
       }
     ],
     "projects": [
