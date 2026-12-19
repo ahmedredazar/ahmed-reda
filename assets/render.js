@@ -9,26 +9,26 @@
   var LANG = (document.body.getAttribute('data-lang') === 'en') ? 'en' : 'ar';
   var EN = LANG === 'en';
   var T = EN ? {
-    works: 'Work', allLinks: 'All accounts →', workFor: 'For work and enquiries',
+    works: 'Portfolio', allLinks: 'All accounts →', workFor: 'For work and enquiries',
     downloadCv: 'Download CV (PDF)',
     open: 'Open →',
     imageSlot: 'Image — awaiting file', projectImage: 'Project image — awaiting file',
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
     drawing: 'Drawing — awaiting file', portrait: 'Your portrait — awaiting file',
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
-    backAll: '← All work', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
-    contactTitle: 'Contact', projectsTitle: 'Work',
+    backAll: '← Portfolio', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
+    contactTitle: 'Contact', projectsTitle: 'Portfolio',
     behance: 'Full project on Behance'
   } : {
-    works: 'الأعمال', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
+    works: 'Portfolio', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
     downloadCv: 'تحميل السيرة PDF',
     open: 'افتح ←',
     imageSlot: 'صورة — بانتظار الملف', projectImage: 'صورة المشروع — بانتظار الملف',
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
     drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
-    backAll: '→ كل الأعمال', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
-    contactTitle: 'تواصل', projectsTitle: 'الأعمال',
+    backAll: '→ Portfolio', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
+    contactTitle: 'تواصل', projectsTitle: 'Portfolio',
     behance: 'المشروع كامل على Behance'
   };
   /* every internal link keeps the reader in the language they are reading */
@@ -272,7 +272,7 @@
     lead.appendChild(el('span', 't', T.works));
     lead.appendChild(el('span', 'c num', pad(wallProjects(data).length)));
     a.appendChild(lead);
-    a.appendChild(el('span', 'go', 'صفحة الأعمال ←'));
+    a.appendChild(el('span', 'go', 'Portfolio ←'));
     return a;
   }
 
