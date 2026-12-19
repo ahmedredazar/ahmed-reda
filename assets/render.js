@@ -776,7 +776,8 @@
     row.appendChild(meta);
     /* one button per link, in the same shape, each with its own line under it */
     var links = (p.links || []).filter(function (l) { return l && V(l.url); });
-    if (!links.length && V(p.behance)) links = [{ title: T.behance, url: p.behance }];
+    /* the project's name already opens Behance, so a link to it is not
+       repeated as a button: buttons are only the ones he adds himself */
     if (links.length) {
       var lk = el('div', 'proj-links');
       links.forEach(function (l) {
