@@ -1090,8 +1090,8 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
 .welcome-main {
   flex: 1 1 auto;
   display: flex;
-  align-items: center;
-  padding-block: clamp(0.5rem, 1.4vh, 1.1rem) clamp(1.4rem, 4vh, 2.6rem);
+  align-items: flex-start;
+  padding-block: clamp(1rem, 3vh, 2rem) clamp(2rem, 6vh, 4rem);
 }
 .welcome-inner {
   width: 100%;
