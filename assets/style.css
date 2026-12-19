@@ -1342,6 +1342,9 @@ body.has-bg .wall figure { background-color: var(--paper); }
 /* the copyright line: a touch larger than the legal type it sits in, still a
    quiet line at the foot of the page */
 footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
+/* the line reads «© Ahmed Reda» in every language: on the Arabic pages the
+   neutral © would otherwise jump to the far side of the Latin name */
+footer .legal .copy { display: inline-block; direction: ltr; unicode-bidi: isolate; }
 
 /* a brand mark kept as a silhouette: painted with the button's ink, so it
    follows the same colour as every other mark and the accent on hover */
