@@ -225,12 +225,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .sheet-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 1.25rem;
   padding-block: 1.15rem 0.7rem;
   border-bottom: 1.5px solid var(--ink);
+  /* The header never mirrors. Switching language changes the words, not the
+     furniture: the signature keeps one side and the nav keeps its order and
+     its gaps in Arabic and English alike. Only the page below the rule turns. */
+  direction: ltr;
 }
+.sheet-head .where { text-align: left; }
+.sheet-head nav { direction: ltr; }
 
 .sheet-head .who .ar {
   font-family: var(--font-display);
