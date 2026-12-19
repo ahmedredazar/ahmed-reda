@@ -1201,6 +1201,20 @@ html[data-theme="dark"] .theme-btn .ico-sun { display: block; }
 }
 
 /* ==========================================================================
+   Latin runs on the Arabic pages
+   The Arabic face carries Latin glyphs of its own, so Latin text inside the
+   Arabic page used to read in an Arabic font. Every face here declares a
+   unicode-range, so listing the English page's face first takes only the
+   Latin characters (Revit, V-Ray, 3ds Max, B+, the numerals) and leaves the
+   Arabic to the Arabic face. Size and weight are untouched.
+   ========================================================================== */
+
+body[data-lang="ar"] {
+  --font-body: 'Playfair Display', 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-display: 'Playfair Display', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+/* ==========================================================================
    English — the same design read left to right
    The layout already uses logical properties, so direction flips on its own.
    What changes here is the type: Latin set for reading, tighter tracking,
