@@ -1114,11 +1114,18 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
 }
 
 .welcome-role {
-  margin-block-start: clamp(1rem, 3vw, 1.6rem);
+  margin-block-start: clamp(0.9rem, 2.6vw, 1.35rem);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.4rem, 1rem + 1.5vw, 2rem);
-  line-height: 1.4;
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+.welcome-greeting {
+  margin-block-start: 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 1rem + 1.6vw, 2.05rem);
+  line-height: 1.45;
   color: var(--ink);
 }
 .welcome-lede {
@@ -1195,12 +1202,13 @@ body[data-lang="en"] .entry:focus-visible .arr { transform: translateX(0.35rem);
 
 /* one entrance, then stillness: nothing loops, nothing moves again */
 @media (prefers-reduced-motion: no-preference) {
-  .welcome-mark, .welcome-role, .welcome-lede, .welcome-note, .entry {
+  .welcome-mark, .welcome-role, .welcome-greeting, .welcome-lede, .welcome-note, .entry {
     opacity: 0;
     animation: wayin 0.62s cubic-bezier(0.22, 0.7, 0.25, 1) forwards;
   }
   .welcome-role { animation-delay: 0.1s; }
-  .welcome-lede { animation-delay: 0.18s; }
+  .welcome-greeting { animation-delay: 0.14s; }
+  .welcome-lede { animation-delay: 0.2s; }
   .welcome-note { animation-delay: 0.26s; }
   .entry:nth-child(1) { animation-delay: 0.34s; }
   .entry:nth-child(2) { animation-delay: 0.42s; }
