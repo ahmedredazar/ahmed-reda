@@ -204,7 +204,7 @@
     a.href = page('work.html');
     var lead = el('span', 'lead');
     lead.appendChild(el('span', 't', T.works));
-    lead.appendChild(el('span', 'c num', pad(data.projects.length)));
+    lead.appendChild(el('span', 'c num', pad(wallProjects(data).length)));
     a.appendChild(lead);
     a.appendChild(el('span', 'go', 'صفحة الأعمال ←'));
     return a;
@@ -301,7 +301,7 @@
     var tw = el('a', 'to-works');
     tw.href = page('work.html');
     tw.appendChild(el('span', 't', T.works));
-    tw.appendChild(el('span', 'num', pad(data.projects.length) + ' — ' + T.open));
+    tw.appendChild(el('span', 'num', pad(wallProjects(data).length) + ' — ' + T.open));
     right.appendChild(tw);
     inner.appendChild(right);
 
@@ -311,16 +311,24 @@
 
   /* ---- the wall ----------------------------------------------------------- */
 
+  /* the wall shows work, not slots: a project with no image waits off the wall */
+  function wallProjects(data) {
+    var hidden = data.hidden || [];
+    return (data.projects || []).filter(function (p) {
+      return !!V(p.hero) && hidden.indexOf(p.slug) < 0;
+    });
+  }
+
   function renderWall(data, app) {
     var intro = el('div', 'wall-intro');
     intro.appendChild(el('h1', null, T.projectsTitle));
-    intro.appendChild(el('span', 'count num', pad(data.projects.length)));
+    intro.appendChild(el('span', 'count num', pad(wallProjects(data).length)));
     app.appendChild(intro);
     app.classList.add('wall-page');
 
     var wall = el('div', 'wall');
     wall.id = 'wall';
-    data.projects.forEach(function (p, i) {
+    wallProjects(data).forEach(function (p, i) {
       var a = el('a', 'plate');
       a.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
       /* the wall carries the image alone; the name belongs to the project page */
@@ -588,6 +596,7 @@
         if (!db || !db.site) return file;
         /* a project that only exists in the repo file still reaches the wall:
            the database stays the source of truth for everything it holds */
+        if (file && file.hidden) db.hidden = file.hidden;
         if (file && file.projects && file.projects.length) {
           var have = {};
           db.projects.forEach(function (p) { have[p.slug] = 1; });
