@@ -26,10 +26,62 @@
     {
       "id": "experience",
       "title": "الخبرة ونقاط القوة",
-      "kind": "text",
-      "body": [
-        "عملتُ في مواقع التنفيذ مع مكاتب مختلفة، وأتعامل مع إدارة الموقع وأعمال التشطيبات.",
-        "أحرص على التعلّم المستمر وتطوير نفسي، وأستمتع بالعمل المعقد."
+      "kind": "items",
+      "items": [
+        {
+          "name": "مشروعات التصميم المعماري – مشروعات أكاديمية وشخصية"
+        },
+        {
+          "name": "تدريب عملي – شركة المقاولون العرب"
+        },
+        {
+          "name": "تطوير الأفكار والمفاهيم التصميمية المعمارية"
+        },
+        {
+          "name": "إعداد الرسومات والمخططات المعمارية"
+        },
+        {
+          "name": "النمذجة والتصور المعماري ثلاثي الأبعاد"
+        },
+        {
+          "name": "إعداد وتنسيق العروض التقديمية للمشروعات المعمارية"
+        },
+        {
+          "name": "التفكير الإبداعي"
+        },
+        {
+          "name": "حل المشكلات"
+        },
+        {
+          "name": "الاهتمام بالتفاصيل"
+        },
+        {
+          "name": "إدارة الوقت"
+        },
+        {
+          "name": "العمل الجماعي والتعاون"
+        },
+        {
+          "name": "القدرة على التكيف"
+        },
+        {
+          "name": "سرعة التعلم"
+        },
+        {
+          "name": "التفكير التحليلي"
+        },
+        {
+          "name": "مهارات التواصل"
+        },
+        {
+          "name": "الابتكار"
+        },
+        {
+          "name": "مهارات التنظيم"
+        },
+        {
+          "name": "الدقة التقنية"
+        }
       ]
     },
     {
@@ -89,36 +141,44 @@
       "kind": "pairs",
       "items": [
         {
-          "k": "Revit",
-          "v": "نمذجة ولوحات"
+          "k": "Autodesk Revit",
+          "v": "التصميم والنمذجة المعمارية"
         },
         {
-          "k": "3ds Max + V-Ray 7",
-          "v": "موديل وإضاءة وإخراج"
+          "k": "Autodesk 3ds Max",
+          "v": "النمذجة ثلاثية الأبعاد"
         },
         {
-          "k": "إخراج مدعوم بالذكاء الاصطناعي",
-          "v": "تحسين اللون والإضاءة"
+          "k": "Lumion",
+          "v": "الإظهار المعماري"
         },
         {
-          "k": {
-            "v": "AutoCAD",
-            "ph": true
-          },
-          "v": {
-            "v": "مساقط وقطاعات",
-            "ph": true
-          }
+          "k": "Adobe Photoshop",
+          "v": "التصميم والمعالجة البصرية"
         },
         {
-          "k": {
-            "v": "Photoshop",
-            "ph": true
-          },
-          "v": {
-            "v": "معالجة الصور",
-            "ph": true
-          }
+          "k": "التصميم المعماري",
+          "v": ""
+        },
+        {
+          "k": "التصميم الداخلي",
+          "v": ""
+        },
+        {
+          "k": "النمذجة ثلاثية الأبعاد",
+          "v": ""
+        },
+        {
+          "k": "الإخراج المعماري",
+          "v": ""
+        },
+        {
+          "k": "التصميم الجرافيكي",
+          "v": ""
+        },
+        {
+          "k": "إعداد العروض البصرية",
+          "v": ""
         }
       ]
     },
@@ -599,10 +659,62 @@
       {
         "id": "experience",
         "title": "Experience & strengths",
-        "kind": "text",
-        "body": [
-          "I have worked on site with several different offices, and I am comfortable with site management and finishes.",
-          "I am committed to continuous learning and self-development, and I enjoy complex work."
+        "kind": "items",
+        "items": [
+          {
+            "name": "Architectural Design Projects – Academic & Personal Projects"
+          },
+          {
+            "name": "Practical Training – The Arab Contractors"
+          },
+          {
+            "name": "Architectural Concept Development"
+          },
+          {
+            "name": "Architectural Drawings & Layouts"
+          },
+          {
+            "name": "3D Modeling & Visualization"
+          },
+          {
+            "name": "Design Presentations"
+          },
+          {
+            "name": "Creative Thinking"
+          },
+          {
+            "name": "Problem Solving"
+          },
+          {
+            "name": "Attention to Detail"
+          },
+          {
+            "name": "Time Management"
+          },
+          {
+            "name": "Teamwork & Collaboration"
+          },
+          {
+            "name": "Adaptability"
+          },
+          {
+            "name": "Fast Learning"
+          },
+          {
+            "name": "Analytical Thinking"
+          },
+          {
+            "name": "Communication Skills"
+          },
+          {
+            "name": "Innovation"
+          },
+          {
+            "name": "Organization Skills"
+          },
+          {
+            "name": "Technical Precision"
+          }
         ]
       },
       {
@@ -656,24 +768,44 @@
         "kind": "pairs",
         "items": [
           {
-            "k": "Revit",
-            "v": "Modelling and sheets"
+            "k": "Autodesk Revit",
+            "v": "architectural design and modelling"
           },
           {
-            "k": "3ds Max + V-Ray 7",
-            "v": "Model, light, render"
+            "k": "Autodesk 3ds Max",
+            "v": "3D modelling"
           },
           {
-            "k": "AI-assisted rendering",
-            "v": "Colour and light refinement"
+            "k": "Lumion",
+            "v": "architectural visualisation"
           },
           {
-            "k": "AutoCAD",
-            "v": "Plans and sections"
+            "k": "Adobe Photoshop",
+            "v": "design and image processing"
           },
           {
-            "k": "Photoshop",
-            "v": "Image finishing"
+            "k": "Architectural Design",
+            "v": ""
+          },
+          {
+            "k": "Interior Design",
+            "v": ""
+          },
+          {
+            "k": "3D Modeling",
+            "v": ""
+          },
+          {
+            "k": "Architectural Rendering",
+            "v": ""
+          },
+          {
+            "k": "Graphic Design",
+            "v": ""
+          },
+          {
+            "k": "Visual Presentation",
+            "v": ""
           }
         ]
       },
