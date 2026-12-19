@@ -1275,6 +1275,15 @@ body[data-lang="en"] .lockup .lt { display: none; }
 /* the headline in the serif, the line under it in the same family's italic */
 body[data-lang="en"] .identity .name { font-weight: 600; }
 
+/* The Arabic name carries the page, so it is set a step larger than the
+   shared default: at the old size it read as a caption beside the English
+   serif headline instead of the headline itself. Same face, weight, ink and
+   alignment — only the size moves, and the column still holds it on one line
+   from 390px up. */
+body[data-lang="ar"][data-view="cv"][data-direction="a"] .cv-hero .identity .name {
+  font-size: clamp(2.35rem, 1.15rem + 3.9vw, 4rem);
+}
+
 /* Size the English CV name to the width of its own column. */
 body[data-lang="en"][data-view="cv"][data-direction="a"] .cv-hero > :first-child {
   container-type: inline-size;
