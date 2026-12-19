@@ -995,6 +995,34 @@
         "url": "https://wa.me/201148200023"
       },
       {
+        "id": "whatsapp2",
+        "name": "WhatsApp 2",
+        "handle": "01125500140",
+        "icon": "whatsapp",
+        "url": "https://wa.me/201125500140"
+      },
+      {
+        "id": "call",
+        "name": "Call",
+        "handle": "01125500140",
+        "icon": "phone",
+        "url": "tel:+201125500140"
+      },
+      {
+        "id": "call2",
+        "name": "Call 2",
+        "handle": "01148200023",
+        "icon": "phone",
+        "url": "tel:+201148200023"
+      },
+      {
+        "id": "facebook",
+        "name": "Facebook",
+        "handle": "ahmedredazar",
+        "icon": "facebook",
+        "url": "https://www.facebook.com/ahmedredazar/"
+      },
+      {
         "id": "telegram",
         "name": "Telegram",
         "handle": "@ahmedredazar",
