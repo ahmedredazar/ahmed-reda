@@ -342,9 +342,9 @@
   var _email = '';
   function data_site_email() { return _email; }
 
-  /* the address stays readable and still works as a mail link; the labelled
-     button beside it opens a Gmail compose window with the address filled in,
-     because a visitor with no desktop mail client gets nothing from mailto. */
+  /* the address is the button: it reads as the email address and opens a
+     Gmail compose window with it filled in, because a visitor with no desktop
+     mail client gets nothing from a mailto link. */
   function gmailHref(mail) {
     return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(V(mail));
   }
@@ -353,14 +353,12 @@
     var wrap = el('div', 'email-line');
     var addr = el('p', 'addr');
     var m = el('a', null, V(mail));
-    m.href = 'mailto:' + V(mail);
+    m.href = gmailHref(mail);
+    m.target = '_blank';
+    m.rel = 'noopener noreferrer';
+    m.title = T.gmail;
     addr.appendChild(m);
     wrap.appendChild(addr);
-    var go = el('a', 'gmail-go', T.gmail);
-    go.href = gmailHref(mail);
-    go.target = '_blank';
-    go.rel = 'noopener noreferrer';
-    wrap.appendChild(go);
     return wrap;
   }
 
