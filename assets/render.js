@@ -40,10 +40,12 @@
     a.href = page('links.html');
     return a;
   }
+  /* the copyright line carries the English name on every page, Arabic ones
+     included — it is the one line that reads the same everywhere */
   function copyright(site) {
     var d = el('div', 'copy');
     d.appendChild(el('span', null, '\u00a9 2026 '));
-    d.appendChild(nameLink(EN ? site.name_en : site.name_ar));
+    d.appendChild(nameLink(V(site.name_en)));
     return d;
   }
   var V = function (x) { return x && typeof x === 'object' && 'v' in x ? x.v : (x == null ? '' : x); };
@@ -298,11 +300,6 @@
     f.appendChild(signatureBlock());
     var legal = el('div', 'legal');
     legal.appendChild(copyright(site));
-    if (!EN) {
-      var ln = el('div', 'latin');
-      ln.appendChild(el('span', null, V(site.name_en)));
-      legal.appendChild(ln);
-    }
     f.appendChild(legal);
     return f;
   }
@@ -406,11 +403,6 @@
     var foot = el('footer', 'wall-foot');
     foot.appendChild(copyright(data.site));
     foot.appendChild(signatureBlock());
-    if (!EN) {
-      var lf = el('span', 'latin');
-      lf.appendChild(el('span', null, V(data.site.name_en)));
-      foot.appendChild(lf);
-    }
     app.appendChild(foot);
   }
 
@@ -451,11 +443,6 @@
     var foot = el('footer', 'wall-foot links-foot');
     foot.appendChild(copyright(data.site));
     foot.appendChild(signatureBlock());
-    if (!EN) {
-      var lf = el('span', 'latin');
-      lf.appendChild(el('span', null, V(data.site.name_en)));
-      foot.appendChild(lf);
-    }
     app.appendChild(foot);
   }
 
