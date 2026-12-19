@@ -1085,7 +1085,7 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   flex: 1 1 auto;
   display: flex;
   align-items: center;
-  padding-block: clamp(1.6rem, 5vh, 3.4rem) clamp(2.4rem, 7vh, 4.5rem);
+  padding-block: clamp(1.4rem, 4vh, 2.6rem) clamp(1.8rem, 5vh, 3rem);
 }
 .welcome-inner { width: 100%; }
 
@@ -1093,7 +1093,7 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
 
 .welcome-mark {
   display: block;
-  width: clamp(11rem, 44vw, 26rem);
+  width: clamp(10rem, 27vw, 15.5rem);
   aspect-ratio: 1074 / 467;
   background: currentColor;
   color: var(--accent);
@@ -1110,7 +1110,7 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
 }
 .welcome-lede {
   margin-block-start: 0.7rem;
-  max-width: 44ch;
+  max-width: 54ch;
   font-size: var(--step-1);
   line-height: 1.85;
   color: var(--ink-2);
@@ -1123,7 +1123,7 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
 
 /* the three ways in: a ruled table of contents, not a row of buttons */
 .entries {
-  margin-block-start: clamp(2.4rem, 7vw, 4.2rem);
+  margin-block-start: clamp(1.6rem, 4vw, 2.6rem);
   border-top: 2px solid var(--ink);
 }
 .entry {
@@ -1133,7 +1133,7 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   grid-template-areas: "n t arr" "n s arr";
   align-items: center;
   column-gap: clamp(0.7rem, 2vw, 1.4rem);
-  padding: clamp(1rem, 3.2vw, 1.9rem) 0.9rem;
+  padding: clamp(0.9rem, 2.4vw, 1.35rem) 0.9rem;
   margin-inline: -0.9rem;
   border-bottom: 1px solid var(--rule);
   transition: background-color 0.22s ease;
@@ -1150,7 +1150,7 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   grid-area: t;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
+  font-size: clamp(1.6rem, 1rem + 2.2vw, 2.45rem);
   line-height: 1.15;
   color: var(--ink);
   transition: color 0.22s ease, transform 0.28s ease;
