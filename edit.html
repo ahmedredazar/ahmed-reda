@@ -11,7 +11,7 @@
    visitor never sees the copy in this file first */
 try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.data&&b.data.site){window.__sbSite=b.data.site;}else{document.documentElement.className+=" sb-pending";}}catch(e){document.documentElement.className+=" sb-pending";}</script>
 <link rel="preconnect" href="https://bbvfqbecfpmhcjbazjar.supabase.co" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=dbe73823">
+<link rel="stylesheet" href="assets/style.css?v=e98ed69d">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -859,17 +859,13 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   }
 
   /* ---- the cover ---------------------------------------------------------
-     The Arabic landing page is four steps in his words: greeting, name, role,
-     then the sentence. The English one is a single word: Welcome. Each one is
-     its own field so he edits the steps, not a paragraph, and the preview under
-     them uses the cover's own classes: this page shows the same shape the page
-     shows. A line he has never touched opens on the copy already on the site. */
+     Both landing pages say one word now: أهلاً in Arabic, Welcome in English.
+     Each language has its own field so he writes the word himself, and the
+     preview under them uses the cover's own classes: this page shows the same
+     shape the page shows. A field he has never touched opens on that word. */
   var COVER_FIELDS = [
-    ['cover_greeting_ar', 'التحية — السطر الأول', {}],
-    ['cover_name_ar', 'الاسم — السطر الثاني', {}],
-    ['cover_role_ar', 'المسمى — السطر الثالث', {}],
-    ['cover_lede_ar', 'الجملة — تحتها', { multiline: true }],
-    /* the English cover says one word now, so it has one field */
+    /* both covers say one word now, so each has one field */
+    ['cover_welcome_ar', 'كلمة الترحيب بالعربي', { placeholder: 'أهلاً' }],
     ['cover_welcome_en', 'كلمة الترحيب بالإنجليزي', { dir: 'ltr', placeholder: 'Welcome' }],
 
     /* the four numbered rows under them: title, the line under it, and where
@@ -902,10 +898,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   ];
 
   var COVER_OPENING = {
-    cover_greeting_ar: 'مرحبا',
-    cover_name_ar: 'أنا أحمد رضا',
-    cover_role_ar: 'مهندس معماري',
-    cover_lede_ar: 'أحوّل الأفكار المعمارية إلى مساحات مميزة من خلال التصميم والنمذجة والإظهار ثلاثي الأبعاد.',
+    cover_welcome_ar: 'أهلاً',
     cover_welcome_en: 'Welcome',
     cover_e1_t: 'السيرة',
     cover_e1_s: 'السيرة الذاتية، الخبرة، والشهادات',
@@ -955,7 +948,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     var box = document.getElementById('cover-preview');
     if (!box || !state || !state.site) return;
     box.innerHTML = '';
-    box.appendChild(coverColumn('عربي', 'ar', ['cover_greeting_ar', 'cover_name_ar', 'cover_role_ar', 'cover_lede_ar']));
+    box.appendChild(coverColumn('عربي', 'ar', ['cover_welcome_ar']));
     box.appendChild(coverColumn('إنجليزي', 'en', ['cover_welcome_en']));
   }
 
@@ -968,7 +961,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       var raw = state.site[key];
       var text = getV(raw).trim();
       /* the English cover's one word is set in the class the page sets it in */
-      var p = el('p', key === 'cover_welcome_en' ? 'welcome-word' : COVER_STEPS[i], text || '…');
+      var p = el('p', /^cover_welcome_/.test(key) ? 'welcome-word' : COVER_STEPS[i], text || '…');
       if (!text || isPh(raw)) p.classList.add('is-ph');
       inner.appendChild(p);
     });

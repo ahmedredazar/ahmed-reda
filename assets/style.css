@@ -1206,7 +1206,9 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2rem, 1.1rem + 2.8vw, 3.1rem);
-  line-height: 1.2;
+  /* room under the word for the Arabic tanween, so the line never sits on the
+     rule below it */
+  line-height: 1.4;
   color: var(--ink);
 }
 .welcome-lede {
