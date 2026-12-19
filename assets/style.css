@@ -1281,7 +1281,10 @@ body[data-lang="en"] .identity .name { font-weight: 600; }
    alignment — only the size moves, and the column still holds it on one line
    from 390px up. */
 body[data-lang="ar"][data-view="cv"][data-direction="a"] .cv-hero .identity .name {
-  font-size: clamp(2.35rem, 1.15rem + 3.9vw, 4rem);
+  font-family: 'Amiri', var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.1rem, 1.2rem + 5.2vw, 5.35rem);
+  line-height: 1.18;
 }
 
 /* Size the English CV name to the width of its own column. */
