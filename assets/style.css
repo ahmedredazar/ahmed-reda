@@ -990,6 +990,18 @@ html[data-theme="dark"] {
 /* the hand is ink, so in the dark it turns to the same warm white */
 html[data-theme="dark"] .foot-sign .signature { filter: invert(1) brightness(1.06) sepia(0.16); }
 
+/* form fields on the publishing page keep their edge in the dark */
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] input[type="password"],
+html[data-theme="dark"] input[type="number"],
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
 /* the switch sits with the language switch and borrows its box */
 .theme-btn {
   display: inline-flex;
