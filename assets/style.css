@@ -1116,6 +1116,10 @@ html[data-theme="dark"] .theme-btn .ico-sun { display: block; }
 @media (max-width: 640px) { .sheet-head nav .theme-btn { height: 1.75rem; width: 2.1rem; } }
 @media print { .theme-btn { display: none; } }
 
+/* until the saved copy is on the page, the cover's words stay unpainted rather
+   than showing the ones written in the file */
+html.sb-pending [data-cover] { visibility: hidden; }
+
 /* ==========================================================================
    The way in — the cover page, before the CV
    The signature is the mark of the page and takes the room of a title; two

@@ -28,8 +28,11 @@
 <link rel="alternate" hreflang="ar" href="index.html">
 <link rel="alternate" hreflang="en" href="index-en.html">
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>/* the words he last published, put on the page before it paints: a returning
+   visitor never sees the copy in this file first */
+try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.data&&b.data.site){window.__sbSite=b.data.site;}else{document.documentElement.className+=" sb-pending";}}catch(e){document.documentElement.className+=" sb-pending";}</script>
 <link rel="preconnect" href="https://bbvfqbecfpmhcjbazjar.supabase.co" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=9695406a">
+<link rel="stylesheet" href="assets/style.css?v=4e9103e9">
 </head>
 <body data-lang="ar" class="theme-a" data-view="welcome" data-direction="a">
 <header class="sheet-head wrap">
@@ -81,7 +84,14 @@
 </main>
 
 <script src="assets/db.js?v=b682a10f" defer></script>
-<script src="assets/cover.js?v=a7a95044" defer></script>
+<script src="assets/cover.js?v=1f9c64aa" defer></script>
 <script src="assets/theme.js?v=01fc04d6"></script>
+<script>/* applied the moment the body exists, before the deferred scripts and before
+   the first paint: no flash of the old words */
+(function(){var s=window.__sbSite;if(!s)return;
+function val(k){var v=s[k];if(v&&typeof v==="object")v=("v" in v)?v.v:"";return (v==null?"":String(v)).trim();}
+document.querySelectorAll("[data-cover]").forEach(function(n){var k=n.getAttribute("data-cover");if(!Object.prototype.hasOwnProperty.call(s,k))return;var v=val(k);if(v){n.textContent=v;n.hidden=false;}else{n.textContent="";n.hidden=true;}});
+document.querySelectorAll("[data-cover-href]").forEach(function(n){var k=n.getAttribute("data-cover-href");if(!Object.prototype.hasOwnProperty.call(s,k))return;var v=val(k);if(v&&!/\s/.test(v)&&!/^javascript:/i.test(v)&&/^(https?:\/\/)?[a-z0-9._~\/#?=&%+-]+$/i.test(v))n.setAttribute("href",v);});
+document.documentElement.classList.remove("sb-pending");})();</script>
 </body>
 </html>

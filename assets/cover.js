@@ -59,5 +59,8 @@
       if (db && db.site) return apply(db.site);
       if (file && file.site) return apply(file.site);
     })
-    .catch(function () { /* the written copy stands */ });
+    .then(function () { document.documentElement.classList.remove('sb-pending'); })
+    .catch(function () { document.documentElement.classList.remove('sb-pending'); });
+  /* if the network never answers, the words in the file stand rather than a gap */
+  setTimeout(function () { document.documentElement.classList.remove('sb-pending'); }, 3000);
 })();
