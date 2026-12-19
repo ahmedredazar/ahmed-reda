@@ -419,7 +419,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
 
   <section class="group" data-panel="cover">
     <h2>الكوفر</h2>
-    <p class="hint2">صفحة البداية بقت كلمة ترحيب واحدة في كل لغة: مرحبا بالعربي، وWelcome بالإنجليزي. اللي تكتبه في الخانة يظهر على الصفحة، والمعاينة تحتها بتشوفها زي ما هي على الصفحة بالظبط.</p>
+    <p class="hint2">صفحة البداية بقت كلمة ترحيب واحدة في كل لغة: مرحباً بالعربي، وWelcome بالإنجليزي. اللي تكتبه في الخانة يظهر على الصفحة، والمعاينة تحتها بتشوفها زي ما هي على الصفحة بالظبط.</p>
     <div class="grid2" id="cover-fields"></div>
     <div class="cover-preview" id="cover-preview"></div>
   </section>
@@ -859,13 +859,13 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   }
 
   /* ---- the cover ---------------------------------------------------------
-     Both landing pages say one word now: مرحبا in Arabic, Welcome in English.
+     Both landing pages say one word now: مرحباً in Arabic, Welcome in English.
      Each language has its own field so he writes the word himself, and the
      preview under them uses the cover's own classes: this page shows the same
      shape the page shows. A field he has never touched opens on that word. */
   var COVER_FIELDS = [
     /* both covers say one word now, so each has one field */
-    ['cover_welcome_ar', 'كلمة الترحيب بالعربي', { placeholder: 'مرحبا' }],
+    ['cover_welcome_ar', 'كلمة الترحيب بالعربي', { placeholder: 'مرحباً' }],
     ['cover_welcome_en', 'كلمة الترحيب بالإنجليزي', { dir: 'ltr', placeholder: 'Welcome' }],
 
     /* the four numbered rows under them: title, the line under it, and where
@@ -898,7 +898,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   ];
 
   var COVER_OPENING = {
-    cover_welcome_ar: 'مرحبا',
+    cover_welcome_ar: 'مرحباً',
     cover_welcome_en: 'Welcome',
     cover_e1_t: 'السيرة',
     cover_e1_s: 'السيرة الذاتية، الخبرة، والشهادات',
