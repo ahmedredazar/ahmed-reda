@@ -1208,9 +1208,18 @@
     var want = null;
     try { want = new URLSearchParams(location.search).get('cvpdf'); } catch (e) {}
     if (want === 'ar' || want === 'en') {
-      box.appendChild(el('p', 'cvpdf-note', want === 'en'
+      var note = el('p', 'cvpdf-note', want === 'en'
         ? 'ملف السيرة الإنجليزية مش مرفوع لسه. اختار الملف من الخانة اللي تحت، وبعدين اضغط «نشر».'
-        : 'ملف السيرة العربية مش مرفوع لسه. اختار الملف من الخانة اللي تحت، وبعدين اضغط «نشر».'));
+        : 'ملف السيرة العربية مش مرفوع لسه. اختار الملف من الخانة اللي تحت، وبعدين اضغط «نشر».');
+      box.appendChild(note);
+      if (!window.__cvpdfShown) {
+        window.__cvpdfShown = true;
+        setTimeout(function () {
+          var sec = box.closest('.group') || box;
+          sec.scrollIntoView({ block: 'start', behavior: 'auto' });
+          window.scrollBy(0, -12);
+        }, 80);
+      }
     }
     [['ar', 'ملف السيرة — عربي (PDF)'], ['en', 'ملف السيرة — إنجليزي (PDF)']].forEach(function (pair) {
       var lang = pair[0];
