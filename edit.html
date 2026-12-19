@@ -199,6 +199,15 @@
   .cover-preview .welcome-mark { display: none; }
   .cover-preview .is-ph { opacity: 0.45; }
   .cover-preview .welcome-name { font-size: var(--step-2); }
+  .cover-preview .cp-rows { margin-block-start: 1rem; border-top: 1px solid var(--ink); }
+  .cover-preview .cp-row {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.45rem;
+    align-items: center; padding: 0.45rem 0; border-bottom: 1px solid var(--rule-soft);
+  }
+  .cover-preview .cp-n { color: var(--accent); font-size: 0.7rem; text-align: center; }
+  .cover-preview .cp-mid { display: grid; gap: 0.1rem; }
+  .cover-preview .cp-t { font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
+  .cover-preview .cp-s { font-size: 0.72rem; color: var(--ink-3); }
 
   .f { display: grid; gap: 0.28rem; }
   .f > label { font-size: 0.74rem; color: var(--ink-3); letter-spacing: 0.02em; }
@@ -860,7 +869,35 @@
     ['cover_name_en', 'الاسم بالإنجليزي', { dir: 'ltr' }],
     ['cover_role_en', 'المسمى بالإنجليزي', { dir: 'ltr' }],
     ['cover_lede_en', 'الجملة بالإنجليزي', { dir: 'ltr', multiline: true }],
-    ['cover_note_en', 'سطر الإتاحة بالإنجليزي', { dir: 'ltr' }]
+    ['cover_note_en', 'سطر الإتاحة بالإنجليزي', { dir: 'ltr' }],
+
+    /* the four numbered rows under them: title, the line under it, and where
+       the row goes. Nothing on the cover is out of his reach now. */
+    ['cover_e1_t', '01 السيرة — العنوان', {}],
+    ['cover_e1_s', '01 السيرة — السطر تحت العنوان', {}],
+    ['cover_e1_url', '01 السيرة — اللينك', { dir: 'ltr', placeholder: 'cv.html' }],
+    ['cover_e2_t', '02 المشاريع — العنوان', {}],
+    ['cover_e2_s', '02 المشاريع — السطر تحت العنوان', {}],
+    ['cover_e2_url', '02 المشاريع — اللينك', { dir: 'ltr', placeholder: 'project.html?p=graduation' }],
+    ['cover_e3_t', '03 برتفوليو — العنوان', {}],
+    ['cover_e3_s', '03 برتفوليو — السطر تحت العنوان', {}],
+    ['cover_e3_url', '03 برتفوليو — اللينك', { dir: 'ltr', placeholder: 'work.html' }],
+    ['cover_e4_t', '04 تواصل — العنوان', {}],
+    ['cover_e4_s', '04 تواصل — السطر تحت العنوان', {}],
+    ['cover_e4_url', '04 تواصل — اللينك', { dir: 'ltr', placeholder: 'links.html' }],
+
+    ['cover_e1_t_en', '01 CV — العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e1_s_en', '01 CV — السطر تحت العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e1_url_en', '01 CV — اللينك بالإنجليزي', { dir: 'ltr', placeholder: 'cv-en.html' }],
+    ['cover_e2_t_en', '02 Projects — العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e2_s_en', '02 Projects — السطر تحت العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e2_url_en', '02 Projects — اللينك بالإنجليزي', { dir: 'ltr', placeholder: 'project-en.html?p=graduation' }],
+    ['cover_e3_t_en', '03 Portfolio — العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e3_s_en', '03 Portfolio — السطر تحت العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e3_url_en', '03 Portfolio — اللينك بالإنجليزي', { dir: 'ltr', placeholder: 'work-en.html' }],
+    ['cover_e4_t_en', '04 Contact — العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e4_s_en', '04 Contact — السطر تحت العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e4_url_en', '04 Contact — اللينك بالإنجليزي', { dir: 'ltr', placeholder: 'links-en.html' }]
   ];
 
   var COVER_OPENING = {
@@ -872,7 +909,31 @@
     cover_name_en: "I'M AHMED REDA",
     cover_role_en: 'ARCHITECT',
     cover_lede_en: 'Turning architectural ideas into meaningful spaces through design, 3D modeling, and visualization.',
-    cover_note_en: 'Available for Freelance Projects'
+    cover_note_en: 'Available for Freelance Projects',
+    cover_e1_t: 'السيرة',
+    cover_e1_s: 'السيرة الذاتية، الخبرة، والشهادات',
+    cover_e1_url: 'cv.html',
+    cover_e2_t: 'المشاريع',
+    cover_e2_s: 'مشروع التخرج، وروابط كل مشروع',
+    cover_e2_url: 'project.html?p=graduation',
+    cover_e3_t: 'برتفوليو',
+    cover_e3_s: 'أعمال مختارة، كل مشروع بصفحته',
+    cover_e3_url: 'work.html',
+    cover_e4_t: 'تواصل',
+    cover_e4_s: 'الإيميل، واتساب، وكل الحسابات',
+    cover_e4_url: 'links.html',
+    cover_e1_t_en: 'CV',
+    cover_e1_s_en: 'The CV, experience and certificates',
+    cover_e1_url_en: 'cv-en.html',
+    cover_e2_t_en: 'Projects',
+    cover_e2_s_en: 'The graduation project, and every project link',
+    cover_e2_url_en: 'project-en.html?p=graduation',
+    cover_e3_t_en: 'Portfolio',
+    cover_e3_s_en: 'Selected projects, each on its own page',
+    cover_e3_url_en: 'work-en.html',
+    cover_e4_t_en: 'Contact',
+    cover_e4_s_en: 'Email, WhatsApp and every account',
+    cover_e4_url_en: 'links-en.html'
   };
 
   var COVER_STEPS = ['welcome-greeting', 'welcome-name', 'welcome-role', 'welcome-lede', 'welcome-note'];
@@ -913,7 +974,28 @@
       if (!text || isPh(raw)) p.classList.add('is-ph');
       inner.appendChild(p);
     });
+    inner.appendChild(coverRows(lang));
     wrap.appendChild(inner);
+    return wrap;
+  }
+
+  /* the four ways in, shown as the page shows them: number, word, line under it */
+  function coverRows(lang) {
+    var wrap = el('div', 'cp-rows');
+    for (var i = 1; i <= 4; i++) {
+      var suf = lang === 'en' ? '_en' : '';
+      var t = getV(state.site['cover_e' + i + '_t' + suf]).trim();
+      var sub = getV(state.site['cover_e' + i + '_s' + suf]).trim();
+      var row = el('div', 'cp-row');
+      row.appendChild(el('span', 'cp-n', '0' + i));
+      var mid = el('div', 'cp-mid');
+      var title = el('span', 'cp-t', t || '…');
+      if (!t) title.classList.add('is-ph');
+      mid.appendChild(title);
+      if (sub) mid.appendChild(el('span', 'cp-s', sub));
+      row.appendChild(mid);
+      wrap.appendChild(row);
+    }
     return wrap;
   }
 
