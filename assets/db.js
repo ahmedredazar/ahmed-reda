@@ -84,10 +84,41 @@ window.SB = (function () {
      publishing page writes it when it goes through GitHub instead of the
      database. Whichever of the two was written last is the site, so a publish
      is never ignored because it took the other road. */
+  var filePromise = null;
   function fileRecord() {
-    return fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; });
+    /* one request per page, shared by whoever needs the file */
+    if (!filePromise) {
+      filePromise = fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return filePromise;
+  }
+
+  /* the record the last page in this tab read, kept for a few seconds so
+     moving from one page to the next does not wait on the database again.
+     Short on purpose: a publish shows up on the next page after it lands. */
+  var CACHE_KEY = 'sb-content-cache';
+  var CACHE_MS = 10000;
+
+  function cacheable(opts) {
+    if (opts && opts.publicRead) return false;
+    /* the publishing page must always see the record as it is */
+    return !/\/edit\.html$/.test(location.pathname);
+  }
+
+  function fromCache() {
+    try {
+      var box = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (!box || !box.at || !box.data) return null;
+      if (Date.now() - box.at > CACHE_MS) return null;
+      return box.data;
+    } catch (e) { return null; }
+  }
+
+  function toCache(data) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: data })); }
+    catch (e) { /* private mode or full: the page still works, only slower */ }
   }
 
   /* the renderer's shape, whichever road the record came by */
@@ -137,6 +168,11 @@ window.SB = (function () {
   }
 
   function content(opts) {
+    var keep = cacheable(opts);
+    if (keep) {
+      var remembered = fromCache();
+      if (remembered) return Promise.resolve(remembered);
+    }
     var readHeaders = opts && opts.publicRead ? headers({ Authorization: 'Bearer ' + KEY }) : headers();
     var db = Promise.all([
       fetch(URL + '/rest/v1/site_content?id=eq.main&select=data,updated_at', { headers: readHeaders, cache: 'no-store' }),
@@ -166,7 +202,10 @@ window.SB = (function () {
       if (file && file.site && (!inDb.data || fileWritten > inDb.written)) return fromFile(file);
       return inDb.data;
     }).then(function (data) {
-      if (data) return data;
+      if (data) {
+        if (keep) toCache(data);
+        return data;
+      }
       /* a session that went stale must not hide the live site behind the repo
          file: read again the way a visitor with no session does */
       if (!(opts && opts.publicRead)) return content({ publicRead: true });
@@ -374,6 +413,7 @@ window.SB = (function () {
     URL: URL, KEY: KEY,
     content: content, session: session, saveSession: saveSession,
     sendLink: sendLink, takeHashSession: takeHashSession, currentUser: currentUser,
-    signOut: signOut, signInPassword: signInPassword, updatePassword: updatePassword, upload: upload, upsertProjects: upsertProjects, saveSite: saveSite
+    signOut: signOut, signInPassword: signInPassword, updatePassword: updatePassword, upload: upload, upsertProjects: upsertProjects, saveSite: saveSite,
+    fileContent: fileRecord
   };
 })();

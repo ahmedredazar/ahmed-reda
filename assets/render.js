@@ -911,9 +911,11 @@
      net for when it is paused, empty or unreachable */
   function loadContent() {
     var fromDb = (window.SB && window.SB.content) ? window.SB.content() : Promise.resolve(null);
-    var fromFile = fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .catch(function () { return null; });
+    var fromFile = (window.SB && window.SB.fileContent)
+      ? window.SB.fileContent()
+      : fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .catch(function () { return null; });
     return Promise.all([fromDb.catch(function () { return null; }), fromFile])
       .then(function (out) {
         var db = out[0], file = out[1];

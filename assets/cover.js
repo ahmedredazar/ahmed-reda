@@ -46,6 +46,7 @@
   }
 
   function fromFile() {
+    if (window.SB && window.SB.fileContent) return window.SB.fileContent();
     return fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .catch(function () { return null; });
