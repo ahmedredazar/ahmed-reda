@@ -293,6 +293,7 @@
     <div class="ed-strip">
       <span class="ed-title">صفحة النشر</span>
       <div class="ed-acts">
+        <a class="btn quiet" href="#cv-pdf">ملفات السيرة PDF</a>
         <button class="btn quiet" id="signout" type="button">تسجيل خروج</button>
         <button class="btn quiet" id="pw-open" type="button">تغيير كلمة السر</button>
       </div>
@@ -333,6 +334,12 @@
   </section>
 
   <section class="group">
+    <h2>السيرة PDF</h2>
+    <p class="hint2">ارفع ملف PDF لكل لغة. زر التحميل في شريط السيرة بيحمّل ملف اللغة دي، ولو مفيش ملف بيفتح الصفحة دي عند خانة الرفع.</p>
+    <div id="cv-pdf"></div>
+  </section>
+
+  <section class="group">
     <h2>الإيميلات</h2>
     <p class="hint2">كل عنوان يظهر على الموقع. غيّره هنا وينشر مع باقي التعديلات.</p>
     <div class="grid2" id="email-fields"></div>
@@ -342,12 +349,6 @@
     <h2>أقسام السيرة</h2>
     <p class="hint2">العنوان والنص لكل قسم. الأقسام من نوع «عناصر» أو «أزواج» يمكنك إضافة صفوف لها أو حذفها.</p>
     <div id="sections"></div>
-  </section>
-
-  <section class="group">
-    <h2>السيرة PDF</h2>
-    <p class="hint2">ارفع ملف PDF لكل لغة. زر التحميل في شريط السيرة بيحمّل ملف اللغة دي، ولو مفيش ملف بيفتح الصفحة دي عند خانة الرفع.</p>
-    <div id="cv-pdf"></div>
   </section>
 
   <section class="group">
@@ -1211,7 +1212,7 @@
         ? 'ملف السيرة الإنجليزية مش مرفوع لسه. اختار الملف من الخانة اللي تحت، وبعدين اضغط «نشر».'
         : 'ملف السيرة العربية مش مرفوع لسه. اختار الملف من الخانة اللي تحت، وبعدين اضغط «نشر».'));
     }
-    [['ar', 'السيرة العربية'], ['en', 'السيرة الإنجليزية']].forEach(function (pair) {
+    [['ar', 'ملف السيرة — عربي (PDF)'], ['en', 'ملف السيرة — إنجليزي (PDF)']].forEach(function (pair) {
       var lang = pair[0];
       var card = el('div', 'f');
       card.appendChild(el('label', null, pair[1]));
