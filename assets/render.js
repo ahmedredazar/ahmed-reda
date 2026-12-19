@@ -254,7 +254,7 @@
       (s.body || []).filter(realText).forEach(function (p) { body.appendChild(field('p', null, p)); });
     } else if (s.kind === 'items') {
       (s.items || []).forEach(function (it) {
-        var row = el('div', 'item');
+        var row = el('div', s.id === 'courses' ? 'item course' : 'item');
         row.appendChild(field('span', 'name', it.name));
         if (it.when) row.appendChild(field('span', 'when', it.when));
         if (it.note) {

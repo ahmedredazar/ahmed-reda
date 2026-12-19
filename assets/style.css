@@ -346,6 +346,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sec .item + .item { margin-block-start: 0.65rem; }
 .sec .item .name { font-weight: 500; }
 .sec .item .when { font-size: var(--step--1); color: var(--ink-3); letter-spacing: 0.04em; white-space: nowrap; }
+
+/* the courses carry both scripts on one line: Latin first, then the Arabic.
+   Each part is isolated so the dash and the two scripts never swap places,
+   and the pair wraps at spaces only, never inside a word. */
+.sec .item.course { display: block; }
+.sec .item.course .name { display: block; line-height: 1.8; unicode-bidi: isolate;
+  overflow-wrap: break-word; word-break: normal; text-wrap: pretty; }
+.sec .item.course + .item.course { margin-block-start: 0.5rem; }
+@media (max-width: 560px) {
+  .sec .item.course .name { line-height: 1.9; font-size: var(--step--1); }
+}
 .sec .item .note { grid-column: 1 / -1; font-size: var(--step--1); color: var(--ink-2); line-height: 1.7; }
 /* the project name under the degree opens its gallery, in the same style as
    the link from the CV into the accounts page */
