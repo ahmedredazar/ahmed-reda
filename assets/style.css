@@ -1473,6 +1473,37 @@ body.has-bg .wall figure { background-color: var(--paper); }
 .foot-name { color: inherit; padding-bottom: 0.1rem; border-bottom: 1px solid transparent; }
 .sheet-head .where a:hover,
 .foot-name:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* his own hand where the name used to be: the signature is a mask, not a
+   picture, so it takes the accent of whichever paper is up — the deep brown
+   on the light sheet, the warm one at night — and never carries a cream box
+   of its own. The box is fixed, so the header never jumps while it loads. */
+.sheet-head .where a.wordmark {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  padding-bottom: 0;
+  color: var(--accent);
+  border-bottom-color: transparent;
+}
+.sheet-head .where a.wordmark:hover,
+.sheet-head .where a.wordmark:focus-visible { border-bottom-color: transparent; }
+
+.sheet-head .wordmark .sig {
+  display: block;
+  height: 28px;
+  width: calc(28px * 1074 / 467);
+  background-color: currentColor;
+  -webkit-mask: url("signature.svg") no-repeat center / contain;
+  mask: url("signature.svg") no-repeat center / contain;
+  transition: opacity 200ms ease;
+}
+.sheet-head .wordmark:hover .sig,
+.sheet-head .wordmark:focus-visible .sig { opacity: 0.72; }
+
+@media (max-width: 640px) {
+  .sheet-head .wordmark .sig { height: 24px; width: calc(24px * 1074 / 467); }
+}
 .board-head .who a { color: inherit; }
 .board-head .who a:hover { color: #d8734f; }
 
