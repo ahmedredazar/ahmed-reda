@@ -444,7 +444,7 @@
        links here, and an old link lands on a plain note, never a dead end */
     var p = wallProjects(data).filter(function (x) { return x.slug === slug; })[0];
     if (!p) {
-      document.title = T.noProject + ', ' + V(data.site.name_ar);
+      document.title = T.noProject.replace(/\.$/, '') + ', ' + V(data.site.name_ar);
       var goneHead = el('div', 'proj-head');
       var goneBack = el('a', 'back', T.backAll);
       goneBack.href = page('work.html');
