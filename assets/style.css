@@ -22,8 +22,8 @@
   --font-body: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, sans-serif;
   --font-display: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
 
-  --gutter: clamp(1.1rem, 2vw, 2.25rem);
-  --maxw: 100%;
+  --gutter: clamp(1.15rem, 4vw, 3.5rem);
+  --maxw: 1560px;
 
   --step--1: clamp(0.78rem, 0.74rem + 0.2vw, 0.875rem);
   /* the line under a line: dates, issuers, notes, the way to the rest */
@@ -281,8 +281,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .cv-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(1.2rem, 3vw, 4rem);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4.5vw, 5rem);
   align-items: end;
   padding-block: clamp(2.2rem, 6vw, 5rem) clamp(1.8rem, 3.5vw, 2.8rem);
   border-bottom: 1px solid var(--rule);
@@ -303,7 +303,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--ink-2);
 }
 
-.cv-hero .aside { max-width: 36ch; padding-block-end: 0.3rem; justify-self: end; }
+.cv-hero .aside { max-width: 36ch; padding-block-end: 0.3rem; }
 .cv-hero .aside p { color: var(--ink-2); font-size: var(--step-0); }
 .cv-hero .aside .avail {
   display: block;
@@ -314,15 +314,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .cv-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 clamp(1.5rem, 3vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0 clamp(2rem, 4.5vw, 5.5rem);
   padding-block-start: clamp(1rem, 2.5vw, 1.6rem);
 }
 
 /* a wide sheet still reads in a line a person can follow: the prose stops at a
    reading measure, while the rows beside it (dates, issuers, numbers) run the
    full width of their column */
-.cv-grid .sec p { max-width: 66ch; }
+.cv-grid .sec p { max-width: 60ch; }
 
 /* the sheet's second column: a hairline down the middle, like a drawing sheet
    divided into note columns */
@@ -879,7 +879,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .sheet-head { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; }
   .cv-hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.2rem; }
   .cv-hero .statement { font-size: var(--step-3); }
-  .cv-hero .aside { max-width: none; justify-self: start; }
+  .cv-hero .aside { max-width: none; }
   .cv-grid { grid-template-columns: minmax(0, 1fr); }
   .cv-grid > div + div { border-inline-start: 0; padding-inline-start: 0; }
   .sec { grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0 0.7rem; }
