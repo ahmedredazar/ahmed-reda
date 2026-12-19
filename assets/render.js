@@ -408,7 +408,7 @@
     var q = new URLSearchParams(location.search);
     var slug = q.get('p');
     var idx = parseInt(q.get('i') || '0', 10) || 0;
-    var p = data.projects.filter(function (x) { return x.slug === slug; })[0];
+    var p = wallProjects(data).filter(function (x) { return x.slug === slug; })[0];
     var list = projectShots(p);
     if (!p || !list[idx]) {
       app.appendChild(el('p', null, T.noProject));
@@ -440,9 +440,26 @@
 
   function renderProject(data, app) {
     var slug = new URLSearchParams(location.search).get('p');
-    var p = data.projects.filter(function (x) { return x.slug === slug; })[0] || data.projects[0];
+    /* a project that is off the wall has no page either: nothing on the site
+       links here, and an old link lands on a plain note, never a dead end */
+    var p = wallProjects(data).filter(function (x) { return x.slug === slug; })[0];
     if (!p) {
-      app.appendChild(el('p', null, T.noProject));
+      document.title = T.noProject + ', ' + V(data.site.name_ar);
+      var goneHead = el('div', 'proj-head');
+      var goneBack = el('a', 'back', T.backAll);
+      goneBack.href = page('work.html');
+      goneHead.appendChild(goneBack);
+      app.appendChild(goneHead);
+      var gone = el('div', 'proj-end');
+      gone.appendChild(el('p', 'thanks', T.noProject));
+      var goneLink = el('a', 'back', T.backProjects);
+      goneLink.href = page('work.html');
+      gone.appendChild(goneLink);
+      app.appendChild(gone);
+      var goneFoot = el('footer', 'wall-foot');
+      goneFoot.appendChild(el('span', null, '\u00a9 2026 ' + V(data.site.name_ar)));
+      goneFoot.appendChild(signatureBlock());
+      app.appendChild(goneFoot);
       return;
     }
     document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
