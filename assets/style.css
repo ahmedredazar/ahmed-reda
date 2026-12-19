@@ -1166,7 +1166,8 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   font-weight: 700;
   font-size: var(--step-3);
   line-height: 1.25;
-  color: var(--ink);
+  /* his name in the same red as the signature beside it */
+  color: var(--accent);
   text-wrap: balance;
 }
 .welcome-role {
