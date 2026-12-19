@@ -649,7 +649,8 @@
       return;
     }
     document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
-    var head = el('div', 'proj-head');
+    app.classList.add('proj-page');
+    var head = el('div', 'proj-head proj-bar');
     var back = el('a', 'back', T.backProject);
     back.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
     head.appendChild(back);
@@ -671,6 +672,29 @@
   }
 
   /* ---- one project -------------------------------------------------------- */
+
+  /* the project's name holds one line: the row is measured, and the type
+     steps down until the name fits inside what is left of it */
+  function fitTitle(box) {
+    var lock = box.querySelector('.lockup');
+    var t = lock && lock.querySelector('.ar');
+    if (!t) return;
+    t.style.whiteSpace = 'nowrap';
+    t.style.fontSize = '';
+    var others = 0, n = 0, gap = parseFloat(getComputedStyle(box).columnGap) || 0;
+    Array.prototype.forEach.call(box.children, function (c) {
+      if (c === lock) return;
+      others += c.getBoundingClientRect().width; n++;
+    });
+    var avail = box.clientWidth - others - gap * n;
+    if (avail < box.clientWidth * 0.35) avail = box.clientWidth;
+    var size = parseFloat(getComputedStyle(t).fontSize), guard = 0;
+    while (t.scrollWidth > avail && size > 12 && guard++ < 90) {
+      size -= 1;
+      t.style.fontSize = size + 'px';
+    }
+    if (t.scrollWidth > avail) t.style.whiteSpace = 'normal';
+  }
 
   function renderProject(data, app) {
     var slug = new URLSearchParams(location.search).get('p');
@@ -697,7 +721,8 @@
     }
     document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
 
-    var head = el('div', 'proj-head');
+    app.classList.add('proj-page');
+    var head = el('div', 'proj-head proj-bar');
     var back = el('a', 'back', T.backAll);
     back.href = page('work.html');
     head.appendChild(back);
@@ -716,114 +741,8 @@
       head.appendChild(bb);
     }
     app.appendChild(head);
-
-    var fig = el('figure', 'proj-figure');
-    fig.appendChild(frame(p.hero, T.hero, 'frame', V(p.ar)));
-    if (realText(p.summary) && V(p.summary)) fig.appendChild(el('figcaption', null, V(p.summary)));
-    app.appendChild(fig);
-
-    /* the project's own details sit right under the main image */
-    var paras = (p.body || []).filter(realText);
-    var factRows = (p.facts || []).filter(function (f) { return realText(f && f.v); });
-    if (paras.length || factRows.length) {
-      var bodyWrap = el('div', 'proj-body');
-      var text = el('div', 'text');
-      paras.forEach(function (par) {
-        var pe = field('p', null, par);
-        /* a Latin paragraph keeps its own direction inside the Arabic sheet */
-        if (/^[\x20-\x7F]/.test(V(par))) pe.setAttribute('dir', 'ltr');
-        text.appendChild(pe);
-      });
-      bodyWrap.appendChild(text);
-      if (factRows.length) {
-        var facts = el('div', 'facts');
-        var dl = el('dl');
-        factRows.forEach(function (f) {
-          var row = el('div');
-          row.appendChild(el('dt', null, V(f.k)));
-          row.appendChild(field('dd', null, f.v));
-          dl.appendChild(row);
-        });
-        facts.appendChild(dl);
-        bodyWrap.appendChild(facts);
-      }
-      app.appendChild(bodyWrap);
-    }
-
-    /* the idea board sits on its own, right under the description */
-    if (V(p.idea)) {
-      var ideaFig = el('figure', 'proj-figure proj-idea');
-      var ideaImg = el('img');
-      ideaImg.src = V(p.idea);
-      ideaImg.alt = '';
-      ideaImg.loading = 'lazy';
-      ideaFig.appendChild(ideaImg);
-      app.appendChild(ideaFig);
-    }
-
-    /* the plan has its own place: on the paper itself, no frame, no card */
-    if (realText(p.plan) && V(p.plan)) {
-      var planFig = el('figure', 'proj-plan');
-      var planImg = el('img');
-      planImg.src = V(p.plan);
-      planImg.alt = '';
-      planImg.loading = 'lazy';
-      planFig.appendChild(planImg);
-      app.appendChild(planFig);
-    }
-
-    /* the boards of the graduation project run full width, one under the other */
-    if (p.boards && p.boards.length) {
-      var stack = el('div', 'boards-stack');
-      p.boards.forEach(function (b) {
-        var bf = el('figure');
-        var bi = el('img');
-        bi.src = V(b.src);
-        bi.alt = V(b.caption) || '';
-        bi.loading = 'lazy';
-        bf.appendChild(bi);
-        if (V(b.caption)) bf.appendChild(el('figcaption', null, V(b.caption)));
-        stack.appendChild(bf);
-      });
-      app.appendChild(stack);
-    }
-
-    /* Every secondary image shares this grid and opens its own page. */
-    var shots = p.boards && p.boards.length ? [] : projectShots(p);
-    if (shots.length) {
-      var grid = el('div', 'wall proj-gal');
-      shots.forEach(function (shot, i) {
-        var a = el('a', 'plate gal-cell');
-        a.href = page('image.html') + '?p=' + encodeURIComponent(p.slug) + '&i=' + i;
-        var label = shot.caption || (EN ? 'Image ' : 'صورة ') + (i + 1);
-        a.setAttribute('aria-label', label);
-        a.appendChild(frame(shot.src, '', 'frame', label));
-        a.appendChild(el('div', 'veil'));
-        grid.appendChild(a);
-      });
-      app.appendChild(grid);
-    }
-
-    /* the video comes last: under the hero and every extra image */
-    if (V(p.video)) {
-      var vfig = el('figure', 'proj-video');
-      var vid = el('video');
-      vid.controls = true;
-      vid.playsInline = true;
-      vid.preload = 'metadata';
-      if (V(p.hero)) vid.poster = V(p.hero);
-      vid.src = V(p.video);
-      vfig.appendChild(vid);
-      app.appendChild(vfig);
-    }
-
-    /* the page closes on a thank-you and the way back to the wall */
-    var end = el('div', 'proj-end');
-    end.appendChild(el('p', 'thanks', T.thanks));
-    var endBack = el('a', 'back', T.backProjects);
-    endBack.href = page('work.html');
-    end.appendChild(endBack);
-    app.appendChild(end);
+    fitTitle(head);
+    window.addEventListener('resize', function () { fitTitle(head); });
 
     var foot = el('footer', 'wall-foot');
     foot.appendChild(footTail(data.site));
