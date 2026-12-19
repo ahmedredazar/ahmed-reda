@@ -1208,7 +1208,7 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   position: relative;
   display: grid;
   grid-template-columns: var(--col-n) minmax(0, var(--col-mid)) var(--col-arr);
-  grid-template-areas: "n t arr" "n s arr";
+  grid-template-rows: auto auto;
   align-items: center;
   justify-content: center;
   column-gap: clamp(0.5rem, 1.4vw, 0.9rem);
@@ -1217,16 +1217,15 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   transition: background-color 0.22s ease;
 }
 .entry .n {
-  grid-area: n;
+  grid-area: 1 / 1;
+  align-self: center;
   font-size: var(--step--1);
   color: var(--accent);
   letter-spacing: 0.06em;
-  align-self: start;
-  padding-block-start: 0.35em;
   text-align: center;
 }
 .entry .t {
-  grid-area: t;
+  grid-area: 1 / 2;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.6rem, 1rem + 2.2vw, 2.45rem);
@@ -1235,14 +1234,15 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   transition: color 0.22s ease, transform 0.28s ease;
 }
 .entry .s {
-  grid-area: s;
+  grid-area: 2 / 2;
   margin-block-start: 0.35em;
   font-size: var(--step--1);
   line-height: 1.6;
   color: var(--ink-3);
 }
 .entry .arr {
-  grid-area: arr;
+  grid-area: 1 / 3;
+  align-self: center;
   color: var(--accent);
   font-size: 1.15rem;
   transition: transform 0.28s ease;
