@@ -4,7 +4,8 @@ deploy is never hidden behind a cached stylesheet or script."""
 import hashlib, pathlib, re
 
 root = pathlib.Path(__file__).parent
-assets = ['style.css', 'render.js', 'wall.js', 'certs.js', 'icons.js', 'db.js', 'cover.js', 'theme.js']
+assets = ['style.css', 'render.js', 'wall.js', 'certs.js', 'icons.js', 'db.js', 'cover.js', 'theme.js',
+          'favicon.svg', 'img/apple-touch-icon.png']
 hash_of = {}
 for a in assets:
     p = root / 'assets' / a
@@ -16,8 +17,8 @@ changed = 0
 for html in list(root.glob('*.html')):
     s = html.read_text(encoding='utf-8')
     def sub(m):
-        name = m.group(1).split('/')[-1]
-        return f"{m.group(1)}?v={hash_of.get(name, '0')}{m.group(3)}"
+        rel = m.group(1)[len('assets/'):]
+        return f"{m.group(1)}?v={hash_of.get(rel, '0')}{m.group(3)}"
     new = pat.sub(sub, s)
     if new != s:
         html.write_text(new, encoding='utf-8')
