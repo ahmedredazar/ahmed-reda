@@ -134,28 +134,28 @@
       "kind": "items",
       "items": [
         {
-          "name": "ثري دي ماكس، كورونا وفيري للإظهار المعماري"
+          "name": "3ds Max Corona & V-Ray"
         },
         {
-          "name": "إنشاء وتطوير العائلات في ريفيت"
+          "name": "Revit Family"
         },
         {
-          "name": "نمذجة معلومات البناء في الهندسة المعمارية"
+          "name": "BIM Architect"
         },
         {
-          "name": "الفوتوشوب المتقدم"
+          "name": "Master Photoshop"
         },
         {
-          "name": "التصميم الداخلي والخارجي"
+          "name": "تصميم داخلي وخارجي"
         },
         {
-          "name": "تصميم وتنسيق المواقع واللاندسكيب"
+          "name": "لاند سكيب (Landscape)"
         },
         {
-          "name": "التصميم باستخدام أدوبي إليستريتور"
+          "name": "الستريتور (Illustrator)"
         },
         {
-          "name": "أدوات الذكاء الاصطناعي وتطبيقاتها في التصميم والتصور المعماري"
+          "name": "AI / Nano Banana"
         }
       ]
     }
@@ -691,28 +691,28 @@
         "kind": "items",
         "items": [
           {
-            "name": "3ds Max, Corona Renderer & V-Ray"
+            "name": "3ds Max Corona & V-Ray"
           },
           {
-            "name": "Revit Family Creation"
+            "name": "Revit Family"
           },
           {
-            "name": "BIM Architecture"
+            "name": "BIM Architect"
           },
           {
-            "name": "Advanced Photoshop"
+            "name": "Master Photoshop"
           },
           {
-            "name": "Interior & Exterior Design"
+            "name": "Interior & Exterior design"
           },
           {
-            "name": "Landscape Design"
+            "name": "Landscape"
           },
           {
-            "name": "Adobe Illustrator"
+            "name": "Illustrator"
           },
           {
-            "name": "AI Tools & Nano Banana"
+            "name": "AI / Nano Banana"
           }
         ]
       }
