@@ -142,7 +142,20 @@
         var row = el('div', 'item');
         row.appendChild(field('span', 'name', it.name));
         if (it.when) row.appendChild(field('span', 'when', it.when));
-        if (it.note) row.appendChild(el('span', 'note', V(it.note)));
+        if (it.note) {
+          var noteEl = el('span', 'note', V(it.note));
+          /* a note with a gallery behind it reads as a link, and opens it
+             in a new tab so the CV stays where it is */
+          if (it.note_url) {
+            noteEl.textContent = '';
+            var noteLink = el('a', null, V(it.note));
+            noteLink.href = V(it.note_url);
+            noteLink.target = '_blank';
+            noteLink.rel = 'noopener noreferrer';
+            noteEl.appendChild(noteLink);
+          }
+          row.appendChild(noteEl);
+        }
         body.appendChild(row);
       });
     } else if (s.kind === 'pairs') {
@@ -600,6 +613,24 @@
 
   /* ---- run ---------------------------------------------------------------- */
 
+  /* a note that carries a link keeps it even when the text comes from the
+     database: the link lives in the file and is carried across by the note's
+     own words, so reordering the lines cannot move it to the wrong one */
+  function carryNoteLinks(from, to) {
+    if (!from || !to) return;
+    var byId = {};
+    from.forEach(function (s) { if (s && s.id) byId[s.id] = s; });
+    to.forEach(function (s) {
+      var src = s && byId[s.id];
+      if (!src || !src.items || !s.items) return;
+      s.items.forEach(function (it) {
+        if (!it || it.note_url) return;
+        var twin = (src.items || []).filter(function (x) { return x && x.note === it.note; })[0];
+        if (twin && twin.note_url) it.note_url = twin.note_url;
+      });
+    });
+  }
+
   /* the database is the source of truth; the file in the repo is the safety
      net for when it is paused, empty or unreachable */
   function loadContent() {
@@ -614,6 +645,10 @@
         /* a project that only exists in the repo file still reaches the wall:
            the database stays the source of truth for everything it holds */
         if (file && file.hidden) db.hidden = file.hidden;
+        if (file && file.sections) carryNoteLinks(file.sections, db.sections || []);
+        if (file && file.en && file.en.sections) {
+          carryNoteLinks(file.en.sections, (db.en && db.en.sections) || []);
+        }
         if (file && file.projects && file.projects.length) {
           var have = {};
           db.projects.forEach(function (p) { have[p.slug] = 1; });
