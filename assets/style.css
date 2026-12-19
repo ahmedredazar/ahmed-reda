@@ -1397,7 +1397,7 @@ body[data-lang="en"] .entry:focus-visible .arr { transform: translateX(0.35rem);
 }
 .portrait-name {
   font-family: var(--font-display);
-  font-size: var(--step-1);
+  font-size: var(--step-2);
   color: var(--ink);
 }
 .links-foot { margin-block-start: clamp(2.2rem, 6vw, 3.6rem); }
@@ -1717,7 +1717,7 @@ body.has-bg .wall figure { background-color: var(--paper); }
 /* the copyright line: a touch larger than the legal type it sits in, and in
    the site's own ink — the same brown as the signature beside it, so the pair
    reads as one mark instead of a grey afterthought */
-footer .copy { font-size: 1.15em; letter-spacing: 0.08em; color: var(--accent); }
+footer .copy { font-size: 0.94rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
 /* the line reads «© Ahmed Reda» in every language: on the Arabic pages the
    neutral © would otherwise jump to the far side of the Latin name */
 footer .legal .copy { display: inline-block; direction: ltr; unicode-bidi: isolate; }
