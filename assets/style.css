@@ -362,6 +362,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .sec .item.course .c-s { font-size: calc(var(--step--1) * 0.95); }
   .sec .item.course .name { line-height: 1.8; }
 }
+/* the experience lines read as body text, matching the paragraphs above and
+   below them: same weight, same line height, same gap between lines */
+.sec .item.plain { display: block; }
+.sec .item.plain .name { display: block; font-weight: 400; line-height: 1.8;
+  unicode-bidi: plaintext; overflow-wrap: break-word; text-wrap: pretty; }
+.sec .item.plain + .item.plain { margin-block-start: 0.6rem; }
 .sec .item .note { grid-column: 1 / -1; font-size: var(--step--1); color: var(--ink-2); line-height: 1.7; }
 /* the project name under the degree opens its gallery, in the same style as
    the link from the CV into the accounts page */

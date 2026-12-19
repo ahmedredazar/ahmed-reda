@@ -268,7 +268,10 @@
     } else if (s.kind === 'items') {
       (s.items || []).forEach(function (it) {
         var isCourse = s.id === 'courses';
-        var row = el('div', isCourse ? 'item course' : 'item');
+        /* the experience lines are plain body lines: same size, weight and
+           rhythm as the About and strengths paragraphs next to them */
+        var isPlain = s.id === 'experience';
+        var row = el('div', isCourse ? 'item course' : (isPlain ? 'item plain' : 'item'));
         /* a course is written as one line, English – Arabic. The column is
            too narrow to hold the pair on one row without breaking a phrase
            in half, so each part gets its own line: his language first, the
