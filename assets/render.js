@@ -648,18 +648,27 @@
         /* a section that only exists in the repo file still reaches the CV:
            the database stays the source of truth for everything it holds */
         if (file && file.sections && file.sections.length) {
+          db.sections = db.sections || [];
           var haveSec = {};
-          (db.sections || []).forEach(function (s) { if (s && s.id) haveSec[s.id] = 1; });
-          var extraSec = file.sections.filter(function (s) { return s && s.id && !haveSec[s.id]; });
-          if (extraSec.length) db.sections = (db.sections || []).concat(extraSec);
+          db.sections.forEach(function (s) { if (s && s.id) haveSec[s.id] = 1; });
+          file.sections.forEach(function (s, i) {
+            if (!s || !s.id || haveSec[s.id]) return;
+            /* it takes the place it has in the file, so a block written there
+               lands where it reads, not at the bottom of the sheet */
+            db.sections.splice(Math.min(i, db.sections.length), 0, s);
+            haveSec[s.id] = 1;
+          });
         }
         if (file && file.en && file.en.sections && file.en.sections.length) {
           db.en = db.en || {};
-          var enSecs = db.en.sections || [];
+          db.en.sections = db.en.sections || [];
           var haveEnSec = {};
-          enSecs.forEach(function (s) { if (s && s.id) haveEnSec[s.id] = 1; });
-          var extraEnSec = file.en.sections.filter(function (s) { return s && s.id && !haveEnSec[s.id]; });
-          if (extraEnSec.length) db.en.sections = enSecs.concat(extraEnSec);
+          db.en.sections.forEach(function (s) { if (s && s.id) haveEnSec[s.id] = 1; });
+          file.en.sections.forEach(function (s, i) {
+            if (!s || !s.id || haveEnSec[s.id]) return;
+            db.en.sections.splice(Math.min(i, db.en.sections.length), 0, s);
+            haveEnSec[s.id] = 1;
+          });
         }
         if (file && file.sections) carryNoteLinks(file.sections, db.sections || []);
         if (file && file.en && file.en.sections) {
