@@ -23,6 +23,15 @@
       ]
     },
     {
+      "id": "experience",
+      "title": "الخبرة ونقاط القوة",
+      "kind": "text",
+      "body": [
+        "عملتُ في مواقع التنفيذ مع مكاتب مختلفة، وأتعامل مع إدارة الموقع وأعمال التشطيبات.",
+        "أحرص على التعلّم المستمر وتطوير نفسي، وأستمتع بالعمل المعقد."
+      ]
+    },
+    {
       "id": "education",
       "title": "التعليم",
       "kind": "items",
@@ -583,6 +592,15 @@
         "body": [
           "I work on a project from idea to sheet: site planning, plans and elevations, then a 3D model with lighting and a final render. What matters to me is that the project comes out drawn precisely and presented clearly.",
           "I use Revit for drafting and documentation, 3ds Max with V-Ray for lighting and rendering, and AI to refine the final image."
+        ]
+      },
+      {
+        "id": "experience",
+        "title": "Experience & strengths",
+        "kind": "text",
+        "body": [
+          "I have worked on site with several different offices, and I am comfortable with site management and finishes.",
+          "I am committed to continuous learning and self-development, and I enjoy complex work."
         ]
       },
       {
