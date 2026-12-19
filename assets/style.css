@@ -257,6 +257,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sheet-head nav a { color: var(--ink-2); padding-bottom: 0.15rem; border-bottom: 1px solid transparent; }
 .sheet-head nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
 
+/* the page you are on: the accent colour and a touch heavier, with no rule
+   under it - the colour is the marker, not a line */
+.sheet-head nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom-color: transparent;
+}
+.sheet-head nav a[aria-current="page"]:hover,
+.sheet-head nav a[aria-current="page"]:focus-visible {
+  color: var(--accent);
+  border-bottom-color: transparent;
+}
+
 .cv-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -475,6 +488,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .board-head nav { display: flex; gap: 1.3rem; font-size: 0.8rem; }
 .board-head nav a { opacity: 0.85; }
 .board-head nav a:hover { opacity: 1; color: #d8734f; }
+.board-head nav a[aria-current] { opacity: 1; color: var(--accent); font-weight: 600; }
 
 .cv-panel {
   position: relative;
@@ -625,7 +639,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wall-head .who .lt { font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-3); }
 .wall-head nav { display: flex; gap: 1.4rem; font-size: var(--step--1); }
 .wall-head nav a { color: var(--ink-2); }
-.wall-head nav a:hover, .wall-head nav a[aria-current] { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.wall-head nav a:hover { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.wall-head nav a[aria-current] { color: var(--accent); font-weight: 600; border-bottom-color: transparent; }
 
 .wall-intro {
   display: flex;
