@@ -864,9 +864,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .cert:last-child { border-bottom: 0; }
 
-/* a certificate with no document: the words stand on their own, no frame */
-.cert.no-thumb { grid-template-columns: minmax(0, 1fr); cursor: default; }
-.cert.no-thumb .t { font-weight: 500; }
+/* a row without a scan keeps its frame: the slot waits for the document */
+.cert.reserved { cursor: default; }
+.cert.reserved .thumb img { filter: none; }
 
 .cert .thumb {
   grid-row: 1 / span 2;

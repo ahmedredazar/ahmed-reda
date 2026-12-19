@@ -377,23 +377,22 @@
   function certList() {
     var wrap = el('div', 'certs');
     (window.__content.certs || []).forEach(function (c) {
-      /* a certificate with no scan is a line of text, never an empty frame */
+      /* the frame is in every row at the same size: the scan when there is
+         one, the site's own reserved-slot sheet when there is not */
       var hasScan = !!(c.image && String(V(c.image)).trim());
-      var a = hasScan ? el('a', 'cert') : el('div', 'cert no-thumb');
+      var a = hasScan ? el('a', 'cert') : el('div', 'cert reserved');
       if (hasScan) {
         a.href = c.image;
         a.setAttribute('data-cert', '');
         a.setAttribute('data-img', c.image);
       }
       a.setAttribute('data-caption', certCaption(c));
-      if (hasScan) {
-        var thumb = el('span', 'thumb');
-        var img = el('img');
-        img.src = c.image;
-        img.alt = '';
-        thumb.appendChild(img);
-        a.appendChild(thumb);
-      }
+      var thumb = el('span', 'thumb');
+      var img = el('img');
+      img.src = hasScan ? c.image : 'assets/cert/placeholder.svg';
+      img.alt = '';
+      thumb.appendChild(img);
+      a.appendChild(thumb);
       a.appendChild(field('span', 't', c.title));
       var m = el('span', 'm');
       m.appendChild(field('span', null, c.issuer));
