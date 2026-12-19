@@ -1352,3 +1352,11 @@ footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
 /* the line that says the CV file is not uploaded yet, at the upload field */
 .cvpdf-note { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; border: 1px solid var(--accent);
   border-radius: 10px; color: var(--accent); font-size: var(--step--1); }
+
+/* the CV pill in the bar: a small line beside the nav, not a button that
+   competes with it — tighter on desktop, still an easy tap on a phone */
+.head-cv .cv-pdf { font-size: 0.78rem; padding: 0.3rem 0.7rem; gap: 0.3rem; }
+.head-cv .cv-pdf .arr { font-size: 0.85em; }
+@media (max-width: 640px) {
+  .head-cv .cv-pdf { font-size: 0.8rem; padding: 0.42rem 0.8rem; }
+}
