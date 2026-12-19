@@ -564,9 +564,20 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     return 'فاضل ' + n + ' ثانية';
   }
 
+  /* the same shape, whatever order the database hands the keys back in */
+  function canon(x) {
+    if (Array.isArray(x)) return '[' + x.map(canon).join(',') + ']';
+    if (x && typeof x === 'object') {
+      return '{' + Object.keys(x).sort().map(function (k) { return JSON.stringify(k) + ':' + canon(x[k]); }).join(',') + '}';
+    }
+    return JSON.stringify(x === undefined ? null : x);
+  }
+
   function beginPublishWait(mode) {
     waitChecks = 0;
-    waitWrite({ mode: mode, at: Date.now() + (mode === 'gh' ? 75000 : 12000), stamp: Date.now() });
+    var snap = null;
+    try { snap = state ? canon(state.site) : null; } catch (e) { snap = null; }
+    waitWrite({ mode: mode, at: Date.now() + (mode === 'gh' ? 75000 : 12000), snap: snap });
     runPublishWait();
   }
 
@@ -620,20 +631,17 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   /* the public copy is the only thing that counts: the database row a visitor
      reads, or the content.json the Pages build serves */
   function landedCheck(w) {
+    if (!w.snap) return Promise.resolve(false);
     if (w.mode === 'gh') {
       return fetch('content.json?ts=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) {
-          if (!j) return false;
-          return !!(j.updated_at && w.stamp && new Date(j.updated_at).getTime() >= w.stamp);
-        })
+        .then(function (j) { return !!(j && canon(j.site) === w.snap); })
         .catch(function () { return false; });
     }
     if (!window.SB) return Promise.resolve(false);
-    return window.SB.content({ publicRead: true }).then(function (d) {
-      if (!d) return false;
-      return !!(d.updated_at && w.stamp && new Date(d.updated_at).getTime() >= w.stamp);
-    }).catch(function () { return false; });
+    return window.SB.content({ publicRead: true })
+      .then(function (d) { return !!(d && canon(d.site) === w.snap); })
+      .catch(function () { return false; });
   }
 
   var draftTimer = null;
@@ -2192,6 +2200,9 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       BASE_STATE = JSON.parse(JSON.stringify(db));
       renderAll();
       updateChip('live');
+      /* a publish that was already running when the page opened keeps its
+         countdown instead of being wiped by the "live" state above */
+      runPublishWait();
     }
     document.getElementById('lock').hidden = true;
     document.getElementById('editor').hidden = false;
