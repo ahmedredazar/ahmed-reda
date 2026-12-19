@@ -21,7 +21,8 @@
     "cover_name_en": "I'M AHMED REDA",
     "cover_role_en": "ARCHITECT",
     "cover_lede_en": "Turning architectural ideas into meaningful spaces through design, 3D modeling, and visualization.",
-    "cover_note_en": "Available for Freelance Projects"
+    "cover_note_en": "Available for Freelance Projects",
+    "links_slots": true
   },
   "sections": [
     {
@@ -476,14 +477,18 @@
       "name": "Instagram",
       "handle": "@ahmedredaza",
       "icon": "instagram",
-      "url": "https://www.instagram.com/ahmedredaza/"
+      "url": "https://www.instagram.com/ahmedredaza/",
+      "name_ar": "Instagram",
+      "name_en": "Instagram"
     },
     {
       "id": "threads",
       "name": "Threads",
       "handle": "@ahmedredaza",
       "icon": "threads",
-      "url": "https://www.threads.com/@ahmedredaza"
+      "url": "https://www.threads.com/@ahmedredaza",
+      "name_ar": "Threads",
+      "name_en": "Threads"
     },
     {
       "id": "whatsapp",
@@ -535,49 +540,63 @@
       "name": "Telegram",
       "handle": "@ahmedredazar",
       "icon": "telegram",
-      "url": "https://t.me/ahmedredazar"
+      "url": "https://t.me/ahmedredazar",
+      "name_ar": "Telegram",
+      "name_en": "Telegram"
     },
     {
       "id": "behance",
       "name": "Behance",
       "handle": "ahmedelzarkawy",
       "icon": "behance",
-      "url": "https://www.behance.net/ahmedelzarkawy"
+      "url": "https://www.behance.net/ahmedelzarkawy",
+      "name_ar": "Behance",
+      "name_en": "Behance"
     },
     {
       "id": "bluesky",
       "name": "Bluesky",
       "handle": "@ahmedredazar.bsky.social",
       "icon": "bluesky",
-      "url": "https://bsky.app/profile/ahmedredazar.bsky.social"
+      "url": "https://bsky.app/profile/ahmedredazar.bsky.social",
+      "name_ar": "Bluesky",
+      "name_en": "Bluesky"
     },
     {
       "id": "linkedin",
       "name": "LinkedIn",
       "handle": "ahmed-reda-18a0151b4",
       "icon": "linkedin",
-      "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4"
+      "url": "https://www.linkedin.com/in/ahmed-reda-18a0151b4",
+      "name_ar": "LinkedIn",
+      "name_en": "LinkedIn"
     },
     {
       "id": "snapchat",
       "name": "Snapchat",
       "handle": "ahmedreda.zar",
       "icon": "snapchat",
-      "url": "https://www.snapchat.com/add/ahmedreda.zar"
+      "url": "https://www.snapchat.com/add/ahmedreda.zar",
+      "name_ar": "Snapchat",
+      "name_en": "Snapchat"
     },
     {
       "id": "email",
       "name": "البريد",
       "handle": "ahmedredazark@gmail.com",
       "icon": "gmail",
-      "url": "mailto:ahmedredazark@gmail.com"
+      "url": "mailto:ahmedredazark@gmail.com",
+      "name_ar": "البريد",
+      "name_en": "البريد"
     },
     {
       "id": "proton",
       "name": "Proton Mail",
       "handle": "ahmdreda@proton.me",
       "icon": "proton",
-      "url": "mailto:ahmdreda@proton.me"
+      "url": "mailto:ahmdreda@proton.me",
+      "name_ar": "Proton Mail",
+      "name_en": "Proton Mail"
     }
   ],
   "en": {
