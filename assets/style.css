@@ -302,7 +302,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--ink-2);
 }
 
-.cv-hero .aside { max-width: 36ch; padding-block-end: 0.3rem; }
+.cv-hero .aside { max-width: 36ch; padding-block-end: 0.3rem; justify-self: end; }
 .cv-hero .aside p { color: var(--ink-2); font-size: var(--step-0); }
 .cv-hero .aside .avail {
   display: block;
@@ -878,7 +878,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .sheet-head { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; }
   .cv-hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.2rem; }
   .cv-hero .statement { font-size: var(--step-3); }
-  .cv-hero .aside { max-width: none; }
+  .cv-hero .aside { max-width: none; justify-self: start; }
   .cv-grid { grid-template-columns: minmax(0, 1fr); }
   .cv-grid > div + div { border-inline-start: 0; padding-inline-start: 0; }
   .sec { grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0 0.7rem; }
