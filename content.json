@@ -41,7 +41,8 @@
         {
           "name": "مشروع التخرج — تقدير",
           "when": "B+",
-          "note": "مركز أبحاث وإنتاج السيارات الكهربائية"
+          "note": "مركز أبحاث وإنتاج السيارات الكهربائية",
+          "note_url": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center"
         }
       ]
     },
@@ -566,7 +567,8 @@
           {
             "name": "Graduation project — grade",
             "when": "B+",
-            "note": "Electric Vehicle Research & Production Center"
+            "note": "Electric Vehicle Research & Production Center",
+            "note_url": "https://www.behance.net/gallery/258506527/Electric-Vehicle-Research-Production-Center"
           }
         ]
       },
