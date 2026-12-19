@@ -347,15 +347,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sec .item .name { font-weight: 500; }
 .sec .item .when { font-size: var(--step--1); color: var(--ink-3); letter-spacing: 0.04em; white-space: nowrap; }
 
-/* the courses carry both scripts on one line: Latin first, then the Arabic.
-   Each part is isolated so the dash and the two scripts never swap places,
-   and the pair wraps at spaces only, never inside a word. */
+/* a course carries both scripts: his language on the line, the other one
+   under it, smaller and quiet, so the pair reads together and nothing breaks
+   a phrase in half at any width */
 .sec .item.course { display: block; }
-.sec .item.course .name { display: block; line-height: 1.8; unicode-bidi: isolate;
-  overflow-wrap: break-word; word-break: normal; text-wrap: pretty; }
-.sec .item.course + .item.course { margin-block-start: 0.5rem; }
+.sec .item.course .name { display: block; line-height: 1.55; }
+.sec .item.course .c-p { display: block; font-weight: 500; }
+.sec .item.course .c-s { display: block; font-size: var(--step--1); color: var(--ink-3);
+  line-height: 1.6; unicode-bidi: isolate; }
+.sec .item.course .c-s::before { content: "\2013\00a0"; }
+.sec .item.course + .item.course { margin-block-start: 0.7rem; }
 @media (max-width: 560px) {
-  .sec .item.course .name { line-height: 1.9; font-size: var(--step--1); }
+  .sec .item.course .c-s { font-size: calc(var(--step--1) * 0.95); }
 }
 .sec .item .note { grid-column: 1 / -1; font-size: var(--step--1); color: var(--ink-2); line-height: 1.7; }
 /* the project name under the degree opens its gallery, in the same style as

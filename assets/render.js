@@ -242,6 +242,19 @@
     return frag;
   }
 
+  /* "3ds Max, Corona Renderer & V-Ray – ثري دي ماكس" -> {en: .., ar: ..} */
+  function splitPair(str) {
+    var parts = V(str).split(/\s+[\u2013\u2014-]\s+/);
+    if (parts.length < 2) return null;
+    var ar = '', en = '';
+    parts.forEach(function (p) {
+      if (/[\u0600-\u06FF]/.test(p)) ar += (ar ? ' ' : '') + p;
+      else en += (en ? ' ' : '') + p;
+    });
+    if (!ar || !en) return null;
+    return { ar: ar, en: en };
+  }
+
   function section(s, i) {
     var sec = el('section', 'sec');
     sec.appendChild(el('span', 'n num', pad(i + 1)));
@@ -254,8 +267,21 @@
       (s.body || []).filter(realText).forEach(function (p) { body.appendChild(field('p', null, p)); });
     } else if (s.kind === 'items') {
       (s.items || []).forEach(function (it) {
-        var row = el('div', s.id === 'courses' ? 'item course' : 'item');
-        row.appendChild(field('span', 'name', it.name));
+        var isCourse = s.id === 'courses';
+        var row = el('div', isCourse ? 'item course' : 'item');
+        /* a course is written as one line, English – Arabic. The column is
+           too narrow to hold the pair on one row without breaking a phrase
+           in half, so each part gets its own line: his language first, the
+           other one under it, small and quiet. */
+        var pair = isCourse ? splitPair(it.name) : null;
+        if (pair) {
+          var pairBox = el('span', 'name');
+          pairBox.appendChild(field('span', 'c-p', EN ? pair.en : pair.ar));
+          pairBox.appendChild(field('span', 'c-s', EN ? pair.ar : pair.en));
+          row.appendChild(pairBox);
+        } else {
+          row.appendChild(field('span', 'name', it.name));
+        }
         if (it.when) row.appendChild(field('span', 'when', it.when));
         if (it.note) {
           var noteEl = el('span', 'note', V(it.note));
