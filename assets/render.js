@@ -120,18 +120,27 @@
 
   /* ---- CV as a drawing sheet (direction A) -------------------------------- */
 
+  function renderSheet(data, app) {
+    var site = data.site;
 
-  /* the CV as a file: one line under the portfolio block, set like the link
-     beside it. With a file it downloads that language's PDF; without one it
-     opens the upload field. */
-  function cvFile(data) {
+    var hero = el('section', 'cv-hero');
+    var left = el('div');
+    left.appendChild(identity(site));
+
+    /* the CV as a file: in the bar for every reader. With a file it downloads
+       that language's PDF; without one it goes to the upload field */
     var pdf = (data.cv_pdf || {})[EN ? 'en' : 'ar'];
-    var dl = el('a', 'cv-dl');
+    var dl = el('a', 'cv-pdf');
     dl.setAttribute('aria-label', T.downloadCv);
-    dl.appendChild(el('span', null, T.downloadCv));
+    dl.appendChild(el('span', 'cv-pdf-full', T.downloadCv));
+    dl.insertAdjacentHTML('beforeend',
+      '<svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M12 3.5v10.2M12 13.7l3.9-3.9M12 13.7 8.1 9.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M4.6 17.2v1.1A2.4 2.4 0 0 0 7 20.7h10a2.4 2.4 0 0 0 2.4-2.4v-1.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
     if (!(pdf && V(pdf.url))) {
       dl.href = 'edit.html?cvpdf=' + (EN ? 'en' : 'ar') + '#cv-pdf';
       dl.title = T.cvMissing;
+      dl.classList.add('cv-pdf-empty');
     } else {
       var sep = V(pdf.url).indexOf('?') < 0 ? '?' : '&';
       dl.href = V(pdf.url) + sep + 'download=' + encodeURIComponent(V(pdf.name) || 'CV.pdf');
@@ -157,16 +166,14 @@
       });
     }
     dl.appendChild(el('span', 'arr', '\u2193'));
-    return dl;
-  }
-
-  function renderSheet(data, app) {
-    var site = data.site;
-
-    var hero = el('section', 'cv-hero');
-    var left = el('div');
-    left.appendChild(identity(site));
-
+    /* the bar carries it: it sits with the name and the nav, and only the
+       old board page, which has no bar, keeps it under the name */
+    var nav = document.querySelector('.sheet-head nav');
+    if (nav) nav.appendChild(dl);
+    else {
+      var slot = document.querySelector('.head-cv');
+      if (slot) slot.appendChild(dl); else left.appendChild(dl);
+    }
 
     var aside = el('div', 'aside');
     if (site.hero_note_ar) aside.appendChild(field('p', null, site.hero_note_ar));
@@ -184,12 +191,6 @@
     app.appendChild(grid);
 
     app.appendChild(worksCta(data));
-
-    /* the CV file sits under that block, on its own line, reading like the
-       link above it */
-    var dlRow = el('div', 'cv-dl-row');
-    dlRow.appendChild(cvFile(data));
-    app.appendChild(dlRow);
     app.appendChild(sheetFoot(site));
   }
 
