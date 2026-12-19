@@ -1270,3 +1270,24 @@ body.has-bg .wall figure { background-color: var(--paper); }
   .foot-sign { padding-block: 0.2rem; }
   .foot-sign .signature { width: clamp(5.5rem, 24vw, 7rem); }
 }
+
+/* ---- graduation project: Behance button and full-width boards -------------- */
+.behance-btn { display: inline-flex; align-items: center; gap: 0.45rem; margin-block-start: 1.2rem;
+  padding: 0.5rem 0.95rem; border: 1px solid var(--rule); border-radius: 999px;
+  font-size: var(--step--1); color: var(--ink-2); text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease; }
+.behance-btn:hover { color: var(--accent); border-color: var(--accent); }
+.behance-btn .arr { font-size: 0.95em; line-height: 1; }
+.proj-idea img { width: 100%; height: auto; display: block; }
+.boards-stack { display: grid; gap: clamp(1rem, 2.4vw, 1.8rem);
+  margin-block: clamp(1.2rem, 2.6vw, 2rem) 0; }
+.boards-stack figure { margin: 0; }
+.boards-stack img { width: 100%; height: auto; display: block; }
+.boards-stack figcaption { margin-block-start: 0.55rem; font-size: var(--step--1); color: var(--ink-3); }
+.proj-body .text p[dir="ltr"] { text-align: left; }
+
+/* a long Latin project title wraps instead of pushing the sheet sideways */
+@media (max-width: 640px) {
+  .proj-head .lockup .lt { flex-wrap: wrap; }
+  .proj-head .lockup .lt .en { white-space: normal; letter-spacing: 0.12em; }
+}

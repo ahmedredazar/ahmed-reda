@@ -16,7 +16,8 @@
     drawing: 'Drawing — awaiting file', portrait: 'Your portrait — awaiting file',
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
     backAll: '← All work', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
-    contactTitle: 'Contact', projectsTitle: 'Work'
+    contactTitle: 'Contact', projectsTitle: 'Work',
+    behance: 'Full project on Behance'
   } : {
     works: 'الأعمال', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
     open: 'افتح ←',
@@ -25,7 +26,8 @@
     drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
     backAll: '→ كل الأعمال', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
-    contactTitle: 'تواصل', projectsTitle: 'الأعمال'
+    contactTitle: 'تواصل', projectsTitle: 'الأعمال',
+    behance: 'المشروع كامل على Behance'
   };
   /* every internal link keeps the reader in the language they are reading */
   function page(name) { return EN ? name.replace('.html', '-en.html') : name; }
@@ -446,6 +448,15 @@
     if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
     if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
     head.appendChild(meta);
+    if (V(p.behance)) {
+      var bb = el('a', 'behance-btn');
+      bb.href = V(p.behance);
+      bb.target = '_blank';
+      bb.rel = 'noopener noreferrer';
+      bb.appendChild(el('span', null, T.behance));
+      bb.appendChild(el('span', 'arr', '\u2197'));
+      head.appendChild(bb);
+    }
     app.appendChild(head);
 
     var fig = el('figure', 'proj-figure');
@@ -459,7 +470,12 @@
     if (paras.length || factRows.length) {
       var bodyWrap = el('div', 'proj-body');
       var text = el('div', 'text');
-      paras.forEach(function (par) { text.appendChild(field('p', null, par)); });
+      paras.forEach(function (par) {
+        var pe = field('p', null, par);
+        /* a Latin paragraph keeps its own direction inside the Arabic sheet */
+        if (/^[\x20-\x7F]/.test(V(par))) pe.setAttribute('dir', 'ltr');
+        text.appendChild(pe);
+      });
       bodyWrap.appendChild(text);
       if (factRows.length) {
         var facts = el('div', 'facts');
@@ -476,6 +492,17 @@
       app.appendChild(bodyWrap);
     }
 
+    /* the idea board sits on its own, right under the description */
+    if (V(p.idea)) {
+      var ideaFig = el('figure', 'proj-figure proj-idea');
+      var ideaImg = el('img');
+      ideaImg.src = V(p.idea);
+      ideaImg.alt = '';
+      ideaImg.loading = 'lazy';
+      ideaFig.appendChild(ideaImg);
+      app.appendChild(ideaFig);
+    }
+
     /* the plan has its own place: on the paper itself, no frame, no card */
     if (realText(p.plan) && V(p.plan)) {
       var planFig = el('figure', 'proj-plan');
@@ -487,8 +514,24 @@
       app.appendChild(planFig);
     }
 
+    /* the boards of the graduation project run full width, one under the other */
+    if (p.boards && p.boards.length) {
+      var stack = el('div', 'boards-stack');
+      p.boards.forEach(function (b) {
+        var bf = el('figure');
+        var bi = el('img');
+        bi.src = V(b.src);
+        bi.alt = V(b.caption) || '';
+        bi.loading = 'lazy';
+        bf.appendChild(bi);
+        if (V(b.caption)) bf.appendChild(el('figcaption', null, V(b.caption)));
+        stack.appendChild(bf);
+      });
+      app.appendChild(stack);
+    }
+
     /* Every secondary image shares this grid and opens its own page. */
-    var shots = projectShots(p);
+    var shots = p.boards && p.boards.length ? [] : projectShots(p);
     if (shots.length) {
       var grid = el('div', 'wall proj-gal');
       shots.forEach(function (shot, i) {
@@ -536,12 +579,31 @@
      net for when it is paused, empty or unreachable */
   function loadContent() {
     var fromDb = (window.SB && window.SB.content) ? window.SB.content() : Promise.resolve(null);
-    return fromDb.then(function (db) {
-      if (db && db.site) return db;
-      return fetch('content.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); });
-    }).catch(function () {
-      return fetch('content.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); });
-    });
+    var fromFile = fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return null; });
+    return Promise.all([fromDb.catch(function () { return null; }), fromFile])
+      .then(function (out) {
+        var db = out[0], file = out[1];
+        if (!db || !db.site) return file;
+        /* a project that only exists in the repo file still reaches the wall:
+           the database stays the source of truth for everything it holds */
+        if (file && file.projects && file.projects.length) {
+          var have = {};
+          db.projects.forEach(function (p) { have[p.slug] = 1; });
+          var extra = file.projects.filter(function (p) { return !have[p.slug]; });
+          if (extra.length) {
+            db.projects = extra.concat(db.projects);
+            db.en = db.en || {};
+            db.en.projects = db.en.projects || [];
+            var haveEn = {};
+            db.en.projects.forEach(function (p) { haveEn[p.slug] = 1; });
+            var extraEn = ((file.en && file.en.projects) || []).filter(function (p) { return !haveEn[p.slug]; });
+            db.en.projects = extraEn.concat(db.en.projects);
+          }
+        }
+        return db;
+      });
   }
 
   loadContent()
