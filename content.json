@@ -48,38 +48,9 @@
     {
       "id": "strengths",
       "title": "نقاط القوة",
-      "kind": "items",
-      "items": [
-        {
-          "name": "التفكير التصميمي"
-        },
-        {
-          "name": "التحليل المعماري"
-        },
-        {
-          "name": "تطوير المفاهيم التصميمية"
-        },
-        {
-          "name": "حل المشكلات التصميمية"
-        },
-        {
-          "name": "فهم الفراغات والعلاقات الوظيفية"
-        },
-        {
-          "name": "الدقة في إعداد الرسومات"
-        },
-        {
-          "name": "البحث الأكاديمي"
-        },
-        {
-          "name": "العرض والتقديم المعماري"
-        },
-        {
-          "name": "التفكير النقدي"
-        },
-        {
-          "name": "الابتكار في التصميم"
-        }
+      "kind": "text",
+      "body": [
+        "التفكير التصميمي – التحليل المعماري – تطوير المفاهيم التصميمية – حل المشكلات التصميمية – فهم الفراغات والعلاقات الوظيفية – الدقة في إعداد الرسومات – البحث الأكاديمي – العرض والتقديم المعماري – التفكير النقدي – الابتكار في التصميم."
       ]
     },
     {
@@ -675,38 +646,9 @@
       {
         "id": "strengths",
         "title": "Strengths",
-        "kind": "items",
-        "items": [
-          {
-            "name": "Design Thinking"
-          },
-          {
-            "name": "Architectural Analysis"
-          },
-          {
-            "name": "Concept Development"
-          },
-          {
-            "name": "Design Problem Solving"
-          },
-          {
-            "name": "Understanding Spaces & Functional Relationships"
-          },
-          {
-            "name": "Precision in Drawing Production"
-          },
-          {
-            "name": "Academic Research"
-          },
-          {
-            "name": "Architectural Presentation"
-          },
-          {
-            "name": "Critical Thinking"
-          },
-          {
-            "name": "Design Innovation"
-          }
+        "kind": "text",
+        "body": [
+          "Design Thinking – Architectural Analysis – Concept Development – Design Problem Solving – Spatial & Functional Understanding – Technical Drawing Accuracy – Academic Research – Architectural Presentation – Critical Thinking – Design Innovation."
         ]
       },
       {
