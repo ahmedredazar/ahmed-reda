@@ -148,10 +148,13 @@
              in a new tab so the CV stays where it is */
           if (it.note_url) {
             noteEl.textContent = '';
-            var noteLink = el('a', null, V(it.note));
+            var noteLink = el('a', null, V(it.note) + ' ');
             noteLink.href = V(it.note_url);
             noteLink.target = '_blank';
             noteLink.rel = 'noopener noreferrer';
+            var noteArr = el('span', 'arr', EN ? '\u2192' : '\u2190');
+            noteArr.setAttribute('aria-hidden', 'true');
+            noteLink.appendChild(noteArr);
             noteEl.appendChild(noteLink);
           }
           row.appendChild(noteEl);
