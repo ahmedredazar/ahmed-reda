@@ -1476,3 +1476,18 @@ footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
    name, and every item in the bar is centred on the same line */
 .sheet-head nav { align-items: center; }
 .sheet-head nav a.cv-pdf { margin-block-start: 0; margin-block-end: 0; }
+
+/* the CV file under the portfolio block: a plain line, the same voice as the
+   link beside it, no box */
+.cv-dl-row { display: flex; justify-content: flex-end; margin-block-start: 0.55rem; }
+.cv-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.cv-dl:hover, .cv-dl:focus-visible { color: var(--accent); }
+.cv-dl .arr { font-size: 0.95em; line-height: 1; }
+@media print { .cv-dl-row { display: none; } }
