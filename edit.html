@@ -849,7 +849,8 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   function status(msg, cls) {
     if (!statusEl) return;
     statusEl.textContent = msg;
-    statusEl.className = 'status' + (cls ? ' ' + cls : '');
+    /* keep the popover class: without it the sentence falls back into the row */
+    statusEl.className = 'ed-pop status' + (cls ? ' ' + cls : '');
     if (lastCommit && cls !== 'err') {
       var a = el('a');
       a.href = lastCommit.url;
