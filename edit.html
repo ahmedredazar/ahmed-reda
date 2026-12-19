@@ -859,21 +859,18 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   }
 
   /* ---- the cover ---------------------------------------------------------
-     The landing page is four steps in his words: greeting, name, role, then the
-     sentence, and in English the availability note. Each one is its own field so
-     he edits the steps, not a paragraph, and the preview under them uses the
-     cover's own classes: this page shows the same shape the page shows.
-     A line he has never touched opens on the copy already on the site. */
+     The Arabic landing page is four steps in his words: greeting, name, role,
+     then the sentence. The English one is a single word: Welcome. Each one is
+     its own field so he edits the steps, not a paragraph, and the preview under
+     them uses the cover's own classes: this page shows the same shape the page
+     shows. A line he has never touched opens on the copy already on the site. */
   var COVER_FIELDS = [
     ['cover_greeting_ar', 'التحية — السطر الأول', {}],
     ['cover_name_ar', 'الاسم — السطر الثاني', {}],
     ['cover_role_ar', 'المسمى — السطر الثالث', {}],
     ['cover_lede_ar', 'الجملة — تحتها', { multiline: true }],
-    ['cover_greeting_en', 'التحية بالإنجليزي', { dir: 'ltr' }],
-    ['cover_name_en', 'الاسم بالإنجليزي', { dir: 'ltr' }],
-    ['cover_role_en', 'المسمى بالإنجليزي', { dir: 'ltr' }],
-    ['cover_lede_en', 'الجملة بالإنجليزي', { dir: 'ltr', multiline: true }],
-    ['cover_note_en', 'سطر الإتاحة بالإنجليزي', { dir: 'ltr' }],
+    /* the English cover says one word now, so it has one field */
+    ['cover_welcome_en', 'كلمة الترحيب بالإنجليزي', { dir: 'ltr', placeholder: 'Welcome' }],
 
     /* the four numbered rows under them: title, the line under it, and where
        the row goes. Nothing on the cover is out of his reach now. */
@@ -909,11 +906,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     cover_name_ar: 'أنا أحمد رضا',
     cover_role_ar: 'مهندس معماري',
     cover_lede_ar: 'أحوّل الأفكار المعمارية إلى مساحات مميزة من خلال التصميم والنمذجة والإظهار ثلاثي الأبعاد.',
-    cover_greeting_en: 'HELLO',
-    cover_name_en: "I'M AHMED REDA",
-    cover_role_en: 'ARCHITECT',
-    cover_lede_en: 'Turning architectural ideas into meaningful spaces through design, 3D modeling, and visualization.',
-    cover_note_en: 'Available for Freelance Projects',
+    cover_welcome_en: 'Welcome',
     cover_e1_t: 'السيرة',
     cover_e1_s: 'السيرة الذاتية، الخبرة، والشهادات',
     cover_e1_url: 'cv.html',
@@ -963,7 +956,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     if (!box || !state || !state.site) return;
     box.innerHTML = '';
     box.appendChild(coverColumn('عربي', 'ar', ['cover_greeting_ar', 'cover_name_ar', 'cover_role_ar', 'cover_lede_ar']));
-    box.appendChild(coverColumn('إنجليزي', 'en', ['cover_greeting_en', 'cover_name_en', 'cover_role_en', 'cover_lede_en', 'cover_note_en']));
+    box.appendChild(coverColumn('إنجليزي', 'en', ['cover_welcome_en']));
   }
 
   function coverColumn(label, lang, keys) {
@@ -974,7 +967,8 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     keys.forEach(function (key, i) {
       var raw = state.site[key];
       var text = getV(raw).trim();
-      var p = el('p', COVER_STEPS[i], text || '…');
+      /* the English cover's one word is set in the class the page sets it in */
+      var p = el('p', key === 'cover_welcome_en' ? 'welcome-word' : COVER_STEPS[i], text || '…');
       if (!text || isPh(raw)) p.classList.add('is-ph');
       inner.appendChild(p);
     });
