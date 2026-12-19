@@ -75,6 +75,9 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
           border: 1px solid var(--rule); color: var(--ink-3); }
   .chip.dirty { color: var(--accent); border-color: currentColor; }
   .chip.live { color: #2f6b3a; border-color: currentColor; }
+  .pub-wait { font-size: var(--step--1); color: var(--ink-2); font-variant-numeric: tabular-nums;
+              min-width: 8.5rem; }
+  .pub-wait.is-late { color: #8a5a00; }
   .draft-banner { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: center;
                   text-align: center;
                   margin-block: 1rem; padding: .8rem 1rem; border: 1px solid var(--accent);
@@ -392,7 +395,9 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
         <span class="langnote" id="langnote" hidden></span>
       </div>
       <div class="ed-pub">
+        <button class="btn" id="publish" type="button">احفظ وانشر</button>
         <span class="chip" id="state-chip">محفوظ على جهازك</span>
+        <span class="pub-wait" id="publish-countdown" hidden></span>
       </div>
     </div>
     <p class="status" id="status">جاهز.</p>
@@ -491,9 +496,8 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       الصور تحتاج التوكن، لأنها تُرفع مع النشر.
     </p>
     <div class="panel-actions">
-      <button class="btn" id="publish" type="button">احفظ وانشر</button>
       <button class="btn ghost quiet" id="download" type="button">تنزيل نسخة</button>
-      <span class="panel-note">«احفظ وانشر» بيحفظ كل الصفحات مع بعض، زي ما هي دايماً.</span>
+      <span class="panel-note">«احفظ وانشر» فوق في الشريط — بيحفظ كل الصفحات مع بعض، زي ما هي دايماً.</span>
     </div>
   </section>
 
@@ -533,6 +537,103 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       : mode === 'live' ? 'منشور على الموقع'
       : mode === 'busy' ? 'بينشر…'
       : 'محفوظ على جهازك';
+  }
+
+  /* ---- the wait after «احفظ وانشر» ---------------------------------------
+     The database answers at once, the repo file waits for the Pages build, so
+     the estimate differs by route. The bar counts it down in seconds and only
+     says «منشور على الموقع» when the public copy really carries the change:
+     the timer is an estimate, the check at the end is the truth. It survives a
+     reload, so a publish already in flight shows its remaining time too. */
+  var WAIT_KEY = 'publish-wait-v1';
+  var waitTimer = null, waitChecks = 0;
+
+  function waitRead() {
+    try { return JSON.parse(localStorage.getItem(WAIT_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function waitWrite(w) {
+    try { if (w) localStorage.setItem(WAIT_KEY, JSON.stringify(w)); else localStorage.removeItem(WAIT_KEY); } catch (e) {}
+  }
+  function waitBox() { return document.getElementById('publish-countdown'); }
+
+  /* «فاضل ثانية» / «فاضل ثانيتين» / «فاضل ٥ ثواني» / «فاضل ٤٢ ثانية» */
+  function secondsLeft(n) {
+    if (n === 1) return 'فاضل ثانية';
+    if (n === 2) return 'فاضل ثانيتين';
+    if (n <= 10) return 'فاضل ' + n + ' ثواني';
+    return 'فاضل ' + n + ' ثانية';
+  }
+
+  function beginPublishWait(mode) {
+    waitChecks = 0;
+    waitWrite({ mode: mode, at: Date.now() + (mode === 'gh' ? 75000 : 12000), stamp: Date.now() });
+    runPublishWait();
+  }
+
+  function stopPublishWait() {
+    clearTimeout(waitTimer);
+    var box = waitBox();
+    if (box) { box.hidden = true; box.textContent = ''; box.classList.remove('is-late'); }
+    waitWrite(null);
+  }
+
+  function finishPublishWait() {
+    stopPublishWait();
+    updateChip('live');
+  }
+
+  function runPublishWait() {
+    var w = waitRead(), box = waitBox();
+    if (!box) return;
+    if (!w) { box.hidden = true; return; }
+    var left = Math.ceil((w.at - Date.now()) / 1000);
+    if (left > 0) {
+      box.hidden = false;
+      box.classList.remove('is-late');
+      box.textContent = secondsLeft(left);
+      updateChip('busy');
+      clearTimeout(waitTimer);
+      waitTimer = setTimeout(runPublishWait, 1000);
+      return;
+    }
+    box.hidden = false;
+    box.classList.add('is-late');
+    box.textContent = 'بتأكد إن الصفحه اتحدثت…';
+    landedCheck(w).then(function (ok) {
+      if (ok) {
+        finishPublishWait();
+        status('اتنشر ✓ الصفحه بقت لايف.', 'ok');
+        return;
+      }
+      waitChecks++;
+      if (waitChecks <= 15) {
+        clearTimeout(waitTimer);
+        waitTimer = setTimeout(runPublishWait, 4000);
+      } else {
+        stopPublishWait();
+        updateChip('dirty');
+        status('النشر اتأخر أكتر من المتوقع. افتح الصفحه وشوف، ولو التغيير مش ظاهر جرّب تنشر تاني.', 'warn');
+      }
+    });
+  }
+
+  /* the public copy is the only thing that counts: the database row a visitor
+     reads, or the content.json the Pages build serves */
+  function landedCheck(w) {
+    if (w.mode === 'gh') {
+      return fetch('content.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j) return false;
+          return !!(j.updated_at && w.stamp && new Date(j.updated_at).getTime() >= w.stamp);
+        })
+        .catch(function () { return false; });
+    }
+    if (!window.SB) return Promise.resolve(false);
+    return window.SB.content({ publicRead: true }).then(function (d) {
+      if (!d) return false;
+      return !!(d.updated_at && w.stamp && new Date(d.updated_at).getTime() >= w.stamp);
+    }).catch(function () { return false; });
   }
 
   var draftTimer = null;
@@ -2395,9 +2496,10 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       clearDraft();
       dirty = false;
       renderAll();
-      updateChip('live');
+      finishPublishWait();
       status('اتحفظ ✓ واتأكدت إن الصور والفيديو على النسخة المنشورة.', 'ok');
     } else {
+      stopPublishWait();
       updateChip('dirty');
       status('الحفظ اترد عليه، لكن النسخة اللي قدام الزوار مختلفة أو ما رجعتش. تعديلاتك لسه هنا. ما تنشرش تاني قبل المراجعة.', 'warn');
     }
@@ -2412,12 +2514,14 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     var btn = document.getElementById('publish');
     status('بدأت النشر…', 'busy');
     updateChip('busy');
+    beginPublishWait((currentUser && window.SB && window.SB.session()) ? 'db' : 'gh');
     if (btn) btn.disabled = true;
 
     if (currentUser && window.SB && window.SB.session()) {
       try {
         await publishToDb();
       } catch (e) {
+        stopPublishWait();
         updateChip('dirty');
         status(e.noWrite ? e.message : 'النشر ما اتأكدش. تعديلاتك لسه قدامك. راجع حالة الموقع قبل ما تجرّب تاني.', 'err');
       }
@@ -2481,7 +2585,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
 
       var secs = await waitForSite(JSON.stringify(state, null, 2));
       BASE_STATE = JSON.parse(JSON.stringify(state));
-      clearDraft(); dirty = false; updateChip('live');
+      clearDraft(); dirty = false; finishPublishWait();
       if (secs) status('اتنشر ✓' + mergedNote + ' وظهر على الموقع بعد ' + secs + ' ثانية. لو الصفحة مفتوحة عندك، اعمل تحديث لها.', 'ok');
       else status('اتنشر ✓ على GitHub، لكن الموقع لسه بيوري النسخة القديمة بعد ٣ دقايق. التغيير مش ضايع: افتح النسخة وشوف حالة النشر، أو جرّب تحديث الصفحة بعد شوية.', 'warn');
     } catch (e) {
@@ -2729,6 +2833,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   });
 
   document.getElementById('publish').addEventListener('click', publish);
+  runPublishWait();
   document.getElementById('download').addEventListener('click', download);
 
   document.getElementById('save-token').addEventListener('click', function () {
@@ -2793,18 +2898,8 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       b.addEventListener('click', function () { showPanel(t[0]); });
       bar.appendChild(b);
     });
-    /* the publish page already carries its own two buttons in the markup */
-    TABS.forEach(function (t) {
-      var p = panelOf(t[0]);
-      if (!p || t[0] === 'publish' || p.querySelector('.panel-actions')) return;
-      var row = el('div', 'panel-actions');
-      var b = el('button', 'btn', 'احفظ وانشر');
-      b.type = 'button';
-      b.addEventListener('click', publish);
-      row.appendChild(b);
-      row.appendChild(el('span', 'panel-note', 'بيحفظ كل الصفحات مع بعض، زي ما هي دايماً.'));
-      p.appendChild(row);
-    });
+    /* one publish button, in the bar at the top: nothing to hunt for at the
+       foot of a long page, and no second copy of the same action */
     showPanel((location.hash || '').replace(/^#\//, '') || TABS[0][0]);
   }
 
