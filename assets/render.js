@@ -582,6 +582,8 @@
 
     var grid = el('div', 'social-grid');
     (data.links || []).forEach(function (l) {
+      /* a slot he has not opened yet stays off the page: no link, no button */
+      if (!l || l.off || !l.url) return;
       var a = el('a', 'sbtn');
       a.href = l.url;
       var isMail = l.url.indexOf('mailto:') === 0;

@@ -169,6 +169,10 @@
     -webkit-mask-size: contain; mask-size: contain;
   }
   .acct-mark .mk svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+  .onoff { display: inline-flex; align-items: center; gap: .35rem; font-size: var(--step--1);
+           color: var(--ink-3); flex: none; cursor: pointer; }
+  .onoff input { width: 1rem; height: 1rem; accent-color: var(--accent); }
+  .is-off-ttl { color: var(--ink-3); }
   .group > h2 {
     font-family: var(--font-display); font-weight: 600; font-size: var(--step-1);
     margin-block-end: 0.2rem;
@@ -475,7 +479,7 @@
   </div>
 </main>
 
-<script src="assets/icons.js?v=a07de63d" defer></script>
+<script src="assets/icons.js?v=b8e4bb55" defer></script>
 <script src="assets/db.js?v=4cc10b12"></script>
 <script>
 (function () {
@@ -1019,9 +1023,26 @@
      page, and a button he adds lands at the end where he can see it. */
   var ICON_CHOICES = [
     ['instagram', 'إنستجرام'], ['threads', 'ثريدز'], ['facebook', 'فيسبوك'],
+    ['x', 'إكس (تويتر)'], ['tiktok', 'تيك توك'], ['youtube', 'يوتيوب'],
+    ['snapchat', 'سناب شات'], ['pinterest', 'بينترست'], ['behance', 'بيهانس'],
+    ['artstation', 'آرت ستيشن'], ['dribbble', 'دريبل'], ['vimeo', 'فيميو'],
+    ['linkedin', 'لينكدإن'], ['github', 'جيت هاب'], ['figma', 'فيجما'],
+    ['substack', 'سبستاك'], ['reddit', 'ريديت'], ['spotify', 'سبوتيفاي'],
     ['whatsapp', 'واتساب'], ['telegram', 'تليجرام'], ['phone', 'تليفون'],
-    ['behance', 'بيهانس'], ['bluesky', 'بلوسكاي'], ['snapchat', 'سناب شات'],
-    ['linkedin', 'لينكدإن'], ['gmail', 'جيميل'], ['proton', 'بروتون'], ['mail', 'بريد']
+    ['bluesky', 'بلوسكاي'], ['gmail', 'جيميل'], ['proton', 'بروتون'], ['mail', 'بريد']
+  ];
+
+  /* the accounts he has not opened yet: a slot per platform, switched off,
+     waiting in the editor. It reaches the page the moment he fills the link
+     and turns it on, no code and no new build. */
+  var LINK_SLOTS = [
+    { id: 'x', icon: 'x', name_ar: 'إكس', name_en: 'X' },
+    { id: 'tiktok', icon: 'tiktok', name_ar: 'تيك توك', name_en: 'TikTok' },
+    { id: 'youtube', icon: 'youtube', name_ar: 'يوتيوب', name_en: 'YouTube' },
+    { id: 'pinterest', icon: 'pinterest', name_ar: 'بينترست', name_en: 'Pinterest' },
+    { id: 'artstation', icon: 'artstation', name_ar: 'آرت ستيشن', name_en: 'ArtStation' },
+    { id: 'dribbble', icon: 'dribbble', name_ar: 'دريبل', name_en: 'Dribbble' },
+    { id: 'vimeo', icon: 'vimeo', name_ar: 'فيميو', name_en: 'Vimeo' }
   ];
 
   function iconMark(name) {
@@ -1046,6 +1067,21 @@
     var box = document.getElementById('accounts');
     if (!box) return;
     if (!Array.isArray(state.links)) state.links = [];
+    /* the slots are added once, then they are his to keep, fill or delete */
+    if (state.site && !state.site.links_slots) {
+      LINK_SLOTS.forEach(function (s2) {
+        var there = state.links.some(function (l) { return l && l.id === s2.id; });
+        if (there) return;
+        state.links.push({
+          id: s2.id, name: s2.name_en, name_ar: s2.name_ar, name_en: s2.name_en,
+          handle: '', icon: s2.icon, url: '', off: true
+        });
+      });
+      state.site.links_slots = true;
+      dirty = true;
+      updateChip('dirty');
+      saveDraftSoon();
+    }
     box.innerHTML = '';
     state.links.forEach(function (l, i) {
       /* a link that only ever carried one name opens with that name in both
@@ -1058,7 +1094,28 @@
       head.appendChild(iconMark(getV(l.icon)));
       var label = getV(l.name_ar) || getV(l.name) || getV(l.name_en) || 'حساب بلا اسم';
       var handle = getV(l.handle);
-      head.appendChild(el('span', 'ttl', (i + 1) + ' — ' + label + (handle ? ' · ' + handle : '')));
+      var ttl = el('span', 'ttl', (i + 1) + ' — ' + label + (handle ? ' · ' + handle : ''));
+      if (l.off) {
+        ttl.textContent = (i + 1) + ' — ' + label + ' · مقفول';
+        ttl.classList.add('is-off-ttl');
+      }
+      head.appendChild(ttl);
+
+      /* on or off the page: a slot he has not opened yet stays off */
+      var onWrap = el('label', 'onoff');
+      var on = el('input');
+      on.type = 'checkbox';
+      on.checked = !l.off;
+      onWrap.appendChild(on);
+      onWrap.appendChild(document.createTextNode('يظهر'));
+      on.addEventListener('change', function () {
+        l.off = !on.checked;
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+        renderAccounts();
+      });
+      head.appendChild(onWrap);
 
       var move = el('span', 'move');
       [['↑', -1, 'فوق'], ['↓', 1, 'تحت']].forEach(function (m) {
@@ -2597,7 +2654,7 @@
     if (!Array.isArray(state.links)) state.links = [];
     state.links.push({
       id: 'l-' + Date.now().toString(36), name: '', name_ar: '', name_en: '',
-      handle: '', icon: 'instagram', url: 'https://'
+      handle: '', icon: 'instagram', url: '', off: true
     });
     dirty = true;
     updateChip('dirty');
