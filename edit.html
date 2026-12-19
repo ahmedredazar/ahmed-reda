@@ -1078,9 +1078,14 @@
         });
       });
       state.site.links_slots = true;
-      dirty = true;
-      updateChip('dirty');
-      saveDraftSoon();
+      /* before the database copy is in hand this stays silent: a page that
+         said it had unsaved work would stop the editor from loading the
+         published record at all */
+      if (hydrated) {
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+      }
     }
     box.innerHTML = '';
     state.links.forEach(function (l, i) {
