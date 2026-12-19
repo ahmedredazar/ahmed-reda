@@ -1393,3 +1393,16 @@ footer .copy { font-size: 1.15em; letter-spacing: 0.08em; }
   .sheet-head nav a.lang,
   .head-cv .cv-pdf { height: 1.95rem; padding: 0 0.72rem; font-size: 0.78rem; }
 }
+
+/* one more step down, the pair still moving together */
+.sheet-head nav a.lang,
+.head-cv .cv-pdf {
+  height: 1.55rem;
+  padding: 0 0.52rem;
+  font-size: 0.7rem;
+  gap: 0.24rem;
+}
+@media (max-width: 640px) {
+  .sheet-head nav a.lang,
+  .head-cv .cv-pdf { height: 1.75rem; padding: 0 0.6rem; font-size: 0.74rem; }
+}
