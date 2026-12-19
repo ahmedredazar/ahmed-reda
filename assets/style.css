@@ -806,17 +806,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .proj-page { display: flex; flex-direction: column; min-height: 62vh; }
 .proj-page .wall-foot { margin-block-start: auto; }
 .proj-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: 0.6rem 1.3rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0.9rem; text-align: center;
   padding-block: clamp(1.6rem, 3.4vw, 2.6rem) clamp(1.4rem, 3vw, 2.2rem);
 }
+/* the name owns the width of the page, on a line of its own */
+.proj-bar .lockup { --lk-size: var(--step-3); --lk-bar: 2rem; max-width: 100%; }
+/* the row under it: the way back, the line, the full project */
+.proj-bar .proj-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 0.5rem 1.3rem;
+}
 .proj-bar .back { margin: 0; }
-.proj-bar .lockup { --lk-size: var(--step-2); --lk-bar: 1.4rem; max-width: 100%; }
 .proj-bar .meta { margin: 0; justify-content: center; }
 .proj-bar .behance-btn { margin: 0; }
 @media (max-width: 640px) {
-  .proj-bar { gap: 0.55rem 0.9rem; }
-  .proj-bar .lockup { --lk-size: var(--step-1); }
+  .proj-bar { gap: 0.7rem; }
+  .proj-bar .lockup { --lk-size: var(--step-2); }
+  .proj-bar .proj-row { gap: 0.45rem 0.8rem; }
 }
 
 .proj-figure { margin: 0; padding-block: clamp(1.2rem, 2.6vw, 2rem); }

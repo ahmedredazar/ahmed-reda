@@ -681,13 +681,8 @@
     if (!t) return;
     t.style.whiteSpace = 'nowrap';
     t.style.fontSize = '';
-    var others = 0, n = 0, gap = parseFloat(getComputedStyle(box).columnGap) || 0;
-    Array.prototype.forEach.call(box.children, function (c) {
-      if (c === lock) return;
-      others += c.getBoundingClientRect().width; n++;
-    });
-    var avail = box.clientWidth - others - gap * n;
-    if (avail < box.clientWidth * 0.35) avail = box.clientWidth;
+    /* the name has its own line, so the whole width is available to it */
+    var avail = box.clientWidth;
     var size = parseFloat(getComputedStyle(t).fontSize), guard = 0;
     while (t.scrollWidth > avail && size > 12 && guard++ < 90) {
       size -= 1;
@@ -723,14 +718,17 @@
 
     app.classList.add('proj-page');
     var head = el('div', 'proj-head proj-bar');
+    /* the name has the width of the page to itself */
+    head.appendChild(lockup(p.ar, p.en));
+    /* and the row under it carries the way back, the line and the full project */
+    var row = el('div', 'proj-row');
     var back = el('a', 'back', T.backAll);
     back.href = page('work.html');
-    head.appendChild(back);
-    head.appendChild(lockup(p.ar, p.en));
+    row.appendChild(back);
     var meta = el('div', 'meta');
     if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
     if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
-    head.appendChild(meta);
+    row.appendChild(meta);
     if (V(p.behance)) {
       var bb = el('a', 'behance-btn');
       bb.href = V(p.behance);
@@ -738,8 +736,9 @@
       bb.rel = 'noopener noreferrer';
       bb.appendChild(el('span', null, T.behance));
       bb.appendChild(el('span', 'arr', '\u2197'));
-      head.appendChild(bb);
+      row.appendChild(bb);
     }
+    head.appendChild(row);
     app.appendChild(head);
     fitTitle(head);
     window.addEventListener('resize', function () { fitTitle(head); });
