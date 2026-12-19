@@ -439,7 +439,7 @@
  "certs": [
   {
    "title": "شهادة BIM — Revit",
-   "issuer": "كريتيف",
+   "issuer": "ESB BIM",
    "year": "2025",
    "image": "assets/cert/cert-0-aiknm.jpg"
   },
@@ -928,7 +928,7 @@
   "certs": [
    {
     "title": "BIM certificate — Revit",
-    "issuer": "Creative",
+    "issuer": "ESB BIM",
     "year": "2025",
     "image": null
    },
