@@ -276,6 +276,17 @@
         }
         body.appendChild(row);
       });
+    } else if (s.kind === 'groups') {
+      /* one block with two titled parts: the experience lines, then the
+         strengths, each under its own small heading */
+      (s.groups || []).forEach(function (g) {
+        if (V(g.title)) body.appendChild(el('h3', 'sub', V(g.title)));
+        (g.items || []).forEach(function (it) {
+          var row = el('div', 'item');
+          row.appendChild(field('span', 'name', it.name));
+          body.appendChild(row);
+        });
+      });
     } else if (s.kind === 'pairs') {
       var dl = el('dl');
       (s.items || []).forEach(function (it) {

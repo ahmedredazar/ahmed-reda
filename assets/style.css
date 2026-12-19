@@ -340,6 +340,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .c-item .val a { color: inherit; }
 .c-item .val a:hover { color: var(--accent); }
 
+.sec .sub { font-size: var(--step-0); font-weight: 500; color: var(--ink-2); margin-block: 1.1rem 0.55rem; }
+.sec .body > .sub:first-child { margin-block-start: 0; }
 .sec .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: baseline; }
 .sec .item + .item { margin-block-start: 0.65rem; }
 .sec .item .name { font-weight: 500; }

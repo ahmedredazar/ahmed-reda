@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=05654abb">
+<link rel="stylesheet" href="assets/style.css?v=1d778602">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -888,6 +888,22 @@
         card.appendChild(itemsEditor(s, ['name', 'when', 'note'], ['الاسم', 'السنة/الجهة', 'ملاحظة']));
       } else if (s.kind === 'pairs') {
         card.appendChild(itemsEditor(s, ['k', 'v'], ['العنصر', 'الوصف'], 'two'));
+      } else if (s.kind === 'groups') {
+        s.groups = s.groups || [];
+        s.groups.forEach(function (g) {
+          card.appendChild(field('عنوان المجموعة', g, 'title'));
+          var w = el('div', 'f');
+          w.appendChild(el('label', null, 'الأسطر (سطر لكل عنصر)'));
+          var ta = el('textarea');
+          ta.value = (g.items || []).map(function (it) { return getV(it.name); }).join('\n');
+          ta.addEventListener('input', function () {
+            g.items = ta.value.split('\n').map(function (x) { return x.trim(); })
+              .filter(function (x) { return x.length; })
+              .map(function (x) { return { name: x }; });
+          });
+          w.appendChild(ta);
+          card.appendChild(w);
+        });
       } else if (s.kind === 'certs') {
         card.appendChild(el('p', 'hint2', 'تُحرَّر الشهادات في قسم «الشهادات» أسفل.'));
       } else if (s.kind === 'contact') {
