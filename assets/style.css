@@ -263,7 +263,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .sheet-head nav { display: flex; gap: 1.5rem; font-size: var(--step--1); }
-.sheet-head nav a { color: var(--ink-2); padding-bottom: 0.15rem; border-bottom: 1px solid transparent; }
+.sheet-head nav a { color: var(--ink-2); padding-bottom: 0.15rem; border-bottom: 1px solid transparent; white-space: nowrap; }
 .sheet-head nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
 
 /* the page you are on: the accent colour and a touch heavier, with no rule
@@ -1134,6 +1134,11 @@ html[data-theme="dark"] .theme-btn .ico-moon { display: none; }
 html[data-theme="dark"] .theme-btn .ico-sun { display: block; }
 .sheet-head nav .theme-btn { height: 1.55rem; width: 2rem; }
 @media (max-width: 640px) { .sheet-head nav .theme-btn { height: 1.75rem; width: 2.1rem; } }
+/* a phone gets the same nav in one line: tighter gaps, smaller type, no wrap */
+@media (max-width: 640px) {
+  .sheet-head { gap: 0.6rem; }
+  .sheet-head nav { gap: 0.8rem; font-size: 0.76rem; }
+}
 @media print { .theme-btn { display: none; } }
 
 /* until the saved copy is on the page, the cover's words stay unpainted rather

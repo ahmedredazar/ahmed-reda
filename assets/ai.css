@@ -49,8 +49,9 @@
 .ai-shell {
   display: flex;
   flex-direction: column;
-  min-height: min(62vh, 40rem);
+  min-height: min(54vh, 34rem);
   padding-block-start: clamp(1.1rem, 2.4vw, 1.7rem);
+  align-items: center;
 }
 
 .ai-log {
@@ -58,7 +59,7 @@
   flex-direction: column;
   gap: 1.15rem;
   flex: 1;
-  max-width: 62ch;
+  max-width: 46rem;
   width: 100%;
 }
 
@@ -209,7 +210,8 @@
   gap: 0.5rem;
   margin-block-start: clamp(1.2rem, 3vw, 2rem);
   padding: 0.55rem 0.55rem 0.55rem 0.6rem;
-  max-width: 62ch;
+  width: 100%;
+  max-width: 46rem;
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 2px;
@@ -286,7 +288,8 @@ html[data-theme="dark"] .ai-composer { box-shadow: none; }
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  max-width: 62ch;
+  width: 100%;
+  max-width: 46rem;
   margin-block-start: 0.6rem;
   font-size: var(--step--2);
   color: var(--ink-3);
@@ -307,7 +310,7 @@ html[data-theme="dark"] .ai-composer { box-shadow: none; }
 }
 
 @media (max-width: 640px) {
-  .ai-shell { min-height: 68vh; }
+  .ai-shell { min-height: min(58vh, 30rem); }
   .ai-composer { padding: 0.45rem; gap: 0.4rem; }
   .ai-mode span { display: none; }
   .ai-mode { width: 2.4rem; padding: 0; }
