@@ -345,6 +345,12 @@
   </section>
 
   <section class="group">
+    <h2>السيرة PDF</h2>
+    <p class="hint2">ارفع ملف PDF لكل لغة. زر التحميل يظهر في صفحة السيرة لما يكون في ملف مرفوع للغة دي، ويختفي لما مفيش.</p>
+    <div id="cv-pdf"></div>
+  </section>
+
+  <section class="group">
     <h2>المشاريع</h2>
     <p class="hint2">لكل مشروع صورة رئيسية، بيانات اختيارية، وصف، وقائمة رسومات (مساقط، واجهات، لوحات) بترتيبها.</p>
     <div id="projects"></div>
@@ -1179,8 +1185,84 @@
   function renderAll() {
     renderSite();
     renderSections();
+    renderCvPdf();
     renderProjects();
     renderCerts();
+  }
+
+  /* ---- the CV as a file -------------------------------------------------- */
+
+  var pendingCvPdf = { ar: null, en: null };  // chosen but not uploaded yet
+
+  function fmtSize(n) {
+    if (!n) return '';
+    return n >= 1048576 ? (n / 1048576).toFixed(1) + ' ميجا' : Math.round(n / 1024) + ' كيلو';
+  }
+
+  function renderCvPdf() {
+    var box = document.getElementById('cv-pdf');
+    if (!box) return;
+    box.innerHTML = '';
+    [['ar', 'السيرة العربية'], ['en', 'السيرة الإنجليزية']].forEach(function (pair) {
+      var lang = pair[0];
+      var card = el('div', 'f');
+      card.appendChild(el('label', null, pair[1]));
+
+      var row = el('div', 'imgrow');
+      var inp = el('input');
+      inp.type = 'file';
+      inp.accept = 'application/pdf,.pdf';
+      var info = el('p', 'hint2');
+      info.style.marginBlockStart = '0.3rem';
+
+      function current() { return (state.cv_pdf && state.cv_pdf[lang]) || null; }
+      function paint() {
+        var pend = pendingCvPdf[lang];
+        var cur = current();
+        if (pend) info.textContent = pend.name + ' — ' + fmtSize(pend.size) + ' · هيترفع مع النشر';
+        else if (cur && cur.url) info.textContent = cur.name + ' — ' + fmtSize(cur.size) + ' · مرفوع';
+        else info.textContent = 'مفيش ملف مرفوع للغة دي، فزر التحميل مش ظاهر.';
+      }
+
+      inp.addEventListener('change', function () {
+        var f = inp.files && inp.files[0];
+        if (!f) return;
+        var isPdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
+        if (!isPdf) { status('الملف لازم يكون PDF.', 'err'); inp.value = ''; return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          pendingCvPdf[lang] = { b64: String(reader.result).split(',')[1], name: f.name, size: f.size };
+          dirty = true;
+          updateChip('dirty');
+          saveDraftSoon();
+          paint();
+          status('الملف جاهز: ' + f.name + ' — اضغط «نشر» عشان يترفع ويظهر الزر.', 'ok');
+        };
+        reader.readAsDataURL(f);
+      });
+      row.appendChild(inp);
+
+      var clear = el('button', 'btn danger', 'حذف الملف');
+      clear.type = 'button';
+      clear.addEventListener('click', function () {
+        pendingCvPdf[lang] = null;
+        inp.value = '';
+        if (state.cv_pdf && state.cv_pdf[lang]) {
+          state.cv_pdf[lang] = null;
+          dirty = true;
+          updateChip('dirty');
+          saveDraftSoon();
+        }
+        paint();
+        status('اتشال. اضغط «نشر» عشان الزر يختفي من الموقع.', 'ok');
+      });
+      row.appendChild(clear);
+
+      card.appendChild(row);
+      card.appendChild(info);
+      box.appendChild(card);
+      paint();
+    });
   }
 
   /* ---- paths ------------------------------------------------------------ */
@@ -1487,6 +1569,21 @@
   /* publish through the database account: files to storage, rows to Postgres */
   async function publishToDb() {
     await requireCurrentDb();
+
+    /* the CV files he picked go up before the content is saved */
+    var cvLangs = Object.keys(pendingCvPdf).filter(function (l) { return pendingCvPdf[l]; });
+    for (var ci = 0; ci < cvLangs.length; ci++) {
+      var cvLang = cvLangs[ci];
+      var cvItem = pendingCvPdf[cvLang];
+      status('برفع سيرة ' + (cvLang === 'ar' ? 'عربية' : 'إنجليزية') + '…', 'busy');
+      var cvStamp = Date.now().toString(36).slice(-5);
+      var cvPath = 'cv/cv-' + cvLang + '-' + cvStamp + '.pdf';
+      var cvUrl = await window.SB.upload('site-media', cvPath, b64ToBlob(cvItem.b64, 'application/pdf'), 'application/pdf');
+      state.cv_pdf = state.cv_pdf || {};
+      state.cv_pdf[cvLang] = { url: cvUrl, name: cvItem.name, size: cvItem.size };
+      pendingCvPdf[cvLang] = null;
+    }
+
     var keys = Object.keys(pendingImages);
     for (var i = 0; i < keys.length; i++) {
       var key = keys[i];
@@ -1600,6 +1697,12 @@
 
     if (!token()) {
       status('مش مسجل دخول: اكتب إيميلك فوق واضغط «أرسل لي لينك الدخول»، أو استخدم توكن GitHub تحت. وبعدين انشر تاني.', 'err');
+      if (btn) btn.disabled = false;
+      return;
+    }
+
+    if (pendingCvPdf.ar || pendingCvPdf.en) {
+      status('ملف الـ PDF بيترفع مع النشر من الحساب: سجّل الدخول الأول، وبعدين انشر.', 'err');
       if (btn) btn.disabled = false;
       return;
     }
