@@ -725,7 +725,17 @@
     /* the graduation project keeps its head alone and sends the reader to
        Behance for the rest; every other project keeps its whole page */
     var minimal = p.slug === 'graduation';
-    if (minimal) app.classList.add('proj-page');
+    if (minimal) {
+      app.classList.add('proj-page');
+      /* the header's own way into this page reads as the current one */
+      var pl = document.querySelector('.sheet-head nav a[data-projects]');
+      if (pl) {
+        Array.prototype.forEach.call(document.querySelectorAll('.sheet-head nav a[aria-current]'), function (a) {
+          if (a !== pl) a.removeAttribute('aria-current');
+        });
+        pl.setAttribute('aria-current', 'page');
+      }
+    }
     var head = el('div', 'proj-head proj-bar');
     /* the name has the width of the page to itself */
     head.appendChild(lockup(p.ar, p.en));
