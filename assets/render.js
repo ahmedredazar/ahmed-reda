@@ -649,11 +649,7 @@
       return;
     }
     document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
-    /* the graduation project keeps its head alone and sends the reader to
-       Behance for the rest; every other project keeps its whole page */
-    var minimal = p.slug === 'graduation';
-    if (minimal) app.classList.add('proj-page');
-    var head = el('div', 'proj-head proj-bar');
+    var head = el('div', 'proj-head');
     var back = el('a', 'back', T.backProject);
     back.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
     head.appendChild(back);
@@ -719,7 +715,10 @@
     }
     document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
 
-    app.classList.add('proj-page');
+    /* the graduation project keeps its head alone and sends the reader to
+       Behance for the rest; every other project keeps its whole page */
+    var minimal = p.slug === 'graduation';
+    if (minimal) app.classList.add('proj-page');
     var head = el('div', 'proj-head proj-bar');
     /* the name has the width of the page to itself */
     head.appendChild(lockup(p.ar, p.en));
