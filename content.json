@@ -35,7 +35,7 @@
     "cover_e3_s": "أعمال مختارة، كل مشروع بصفحته",
     "cover_e3_url": "work.html",
     "cover_e4_t": "تواصل",
-    "cover_e4_s": "الإيميل، واتساب، وكل الحسابات",
+    "cover_e4_s": "كل الحسابات",
     "cover_e4_url": "links.html",
     "cover_e1_t_en": "CV",
     "cover_e1_s_en": "The CV, experience and certificates",
@@ -1121,5 +1121,5 @@
   },
   "hidden": [],
   "contacts": [],
-  "updated_at": "2026-12-19T17:42:34.724Z"
+  "updated_at": "2026-12-19T20:54:31.767Z"
 }
