@@ -711,7 +711,6 @@
       var img = setImg(el('img'), shot.src);
       img.alt = shot.caption || V(p.ar);
       fig.appendChild(img);
-      if (shot.caption) fig.appendChild(el('figcaption', null, shot.caption));
       stack.appendChild(fig);
     });
     app.appendChild(stack);

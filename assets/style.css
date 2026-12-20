@@ -1985,6 +1985,5 @@ footer .copy { direction: ltr; unicode-bidi: isolate; }
 .nf .ways a:hover { color: var(--accent); }
 
 /* every image of a project on one page, one under the other, screen-wide */
-.img-stack { display: grid; gap: 18px; margin: 6px 0 40px; }
+.img-stack { display: grid; gap: 6px; margin: 4px 0 36px; }
 .img-stack .proj-figure.img-page { margin: 0; }
-.img-stack .proj-figure.img-page figcaption { font-size: 13px; color: var(--ink3, #6b6b6b); padding: 8px 2px 0; }
