@@ -28,3 +28,19 @@ for html in list(root.glob('*.html')):
         html.write_text(new, encoding='utf-8')
         changed += 1
 print('stamped', changed, 'files:', hash_of)
+
+# the font files carry their own hash too: a returning visitor gets the new
+# cut of the font instead of the copy his browser kept
+import re as _re
+_css = root / 'assets' / 'style.css'
+if _css.exists():
+    _s = _css.read_text(encoding='utf-8')
+    def _f(m):
+        _p = root / 'assets' / 'fonts' / m.group(1)
+        if not _p.exists():
+            return m.group(0)
+        return "url('fonts/%s?v=%s')" % (m.group(1), hashlib.sha1(_p.read_bytes()).hexdigest()[:8])
+    _new = _re.sub(r"url\('fonts/([^'?]+)(?:\?v=[0-9a-f]+)?'\)", _f, _s)
+    if _new != _s:
+        _css.write_text(_new, encoding='utf-8')
+print('fonts versioned')
