@@ -65,7 +65,7 @@ class Page:
         if cur: lines.append(cur)
         return lines
 
-    def text(self, text, font, size, fill, width=None, gap=0, lead=1.65):
+    def text(self, text, font, size, fill, width=None, gap=0, lead=1.34):
         font = ImageFont.truetype(font, size)
         width = width or (W - 2 * M)
         for line in self.wrap(text, font, width):
@@ -82,15 +82,15 @@ class Page:
     def heading(self, text):
         size = 26
         f = ImageFont.truetype(KUFI if self.rtl else EN_B, size)
-        if self.y + 70 > H - M:
+        if self.y + 60 > H - M:
             self.new_page()
-        self.y += 26
+        self.y += 12
         x = W - M if self.rtl else M
         self.d.text((x, self.y), text, font=f, fill=ACCENT, anchor='ra' if self.rtl else 'la',
                     direction='rtl' if self.rtl else 'ltr')
-        self.y += size * 1.5
+        self.y += size * 1.35
         self.d.line((M, self.y, W - M, self.y), fill=RULE, width=1)
-        self.y += 22
+        self.y += 10
 
     def rule(self, color=ACCENT, w=2):
         self.d.line((M, self.y, W - M, self.y), fill=color, width=w)
@@ -118,13 +118,13 @@ def build(lang):
              direction='rtl' if rtl else 'ltr')
     p.d.text((nx, M + 84), role, font=ImageFont.truetype(body, 24), fill=ACCENT, anchor=anchor,
              direction='rtl' if rtl else 'ltr')
-    p.y = M + sg.height + 34
+    p.y = M + sg.height + 22
     contact = site['email'] + '  ·  ' + site['city_ar'] if rtl else site['email'] + '  ·  Mansoura, Egypt'
     p.d.text((W - M if rtl else M, p.y), contact, font=ImageFont.truetype(body, 19), fill=INK3,
              anchor='ra' if rtl else 'la', direction='rtl' if rtl else 'ltr')
-    p.y += 40
+    p.y += 28
     p.rule()
-    p.y += 10
+    p.y += 6
 
     for sec in sections:
         kind = sec.get('kind')
@@ -133,21 +133,29 @@ def build(lang):
         if kind == 'text':
             p.heading(sec['title'])
             for para in sec.get('body') or []:
-                p.text(para, body, 20, INK, gap=8)
+                p.text(para, body, 18, INK, gap=4)
         elif kind in ('items', 'pairs'):
+            pairs = kind == 'pairs'
+            rows = [it for it in (sec.get('items') or [])
+                    if (it.get('k') if pairs else it.get('name')) or it.get('v') or it.get('when') or it.get('note')]
+            if not rows:
+                continue
             p.heading(sec['title'])
-            for it in sec.get('items') or []:
-                line = it.get('name', '')
-                p.text(line, body, 20, INK, gap=2, lead=1.55)
-                extra = '  ·  '.join([x for x in (it.get('when'), it.get('note')) if x])
+            for it in rows:
+                line = it.get('k', '') if pairs else it.get('name', '')
+                p.text(line, body, 18, INK, gap=1, lead=1.32)
+                if pairs:
+                    extra = it.get('v') or ''
+                else:
+                    extra = '  ·  '.join([x for x in (it.get('when'), it.get('note')) if x])
                 if rtl:
                     extra = extra.replace('B+', '\u200eB+')
                 if extra:
-                    p.text(extra, body, 18, INK2, gap=10, lead=1.5)
+                    p.text(extra, body, 16, INK2, gap=4, lead=1.3)
         elif kind == 'certs':
             p.heading(sec['title'])
             for c in (data['certs'] if rtl else data['en']['certs']):
-                p.text(c['title'] + '  ·  ' + c['issuer'] + '  ·  ' + str(c['year']), body, 20, INK, gap=6, lead=1.5)
+                p.text(c['title'] + '  ·  ' + c['issuer'] + '  ·  ' + str(c['year']), body, 17, INK, gap=2, lead=1.3)
     p.pages.append(p.im)
 
     out = OUT / ('cv-ar.pdf' if rtl else 'cv-en.pdf')
