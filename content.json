@@ -513,15 +513,6 @@
   ],
   "links": [
     {
-      "id": "instagram",
-      "name": "Instagram",
-      "handle": "@ahmedredaza",
-      "icon": "instagram",
-      "url": "https://www.instagram.com/ahmedredaza/",
-      "name_ar": "Instagram",
-      "name_en": "Instagram"
-    },
-    {
       "id": "whatsapp",
       "name": "WhatsApp",
       "handle": "01148200023",
@@ -547,6 +538,15 @@
       "handle": "01148200023",
       "icon": "phone",
       "url": "tel:+201148200023"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "handle": "@ahmedredaza",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/ahmedredaza/",
+      "name_ar": "Instagram",
+      "name_en": "Instagram"
     },
     {
       "id": "instagram",
@@ -1122,5 +1122,5 @@
   },
   "hidden": [],
   "contacts": [],
-  "updated_at": "2026-12-20T00:52:22.285Z"
+  "updated_at": "2026-12-20T00:54:08.238Z"
 }
