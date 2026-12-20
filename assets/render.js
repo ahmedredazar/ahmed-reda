@@ -134,7 +134,7 @@
      the manifest in assets/img/variants.js says which. A phone then downloads
      the size it actually shows instead of the full file. */
   var PLATE_SIZES = '(max-width: 640px) 46vw, 30vw';
-  var WIDE_SIZES = '(max-width: 900px) 92vw, 70vw';
+  var WIDE_SIZES = '(max-width: 900px) 92vw, 90vw';
 
   /* an upload made through the editor carries its two smaller copies beside
      it (-w800, -w400): the phone then downloads the one it shows */
