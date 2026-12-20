@@ -129,14 +129,31 @@
     return box;
   }
 
+  /* ---- image sizes -------------------------------------------------------
+     Every photograph also exists in smaller copies (make-img-variants.py) and
+     the manifest in assets/img/variants.js says which. A phone then downloads
+     the size it actually shows instead of the full file. */
+  var PLATE_SIZES = '(max-width: 640px) 46vw, 30vw';
+  var WIDE_SIZES = '(max-width: 900px) 92vw, 70vw';
+
+  function setImg(img, src, sizes) {
+    img.src = src;
+    var list = (window.__IMG_VARIANTS || {})[src];
+    if (list && list.length && 'srcset' in img) {
+      img.srcset = list.map(function (v) { return v[0] + ' ' + v[1] + 'w'; }).join(', ');
+      img.sizes = sizes || WIDE_SIZES;
+    }
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    return img;
+  }
+
   function frame(image, label, cls, alt) {
     var f;
     if (image) {
       f = el('div', cls || 'frame');
-      var img = el('img');
-      img.src = image;
+      var img = setImg(el('img'), image, PLATE_SIZES);
       img.alt = alt || '';
-      img.loading = 'lazy';
       f.appendChild(img);
     } else {
       f = el('div', (cls ? cls + ' ' : '') + 'frame slot');
@@ -410,8 +427,7 @@
       }
       a.setAttribute('data-caption', certCaption(c));
       var thumb = el('span', 'thumb');
-      var img = el('img');
-      img.src = hasScan ? c.image : 'assets/cert/placeholder.svg';
+      var img = setImg(el('img'), hasScan ? c.image : 'assets/cert/placeholder.svg', '(max-width: 640px) 30vw, 12vw');
       img.alt = '';
       thumb.appendChild(img);
       a.appendChild(thumb);
@@ -687,8 +703,7 @@
     head.appendChild(back);
     app.appendChild(head);
     var fig = el('figure', 'proj-figure img-page');
-    var img = el('img');
-    img.src = list[idx].src;
+    var img = setImg(el('img'), list[idx].src);
     img.alt = list[idx].caption || V(p.ar);
     fig.appendChild(img);
     if (list[idx].caption) fig.appendChild(el('figcaption', null, list[idx].caption));
@@ -850,10 +865,8 @@
     /* the idea board sits on its own, right under the description */
     if (V(p.idea)) {
       var ideaFig = el('figure', 'proj-figure proj-idea');
-      var ideaImg = el('img');
-      ideaImg.src = V(p.idea);
+      var ideaImg = setImg(el('img'), V(p.idea));
       ideaImg.alt = '';
-      ideaImg.loading = 'lazy';
       ideaFig.appendChild(ideaImg);
       app.appendChild(ideaFig);
     }
@@ -861,10 +874,8 @@
     /* the plan has its own place: on the paper itself, no frame, no card */
     if (realText(p.plan) && V(p.plan)) {
       var planFig = el('figure', 'proj-plan');
-      var planImg = el('img');
-      planImg.src = V(p.plan);
+      var planImg = setImg(el('img'), V(p.plan));
       planImg.alt = '';
-      planImg.loading = 'lazy';
       planFig.appendChild(planImg);
       app.appendChild(planFig);
     }
@@ -874,10 +885,8 @@
       var stack = el('div', 'boards-stack');
       p.boards.forEach(function (b) {
         var bf = el('figure');
-        var bi = el('img');
-        bi.src = V(b.src);
+        var bi = setImg(el('img'), V(b.src));
         bi.alt = V(b.caption) || '';
-        bi.loading = 'lazy';
         bf.appendChild(bi);
         if (V(b.caption)) bf.appendChild(el('figcaption', null, V(b.caption)));
         stack.appendChild(bf);
