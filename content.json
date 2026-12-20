@@ -522,15 +522,6 @@
       "name_en": "Instagram"
     },
     {
-      "id": "threads",
-      "name": "Threads",
-      "handle": "@ahmedredaza",
-      "icon": "threads",
-      "url": "https://www.threads.com/@ahmedredaza",
-      "name_ar": "Threads",
-      "name_en": "Threads"
-    },
-    {
       "id": "whatsapp",
       "name": "WhatsApp",
       "handle": "01148200023",
@@ -567,6 +558,15 @@
       "url": "tel:+201148200023"
     },
     {
+      "id": "threads",
+      "name": "Threads",
+      "handle": "@ahmedredaza",
+      "icon": "threads",
+      "url": "https://www.threads.com/@ahmedredaza",
+      "name_ar": "Threads",
+      "name_en": "Threads"
+    },
+    {
       "id": "facebook",
       "name": "Facebook",
       "name_ar": "فيسبوك",
@@ -574,15 +574,6 @@
       "handle": "ahmedredazar",
       "icon": "facebook",
       "url": "https://www.facebook.com/ahmedredazar/"
-    },
-    {
-      "id": "telegram",
-      "name": "Telegram",
-      "handle": "@ahmedredazar",
-      "icon": "telegram",
-      "url": "https://t.me/ahmedredazar",
-      "name_ar": "Telegram",
-      "name_en": "Telegram"
     },
     {
       "id": "behance",
@@ -593,6 +584,15 @@
       "name_ar": "Behance",
       "name_en": "Behance",
       "off": true
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "handle": "@ahmedredazar",
+      "icon": "telegram",
+      "url": "https://t.me/ahmedredazar",
+      "name_ar": "Telegram",
+      "name_en": "Telegram"
     },
     {
       "id": "bluesky",
@@ -1122,5 +1122,5 @@
   },
   "hidden": [],
   "contacts": [],
-  "updated_at": "2026-12-20T00:50:29.539Z"
+  "updated_at": "2026-12-20T00:51:21.704Z"
 }
