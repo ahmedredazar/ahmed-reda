@@ -2,14 +2,15 @@
 """Every page's link-preview card, drawn from one base.
 
 The base (assets/img/og/_base.jpg) is the approved picture: the portrait, the
-small Latin line and the signature in the accent. Everything under the
-signature is drawn here, so all the cards share one layout:
+small Latin line, the signature in the accent, «Architect» and the thin rule.
+Everything under the signature is redrawn here so all the cards share one
+layout: «Architect» in the accent on the left, the page's own name in the same
+accent and the same size on the right of that line, the rule under both.
 
-                                 Portfolio
+    Architect                                          Portfolio
+    ──────────────────────────────────────────────────────────
 
-The page name is the only line under the signature and the loudest thing on the
-card after his photo: Playfair bold, black, set large at the right edge of the
-column. The signature stays the accent. No address line, no second label.
+No address line.
 
     python3 make-og.py
 """
@@ -22,14 +23,16 @@ FONTS = ROOT / 'assets/fonts'
 BASE = ROOT / 'assets/img/og/_base.jpg'
 BG = (245, 242, 233)
 ACCENT = (156, 59, 35)
-INK = (22, 24, 27)
+RULE = (205, 202, 193)
 
-CLEAR = (536, 430, 1184, 632)                      # everything below the signature is redrawn
-NAME_RIGHT, NAME_BASE = 1144, 570                  # right edge and baseline of the page name
-NAME_SIZE, NAME_MAX_W = 145, 570                   # as large as the column allows
+CLEAR = (536, 440, 1184, 620)                    # everything below the signature is redrawn
+LINE_BASE = 494                                  # shared baseline of «Architect» and the page name
+ROLE_X, SIZE = 560, 44
+NAME_RIGHT = 1144
+RULE_Y, RULE_X = 541, (560, 1151)
 
 CARDS = {
-    'og-en.jpg':        None,                      # the generic card: no page name
+    'og-en.jpg':        None,                    # the generic card: no page name
     'og/welcome.jpg':   'Welcome',
     'og/cv.jpg':        'CV',
     'og/projects.jpg':  'Projects',
@@ -47,26 +50,17 @@ def italic_ttf():
     return str(out)
 
 ITALIC = italic_ttf()
-BOLD = str(FONTS / 'playfair-700.ttf')
-
-def fit(text):
-    """the largest size up to NAME_SIZE that still fits the column"""
-    size = NAME_SIZE
-    while size > 40:
-        f = ImageFont.truetype(BOLD, size)
-        if f.getbbox(text, anchor='rs')[0] > NAME_RIGHT - NAME_MAX_W:
-            size -= 1
-        else:
-            return size
-    return size
 
 def card(name):
     im = Image.open(BASE).convert('RGB')
     d = ImageDraw.Draw(im)
     d.rectangle(CLEAR, fill=BG)
+    d.text((ROLE_X, LINE_BASE), 'Architect',
+           font=ImageFont.truetype(ITALIC, SIZE), fill=ACCENT, anchor='ls')
     if name:
-        d.text((NAME_RIGHT, NAME_BASE), name,
-               font=ImageFont.truetype(BOLD, fit(name)), fill=INK, anchor='rs')
+        d.text((NAME_RIGHT, LINE_BASE), name,
+               font=ImageFont.truetype(ITALIC, SIZE), fill=ACCENT, anchor='rs')
+    d.line((RULE_X[0], RULE_Y, RULE_X[1], RULE_Y), fill=RULE, width=1)
     return im
 
 for path, name in CARDS.items():
