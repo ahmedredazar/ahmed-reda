@@ -6,7 +6,9 @@ import hashlib, pathlib, re
 root = pathlib.Path(__file__).parent
 assets = ['style.css', 'render.js', 'wall.js', 'certs.js', 'icons.js', 'db.js', 'cover.js', 'theme.js', 'ai.css', 'ai.js',
           'favicon.svg', 'img/apple-touch-icon.png',
-          'img/og.jpg', 'img/og-en.jpg']
+          'img/og.jpg', 'img/og-en.jpg',
+          'img/og/welcome.jpg', 'img/og/cv.jpg', 'img/og/projects.jpg',
+          'img/og/portfolio.jpg', 'img/og/contact.jpg']
 hash_of = {}
 for a in assets:
     p = root / 'assets' / a
