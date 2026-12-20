@@ -729,6 +729,14 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
        connection or a closed tab must never look like the file he just
        uploaded disappeared. Publishing is still guarded by the database
        check, so an old draft cannot quietly write over a newer site. */
+    /* a draft that was saved against an older database never comes back by
+       itself: restoring it and publishing would write that older picture list
+       over whatever changed since, and his pictures would disappear */
+    if (hydrated && d.db && !sameDbSnapshot(d.base, BASE_STATE)) {
+      var whenOld = new Date(d.at || Date.now()).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      status('عندك مسودة محفوظة من ' + whenOld + '، وهي من نسخة أقدم من المنشور. ما رجّعناهاش لوحدها عشان ما تمسحش تعديلات الموقع — لو محتاجها افتحها من زرار «مسودة».', 'warn');
+      return;
+    }
     if (hydrated) {
       var stale = d.db && !sameDbSnapshot(d.base, BASE_STATE);
       state = d.state;
