@@ -133,6 +133,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--id-ink, var(--ink));
 }
 
+/* the signature in place of the name: a mask, so it is always the accent of
+   the paper it sits on, and the box keeps the drawing's own proportion */
+.identity .hero-sign {
+  display: block;
+  height: clamp(40px, 5.2vw, 64px);
+  width: calc(clamp(40px, 5.2vw, 64px) * 1074 / 467);
+  background-color: var(--id-accent, var(--accent));
+  -webkit-mask: url("signature.svg") no-repeat center / contain;
+  mask: url("signature.svg") no-repeat center / contain;
+}
+
 .identity .titleline {
   display: flex;
   align-items: center;
