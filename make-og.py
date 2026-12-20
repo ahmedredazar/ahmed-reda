@@ -20,6 +20,7 @@ BASE = ROOT / 'assets/img/og/_base.jpg'
 FONT = pathlib.Path('/tmp/playfair-it.ttf')      # Playfair Display italic
 BG = (245, 242, 233)
 ACCENT = (156, 59, 35)
+INK = (22, 24, 27)                               # the page name reads in the site's ink, not the accent
 RULE = (205, 202, 193)
 
 CLEAR = (536, 440, 1184, 620)                    # everything below the signature is redrawn
@@ -58,7 +59,7 @@ def card(name):
            font=ImageFont.truetype(str(FONT), ROLE_SIZE), fill=ACCENT, anchor='ls')
     if name:
         d.text((NAME_RIGHT, LINE_BASE), name,
-               font=ImageFont.truetype(str(FONT), fit(name)), fill=ACCENT, anchor='rs')
+               font=ImageFont.truetype(str(FONT), fit(name)), fill=INK, anchor='rs')
     d.line((RULE_X[0], RULE_Y, RULE_X[1], RULE_Y), fill=RULE, width=1)
     return im
 
