@@ -2139,7 +2139,30 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
           updateChip('dirty');
           saveDraftSoon();
           paint();
-          status('الملف جاهز: ' + f.name + ' — اضغط «نشر» عشان يترفع ويظهر الزر.', 'ok');
+          /* up to storage now, not carried in the tab until publish: a reload,
+             a dropped connection or a closed tab used to take the file with it,
+             and then the download button walked him into this page again */
+          if (!(currentUser && window.SB && window.SB.session())) {
+            status('الملف جاهز: ' + f.name + ' — سجّل الدخول عشان يترفع ويتحفظ.', 'err');
+            return;
+          }
+          status('برفع ' + f.name + '…', 'busy');
+          var stamp = Date.now().toString(36).slice(-5);
+          window.SB.upload('site-media', 'cv/cv-' + lang + '-' + stamp + '.pdf',
+                           b64ToBlob(pendingCvPdf[lang].b64, 'application/pdf'), 'application/pdf')
+            .then(function (url) {
+              state.cv_pdf = state.cv_pdf || {};
+              state.cv_pdf[lang] = { url: url, name: f.name, size: f.size };
+              pendingCvPdf[lang] = null;
+              dirty = true;
+              updateChip('dirty');
+              saveDraftSoon();
+              paint();
+              status('الملف اترفع واتحفظ: ' + f.name + ' — اضغط «نشر» عشان زر التحميل يظهر على الموقع.', 'ok');
+            })
+            .catch(function (e) {
+              status('مقدرتش أرفع الملف: ' + ((e && e.message) || 'جرّب تاني') + ' — الملف لسه هنا، اضغط «نشر».', 'err');
+            });
         };
         reader.readAsDataURL(f);
       });

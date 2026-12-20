@@ -161,9 +161,10 @@
   function wireCv(a, data, lang, missingTitle) {
     var pdf = cvFile(data, lang);
     if (!pdf) {
-      a.href = 'edit.html?cvpdf=' + lang + '#cv-pdf';
+      /* defensive only: the caller does not draw a button without a file */
       a.title = missingTitle;
       a.classList.add('cv-missing');
+      a.setAttribute('aria-disabled', 'true');
       return a;
     }
     var name = V(pdf.name) || 'CV.pdf';
@@ -444,13 +445,16 @@
        Arabic CV and one for the English, whatever language is being read */
     var row = el('div', 'cv-dl');
     [[ 'ar', T.cvAr, T.cvMissingAr ], [ 'en', T.cvEn, T.cvMissingEn ]].forEach(function (it) {
+      /* no file published for this language: no button. A control that walks
+         the reader into the publishing page is not a download. */
+      if (!cvFile(data, it[0])) return;
       var link = el('a', 'cv-dl-link');
       link.appendChild(el('span', null, it[1]));
       link.appendChild(el('span', 'arr', '\u2193'));
       wireCv(link, data, it[0], it[2]);
       row.appendChild(link);
     });
-    wrap.appendChild(row);
+    if (row.children.length) wrap.appendChild(row);
     return wrap;
   }
 
