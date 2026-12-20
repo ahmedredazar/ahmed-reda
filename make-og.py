@@ -5,12 +5,11 @@ The base (assets/img/og/_base.jpg) is the approved picture: the portrait, the
 small Latin line and the signature in the accent. Everything under the
 signature is drawn here, so all the cards share one layout:
 
-    Architect
                                  Portfolio
 
-The page name is the loudest thing on the card after his photo: Playfair bold,
-black, set large at the right edge of the column. The signature stays the
-accent. No address line.
+The page name is the only line under the signature and the loudest thing on the
+card after his photo: Playfair bold, black, set large at the right edge of the
+column. The signature stays the accent. No address line, no second label.
 
     python3 make-og.py
 """
@@ -26,8 +25,8 @@ ACCENT = (156, 59, 35)
 INK = (22, 24, 27)
 
 CLEAR = (536, 430, 1184, 632)                      # everything below the signature is redrawn
-ROLE_X, ROLE_BASE, ROLE_SIZE = 560, 478, 44        # «Architect», Playfair italic
-NAME_RIGHT, NAME_BASE, NAME_SIZE = 1144, 595, 110  # the page name, Playfair bold
+NAME_RIGHT, NAME_BASE = 1144, 570                  # right edge and baseline of the page name
+NAME_SIZE, NAME_MAX_W = 145, 570                   # as large as the column allows
 
 CARDS = {
     'og-en.jpg':        None,                      # the generic card: no page name
@@ -50,15 +49,24 @@ def italic_ttf():
 ITALIC = italic_ttf()
 BOLD = str(FONTS / 'playfair-700.ttf')
 
+def fit(text):
+    """the largest size up to NAME_SIZE that still fits the column"""
+    size = NAME_SIZE
+    while size > 40:
+        f = ImageFont.truetype(BOLD, size)
+        if f.getbbox(text, anchor='rs')[0] > NAME_RIGHT - NAME_MAX_W:
+            size -= 1
+        else:
+            return size
+    return size
+
 def card(name):
     im = Image.open(BASE).convert('RGB')
     d = ImageDraw.Draw(im)
     d.rectangle(CLEAR, fill=BG)
-    d.text((ROLE_X, ROLE_BASE), 'Architect',
-           font=ImageFont.truetype(ITALIC, ROLE_SIZE), fill=ACCENT, anchor='ls')
     if name:
         d.text((NAME_RIGHT, NAME_BASE), name,
-               font=ImageFont.truetype(BOLD, NAME_SIZE), fill=INK, anchor='rs')
+               font=ImageFont.truetype(BOLD, fit(name)), fill=INK, anchor='rs')
     return im
 
 for path, name in CARDS.items():
