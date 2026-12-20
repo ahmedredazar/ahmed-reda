@@ -687,12 +687,14 @@
   }
 
   function renderImage(data, app) {
+    /* one page for the whole project: every image in it, one under the other,
+       each as wide as the screen. Any image in a project opens this page. */
     var q = new URLSearchParams(location.search);
     var slug = q.get('p');
-    var idx = parseInt(q.get('i') || '0', 10) || 0;
     var p = wallProjects(data).filter(function (x) { return x.slug === slug; })[0];
-    var list = projectShots(p);
-    if (!p || !list[idx]) {
+    var list = p ? projectShots(p) : [];
+    var all = (p && V(p.hero) ? [{ src: V(p.hero), caption: '' }] : []).concat(list);
+    if (!p || !all.length) {
       app.appendChild(el('p', null, T.noProject));
       return;
     }
@@ -702,12 +704,17 @@
     back.href = projHref(p);
     head.appendChild(back);
     app.appendChild(head);
-    var fig = el('figure', 'proj-figure img-page');
-    var img = setImg(el('img'), list[idx].src);
-    img.alt = list[idx].caption || V(p.ar);
-    fig.appendChild(img);
-    if (list[idx].caption) fig.appendChild(el('figcaption', null, list[idx].caption));
-    app.appendChild(fig);
+
+    var stack = el('div', 'img-stack');
+    all.forEach(function (shot) {
+      var fig = el('figure', 'proj-figure img-page');
+      var img = setImg(el('img'), shot.src);
+      img.alt = shot.caption || V(p.ar);
+      fig.appendChild(img);
+      if (shot.caption) fig.appendChild(el('figcaption', null, shot.caption));
+      stack.appendChild(fig);
+    });
+    app.appendChild(stack);
 
     var foot = el('footer', 'wall-foot');
     foot.appendChild(copyright(data.site));

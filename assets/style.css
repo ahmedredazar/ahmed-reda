@@ -1983,3 +1983,8 @@ footer .copy { direction: ltr; unicode-bidi: isolate; }
 .nf .ways { display: flex; flex-wrap: wrap; gap: 0.7rem 1.7rem; margin-block-start: 1.9rem; }
 .nf .ways a { color: var(--ink); padding-bottom: 0.12rem; border-bottom: 1px solid var(--accent); }
 .nf .ways a:hover { color: var(--accent); }
+
+/* every image of a project on one page, one under the other, screen-wide */
+.img-stack { display: grid; gap: 18px; margin: 6px 0 40px; }
+.img-stack .proj-figure.img-page { margin: 0; }
+.img-stack .proj-figure.img-page figcaption { font-size: 13px; color: var(--ink3, #6b6b6b); padding: 8px 2px 0; }
