@@ -453,7 +453,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
 
   <section class="group" data-panel="cv-pdf">
     <h2>السيرة PDF</h2>
-    <p class="hint2">ارفع ملف PDF لكل لغة. زر التحميل في شريط السيرة بيحمّل ملف اللغة دي، ولو مفيش ملف بيفتح الصفحة دي عند خانة الرفع.</p>
+    <p class="hint2">ارفع ملف PDF لكل لغة. الملف بيترفع ويتحفظ أول ما تختاره، وزر التحميل في شريط السيرة بيظهر لما يكون فيه ملف مرفوع للغة دي.</p>
     <div id="cv-pdf"></div>
   </section>
 
@@ -723,6 +723,20 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     try { d = JSON.parse(raw); } catch (e) { clearDraft(); return; }
     if (!d || !d.state) { clearDraft(); return; }
     if (!draftIsDifferent(d.state)) { clearDraft(); hideDraftMark(); return; }
+    /* the site has not moved since this draft was written: his own unsaved
+       work comes back by itself, because a reload must never look like the
+       file he just uploaded disappeared */
+    if (hydrated && (!d.db || sameDbSnapshot(d.base, BASE_STATE))) {
+      state = d.state;
+      dirty = true;
+      updateChip('dirty');
+      renderAll();
+      hideDraftMark();
+      var savedAt = new Date(d.at || Date.now())
+        .toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      status('رجّعت تعديلاتك المحفوظة من ' + savedAt + '. راجعها واضغط «نشر».', 'ok');
+      return;
+    }
     var banner = document.getElementById('draft-wrap');
     var text = document.getElementById('draft-text');
     if (!banner) return;
