@@ -107,19 +107,9 @@
 
   /* the headline: his name, then the title, the rule and the Latin line —
      a name and a title, not a sentence */
-  function identity(site, opts) {
-    opts = opts || {};
+  function identity(site) {
     var box = el('div', 'identity');
-    if (opts.mark) {
-      /* his own hand where the name used to be: the signature, larger and in
-         the accent, so the sheet opens on the mark */
-      var sign = el('span', 'hero-sign');
-      sign.setAttribute('role', 'img');
-      sign.setAttribute('aria-label', V(site.name_ar) || '');
-      box.appendChild(sign);
-    } else {
-      box.appendChild(field('span', 'name', site.name_ar));
-    }
+    box.appendChild(field('span', 'name', site.name_ar));
     var line = el('span', 'titleline');
     line.appendChild(field('span', 'title', site.title_ar));
     line.appendChild(el('span', 'bar'));
@@ -199,7 +189,7 @@
 
     var hero = el('section', 'cv-hero');
     var left = el('div');
-    left.appendChild(identity(site, { mark: true }));
+    left.appendChild(identity(site));
 
     /* the CV files are reached from the foot of the sheet, under the
        portfolio band: the bar carries the name, the nav and the language
