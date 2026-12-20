@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Every page's link-preview card, drawn from one base.
 
-The base (assets/img/og/_base.jpg) is the approved card: the portrait, the
-small Latin line, the signature in the accent, «Architect», the rule. Each
-card is that picture with the page's own name set at the right end of the
-«Architect» line, so the cards never drift apart.
+The base (assets/img/og/_base.jpg) is the approved picture: the portrait, the
+small Latin line and the signature in the accent. Everything under the
+signature is drawn here so all the cards share one layout:
+
+    Architect ..................................... CV
+
+Every card is that same picture with its own page name set at the right end of
+the line, big enough to read in a chat list.
 
     python3 make-og.py
 """
@@ -16,10 +20,14 @@ BASE = ROOT / 'assets/img/og/_base.jpg'
 FONT = pathlib.Path('/tmp/playfair-it.ttf')      # Playfair Display italic
 BG = (245, 242, 233)
 ACCENT = (156, 59, 35)
+RULE = (205, 202, 193)
 
-NAME_RIGHT, NAME_BASE = 1144, 494                # right edge and baseline of the «Architect» line
-URL_BAND = (536, 556, 1184, 618)                 # the address line: not on any card any more
-SIZE = 44
+CLEAR = (536, 440, 1184, 620)                    # everything below the signature is redrawn
+LINE_BASE = 512                                  # shared baseline of «Architect» and the page name
+ROLE_X, ROLE_SIZE = 560, 44                      # «Architect»
+NAME_RIGHT = 1144                                # the page name ends on the column's right edge
+NAME_SIZE, NAME_MAX_W = 84, 380                  # as large as fits, without reaching «Architect»
+RULE_Y, RULE_X = 566, (560, 1151)
 
 CARDS = {
     'og-en.jpg':        None,                    # the generic card: no page name
@@ -30,17 +38,32 @@ CARDS = {
     'og/contact.jpg':   'Contact',
 }
 
+def width_at(text, size):
+    f = ImageFont.truetype(str(FONT), size)
+    box = f.getbbox(text, anchor='ls')
+    return box[2] - box[0]
+
+def fit(name):
+    """the largest size up to NAME_SIZE that leaves the gap before «Architect»"""
+    size = NAME_SIZE
+    while size > 30 and width_at(name, size) > NAME_MAX_W:
+        size -= 1
+    return size
+
 def card(name):
     im = Image.open(BASE).convert('RGB')
     d = ImageDraw.Draw(im)
-    d.rectangle(URL_BAND, fill=BG)
+    d.rectangle(CLEAR, fill=BG)
+    d.text((ROLE_X, LINE_BASE), 'Architect',
+           font=ImageFont.truetype(str(FONT), ROLE_SIZE), fill=ACCENT, anchor='ls')
     if name:
-        font = ImageFont.truetype(str(FONT), SIZE)
-        d.text((NAME_RIGHT, NAME_BASE), name, font=font, fill=ACCENT, anchor='rs')
+        d.text((NAME_RIGHT, LINE_BASE), name,
+               font=ImageFont.truetype(str(FONT), fit(name)), fill=ACCENT, anchor='rs')
+    d.line((RULE_X[0], RULE_Y, RULE_X[1], RULE_Y), fill=RULE, width=1)
     return im
 
 for path, name in CARDS.items():
     out = ROOT / 'assets/img' / path
     out.parent.mkdir(parents=True, exist_ok=True)
     card(name).save(out, quality=92, subsampling=0)
-    print('wrote', out.relative_to(ROOT), '-', name or '(generic)')
+    print('wrote', out.relative_to(ROOT), '-', name or '(generic)', fit(name) if name else '')
