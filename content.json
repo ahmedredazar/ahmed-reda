@@ -540,15 +540,6 @@
       "url": "https://wa.me/201125500140"
     },
     {
-      "id": "call",
-      "name": "Call",
-      "name_ar": "اتصال",
-      "name_en": "Call",
-      "handle": "01125500140",
-      "icon": "phone",
-      "url": "tel:+201125500140"
-    },
-    {
       "id": "call2",
       "name": "Call 2",
       "name_ar": "اتصال ٢",
@@ -556,6 +547,15 @@
       "handle": "01148200023",
       "icon": "phone",
       "url": "tel:+201148200023"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "handle": "@ahmedredaza",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/ahmedredaza/",
+      "name_ar": "Instagram",
+      "name_en": "Instagram"
     },
     {
       "id": "threads",
@@ -1122,5 +1122,5 @@
   },
   "hidden": [],
   "contacts": [],
-  "updated_at": "2026-12-20T00:51:21.704Z"
+  "updated_at": "2026-12-20T00:52:22.285Z"
 }
