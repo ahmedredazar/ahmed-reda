@@ -12,7 +12,7 @@ root = pathlib.Path(__file__).parent
 WIDTHS = [400, 800, 1400]
 sources = []
 for pat in ('assets/img/projects/*.jpg', 'assets/cert/*.jpg', 'assets/img/portrait-2.jpg'):
-    sources += sorted(root.glob(pat))
+    sources += [f for f in sorted(root.glob(pat)) if '-w400' not in f.name and '-w800' not in f.name and '-w1400' not in f.name]
 
 manifest = {}
 for src in sources:

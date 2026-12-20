@@ -49,7 +49,7 @@
   function projHref(p) {
     var own = window.__PROJECT_PAGES || [];
     if (own.indexOf(p.slug) >= 0) return page('project-' + p.slug + '.html');
-    return projHref(p);
+    return page('project.html') + '?p=' + encodeURIComponent(p.slug);
   }
   /* his name where the header and the foot used to carry the place: the same
      line, in the reader's language, going to that language's contact page */
