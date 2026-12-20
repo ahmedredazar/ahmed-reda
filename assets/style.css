@@ -1987,3 +1987,6 @@ footer .copy { direction: ltr; unicode-bidi: isolate; }
 /* every image of a project on one page, one under the other, screen-wide */
 .img-stack { display: grid; gap: 3px; margin: 4px 0 36px; }
 .img-stack .proj-figure.img-page { margin: 0; }
+
+/* a picture that could not be fetched even after a retry keeps its space */
+img.img-missing { background: #e8e4d9; min-height: 40px; }

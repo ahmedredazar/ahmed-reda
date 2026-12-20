@@ -145,6 +145,14 @@
     }
     img.loading = 'lazy';
     img.decoding = 'async';
+    /* a picture that fails is fetched once more before it is given up on:
+       a dropped connection must not leave a hole in his work */
+    img.addEventListener('error', function () {
+      if (img.getAttribute('data-retry')) { img.classList.add('img-missing'); return; }
+      img.setAttribute('data-retry', '1');
+      var u = img.getAttribute('src') || '';
+      img.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'again=' + Date.now();
+    });
     return img;
   }
 
