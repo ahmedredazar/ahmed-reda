@@ -136,9 +136,17 @@
   var PLATE_SIZES = '(max-width: 640px) 46vw, 30vw';
   var WIDE_SIZES = '(max-width: 900px) 92vw, 70vw';
 
+  /* an upload made through the editor carries its two smaller copies beside
+     it (-w800, -w400): the phone then downloads the one it shows */
+  function uploadSet(src) {
+    if (!/-w1400\.webp$/.test(src)) return null;
+    var base = src.replace(/-w1400\.webp$/, '');
+    return [[base + '-w400.webp', 400], [base + '-w800.webp', 800], [src, 1400]];
+  }
+
   function setImg(img, src, sizes) {
     img.src = src;
-    var list = (window.__IMG_VARIANTS || {})[src];
+    var list = (window.__IMG_VARIANTS || {})[src] || uploadSet(src);
     if (list && list.length && 'srcset' in img) {
       img.srcset = list.map(function (v) { return v[0] + ' ' + v[1] + 'w'; }).join(', ');
       img.sizes = sizes || WIDE_SIZES;

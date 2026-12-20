@@ -1068,26 +1068,45 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
     return false;
   }
 
+  /* Every picture he picks leaves the browser ready for the web: WebP, at most
+     1400 pixels on the long side, plus the two smaller copies the phone asks
+     for. A 200 KB JPEG becomes a 60-90 KB WebP and the phone downloads a
+     400-pixel copy of it. */
+  var IMG_MAX = 1400;
+
+  function scaled(im, max) {
+    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+    var s = Math.min(1, max / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * s));
+    c.height = Math.max(1, Math.round(h * s));
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.drawImage(im, 0, 0, c.width, c.height);
+    return c;
+  }
+
   function downscale(file) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file);
       var im = new Image();
       im.onload = function () {
-        var max = 1800;
-        var w = im.naturalWidth, h = im.naturalHeight;
-        var s = Math.min(1, max / Math.max(w, h));
-        var c = document.createElement('canvas');
-        c.width = Math.round(w * s);
-        c.height = Math.round(h * s);
-        var ctx = c.getContext('2d');
-        ctx.clearRect(0, 0, c.width, c.height);   /* keep the canvas transparent */
-        ctx.drawImage(im, 0, 0, c.width, c.height);
+        var main = scaled(im, IMG_MAX);
+        var ctx = main.getContext('2d');
+        var alpha = hasAlpha(ctx, main.width, main.height);
+        var out = { b64: null, ext: null };
+        if (alpha) {
+          /* a cut-out keeps its transparency: PNG for the big one, no copies */
+          out.b64 = main.toDataURL('image/png').split(',')[1];
+          out.ext = 'png';
+        } else {
+          out.b64 = main.toDataURL('image/webp', 0.82).split(',')[1];
+          out.ext = 'webp';
+          out.v800 = scaled(im, 800).toDataURL('image/webp', 0.78).split(',')[1];
+          out.v400 = scaled(im, 400).toDataURL('image/webp', 0.76).split(',')[1];
+        }
         URL.revokeObjectURL(url);
-        var alpha = hasAlpha(ctx, c.width, c.height);
-        var data = alpha
-          ? c.toDataURL('image/png')
-          : c.toDataURL('image/jpeg', 0.86);
-        resolve({ b64: data.split(',')[1], ext: alpha ? 'png' : 'jpg' });
+        resolve(out);
       };
       im.onerror = reject;
       im.src = url;
@@ -2609,15 +2628,15 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       } else if (parts[0] === 'site') {
         bucket = 'site-media';
         path = 'site/bg-' + stamp + '.' + (item.ext || 'jpg');
-        type = item.ext === 'png' ? 'image/png' : 'image/jpeg';
+        type = item.ext === 'png' ? 'image/png' : (item.ext === 'webp' ? 'image/webp' : 'image/jpeg');
       } else if (parts[0] === 'project') {
         bucket = 'site-media';
         path = 'projects/' + parts[1] + '/' + parts[2] + '-' + stamp + '.' + (item.ext || 'jpg');
-        type = item.ext === 'png' ? 'image/png' : 'image/jpeg';
+        type = item.ext === 'png' ? 'image/png' : (item.ext === 'webp' ? 'image/webp' : 'image/jpeg');
       } else {
         bucket = 'site-media';
         path = 'certificates/cert-' + parts[1] + '-' + stamp + '.' + (item.ext || 'jpg');
-        type = item.ext === 'png' ? 'image/png' : 'image/jpeg';
+        type = item.ext === 'png' ? 'image/png' : (item.ext === 'webp' ? 'image/webp' : 'image/jpeg');
       }
       var url = await window.SB.upload(bucket, path, b64ToBlob(item.b64, type), type);
       setPath(key, url);
@@ -2634,10 +2653,15 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
         if (!arr[k]) continue;
         var it = arr[k];
         var st2 = Date.now().toString(36).slice(-5);
-        var path2 = 'projects/' + slugs[gi] + '/img-' + (k + 1) + '-' + st2 + '.' + (it.ext || 'jpg');
-        var t2 = it.ext === 'png' ? 'image/png' : 'image/jpeg';
+        var base2 = 'projects/' + slugs[gi] + '/img-' + (k + 1) + '-' + st2;
+        var t2 = it.ext === 'png' ? 'image/png' : (it.ext === 'webp' ? 'image/webp' : 'image/jpeg');
         status('برفع صورة ' + (k + 1) + ' من ' + arr.length + '…', 'busy');
+        var path2 = it.v800 ? base2 + '-w1400.webp' : base2 + '.' + (it.ext || 'jpg');
         var url2 = await window.SB.upload('site-media', path2, b64ToBlob(it.b64, t2), t2);
+        if (it.v800) {
+          await window.SB.upload('site-media', base2 + '-w800.webp', b64ToBlob(it.v800, 'image/webp'), 'image/webp');
+          await window.SB.upload('site-media', base2 + '-w400.webp', b64ToBlob(it.v400, 'image/webp'), 'image/webp');
+        }
         proj.images = proj.images || [];
         proj.images[k] = url2;
         arr[k] = null;
