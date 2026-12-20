@@ -9,6 +9,7 @@ assets = ['style.css', 'render.js', 'wall.js', 'certs.js', 'icons.js', 'db.js', 
           'img/og.jpg', 'img/og-en.jpg',
           'img/og/welcome.jpg', 'img/og/cv.jpg', 'img/og/projects.jpg',
           'img/og/portfolio.jpg', 'img/og/contact.jpg']
+assets += sorted('img/og/' + f.name for f in (root / 'assets/img/og').glob('project-*.jpg'))
 hash_of = {}
 for a in assets:
     p = root / 'assets' / a

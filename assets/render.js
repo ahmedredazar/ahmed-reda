@@ -43,6 +43,14 @@
   };
   /* every internal link keeps the reader in the language they are reading */
   function page(name) { return EN ? name.replace('.html', '-en.html') : name; }
+
+  /* a project that has its own page (its own link preview) is linked there;
+     anything else keeps the one page that reads the slug out of the query */
+  function projHref(p) {
+    var own = window.__PROJECT_PAGES || [];
+    if (own.indexOf(p.slug) >= 0) return page('project-' + p.slug + '.html');
+    return projHref(p);
+  }
   /* his name where the header and the foot used to carry the place: the same
      line, in the reader's language, going to that language's contact page */
   function nameLink(text, cls) {
@@ -578,7 +586,7 @@
     wall.id = 'wall';
     wallList(data).forEach(function (p, i) {
       var a = el('a', 'plate');
-      a.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
+      a.href = projHref(p);
       /* the wall carries the image alone; the name belongs to the project page */
       a.setAttribute('aria-label', V(p.ar));
       var shot = frame(p.hero, T.projectImage, 'frame', V(p.ar));
@@ -671,7 +679,7 @@
     document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
     var head = el('div', 'proj-head');
     var back = el('a', 'back', T.backProject);
-    back.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
+    back.href = projHref(p);
     head.appendChild(back);
     app.appendChild(head);
     var fig = el('figure', 'proj-figure img-page');
@@ -685,7 +693,7 @@
     var foot = el('footer', 'wall-foot');
     foot.appendChild(copyright(data.site));
     var next = el('a', null, T.backProject);
-    next.href = page('project.html') + '?p=' + encodeURIComponent(p.slug);
+    next.href = projHref(p);
     foot.appendChild(next);
     app.appendChild(foot);
   }
@@ -711,7 +719,7 @@
   }
 
   function renderProject(data, app) {
-    var slug = new URLSearchParams(location.search).get('p');
+    var slug = window.__FIXED_PROJECT || new URLSearchParams(location.search).get('p');
     /* a project that is off the wall has no page either: nothing on the site
        links here, and an old link lands on a plain note, never a dead end */
     var p = wallProjects(data).filter(function (x) { return x.slug === slug; })[0];
