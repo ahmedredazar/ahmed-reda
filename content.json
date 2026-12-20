@@ -549,15 +549,6 @@
       "name_en": "Instagram"
     },
     {
-      "id": "instagram",
-      "name": "Instagram",
-      "handle": "@ahmedredaza",
-      "icon": "instagram",
-      "url": "https://www.instagram.com/ahmedredaza/",
-      "name_ar": "Instagram",
-      "name_en": "Instagram"
-    },
-    {
       "id": "threads",
       "name": "Threads",
       "handle": "@ahmedredaza",
@@ -638,6 +629,16 @@
       "url": "mailto:ahmdreda@proton.me",
       "name_ar": "Proton Mail",
       "name_en": "Proton Mail"
+    },
+    {
+      "id": "l-mxv4zu11",
+      "name": "",
+      "name_ar": "اتصال",
+      "name_en": "",
+      "handle": "01125500140",
+      "icon": "phone",
+      "url": "tel:+201125500140",
+      "off": true
     }
   ],
   "en": {
@@ -1122,5 +1123,5 @@
   },
   "hidden": [],
   "contacts": [],
-  "updated_at": "2026-12-20T00:54:44.827Z"
+  "updated_at": "2026-12-20T00:59:01.667Z"
 }
