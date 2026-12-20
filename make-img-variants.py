@@ -24,10 +24,10 @@ for src in sources:
         if w >= ow:
             continue
         h = round(oh * w / ow)
-        out = src.with_name(f'{src.stem}-w{w}.jpg')
-        q = 72 if w <= 800 else 78
+        out = src.with_name(f'{src.stem}-w{w}.webp')
+        q = 78 if w <= 800 else 80
         im.resize((w, h), Image.LANCZOS).save(
-            out, 'JPEG', quality=q, optimize=True, progressive=True, subsampling='4:2:0')
+            out, 'WEBP', quality=q, method=6)
         entries.append([out.relative_to(root).as_posix(), w])
     entries.append([rel, ow])
     manifest[rel] = entries
