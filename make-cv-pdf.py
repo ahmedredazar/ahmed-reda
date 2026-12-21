@@ -128,6 +128,10 @@ def build(lang):
 
     for sec in sections:
         kind = sec.get('kind')
+        # the languages section stays off the one-pager until he gives his English
+        # level: a heading with only Arabic in it reads like an omission on paper
+        if sec.get('id') == 'langs' or sec.get('title') in ('اللغات', 'Languages'):
+            continue
         if not (sec.get('body') or sec.get('items') or kind == 'certs'):
             continue
         if kind == 'text':
