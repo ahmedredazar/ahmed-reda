@@ -528,12 +528,9 @@
         /* on the CV sheet the programs sit side by side, five to a row;
            the section page keeps one to a line */
         var sheet = document.body.getAttribute('data-view') === 'cv';
-        /* two columns on the sheet: the first five stacked, the other four
-           stacked beside them */
-        var cols = sheet ? [el('div', 'tool-col'), el('div', 'tool-col')] : null;
-        var toolBox = sheet ? el('div', 'tool-cols') : body;
-        if (sheet) { toolBox.appendChild(cols[0]); toolBox.appendChild(cols[1]); }
-        names.forEach(function (n, ni) {
+        /* on the sheet the programs sit side by side, five to a row */
+        var toolBox = sheet ? el('div', 'tool-grid') : body;
+        names.forEach(function (n) {
           var hit = toolHit(n);
           var toolRow = el('div', 'item course tool');
           toolRow.appendChild(toolMark(n));
@@ -544,7 +541,7 @@
             toolRow.appendChild(field('span', 'name', label));
             if (sheet) toolRow.setAttribute('title', n);
           } else toolRow.setAttribute('aria-label', n);
-          (sheet ? cols[ni < 5 ? 0 : 1] : toolBox).appendChild(toolRow);
+          toolBox.appendChild(toolRow);
         });
         if (sheet) body.appendChild(toolBox);
       } else if (detail.length) detail.forEach(function (p) { body.appendChild(field('p', null, p)); });
