@@ -1233,7 +1233,7 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   margin-block-start: clamp(1.4rem, 3.6vw, 2.1rem);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.85rem, 1rem + 2.45vw, 2.75rem);
+  font-size: clamp(1.7rem, 0.95rem + 2.15vw, 2.45rem);
   /* the Arabic word gets room under it, so the line never sits on the rule
      below it */
   line-height: 1.4;
@@ -1252,6 +1252,46 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   font-size: var(--step--1);
   letter-spacing: 0.01em;
   color: var(--ink-3);
+}
+
+/* his own words under the signature on the home page: Latin type inside an
+   Arabic page, so it carries its own direction and its own face */
+.hero-block {
+  margin-block-start: clamp(1.7rem, 4.2vw, 2.6rem);
+  direction: ltr;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+.hero-role {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 0.82rem + 0.5vw, 1.16rem);
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.hero-disc {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.76rem, 0.7rem + 0.26vw, 0.9rem);
+  letter-spacing: 0.045em;
+  color: var(--accent);
+}
+.hero-tag {
+  margin: 0.95rem 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.8rem, 0.74rem + 0.3vw, 0.98rem);
+  line-height: 1.4;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.hero-note {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 0.66rem + 0.2vw, 0.82rem);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+@media (max-width: 420px) {
+  .hero-tag { font-size: 0.76rem; }
 }
 
 /* the four ways in: a ruled table of contents, not a row of buttons */
@@ -1318,9 +1358,33 @@ body[data-lang="en"] .entry:focus-visible .arr { transform: translateX(0.35rem);
 .entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .entry:active { background: var(--rule-soft); }
 
+/* the copper line: it draws itself along the row from the side the reading
+   starts on, sits on top of the row's own rule, and never moves anything */
+.entry::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s cubic-bezier(0.22, 0.7, 0.25, 1);
+  pointer-events: none;
+}
+body[data-lang="en"] .entry::after { transform-origin: left center; }
+@media (hover: hover) {
+  .entry:hover::after { transform: scaleX(1); }
+}
+.entry:focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .entry::after { transition: none; }
+}
+
 /* one entrance, then stillness: nothing loops, nothing moves again */
 @media (prefers-reduced-motion: no-preference) {
-  .welcome-mark, .welcome-word, .welcome-role, .welcome-name, .welcome-greeting, .welcome-lede, .welcome-note, .entry {
+  .welcome-mark, .welcome-word, .welcome-role, .welcome-name, .welcome-greeting, .welcome-lede, .welcome-note, .entry,
+  .hero-role, .hero-disc, .hero-tag, .hero-note {
     opacity: 0;
     animation: wayin 0.62s cubic-bezier(0.22, 0.7, 0.25, 1) forwards;
   }
@@ -1330,6 +1394,10 @@ body[data-lang="en"] .entry:focus-visible .arr { transform: translateX(0.35rem);
   .welcome-role { animation-delay: 0.18s; }
   .welcome-lede { animation-delay: 0.24s; }
   .welcome-note { animation-delay: 0.3s; }
+  .hero-role { animation-delay: 0.22s; }
+  .hero-disc { animation-delay: 0.26s; }
+  .hero-tag { animation-delay: 0.3s; }
+  .hero-note { animation-delay: 0.34s; }
   .entry:nth-child(1) { animation-delay: 0.34s; }
   .entry:nth-child(2) { animation-delay: 0.42s; }
   .entry:nth-child(3) { animation-delay: 0.5s; }
