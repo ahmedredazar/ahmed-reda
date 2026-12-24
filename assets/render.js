@@ -397,10 +397,11 @@
     corona: 'assets/icons/corona.svg?v=2',
     vray: 'assets/icons/vray.svg?v=2',
     revit: 'assets/icons/revit.svg?v=2',
-    bim: 'assets/icons/autodesk.svg?v=2',
+    bim: 'assets/icons/autodesk.svg?v=2',  /* drawn in black: turned over on the dark page */
     photoshop: 'assets/icons/photoshop.png?v=2',
     interior: 'assets/icons/interior.png?v=1'
   };
+  var MONO = { bim: 1, interior: 1 };
   var COURSE_MARKS = {
     interior: '<path d="M6.4 10.2V8.1a2.2 2.2 0 0 1 2.2-2.2h6.8a2.2 2.2 0 0 1 2.2 2.2v2.1h1.1a1.5 1.5 0 0 1 1.5 1.5v5.4h-2v-2.2H5.8v2.2h-2v-5.4a1.5 1.5 0 0 1 1.5-1.5Zm2 0h7.2V8.4H8.4Z" fill="currentColor"/>',
     landscape: '<path d="M12 2.4 6.6 9.6h3.1l-4 5.6h12.6l-4-5.6h3.1Z" fill="currentColor"/><rect x="11" y="15.2" width="2" height="4.4" fill="currentColor"/><rect x="8.6" y="19" width="6.8" height="1.8" rx="0.9" fill="currentColor"/>'
@@ -460,7 +461,7 @@
     box.setAttribute('aria-hidden', 'true');
     courseKeys(it).forEach(function (key) {
       if (COURSE_LOGOS[key]) {
-        var img = el('img', 'logo');
+        var img = el('img', MONO[key] ? 'logo mono' : 'logo');
         img.src = COURSE_LOGOS[key];
         img.alt = '';
         img.width = 20;

@@ -495,7 +495,7 @@ body[data-lang="en"] .sec h2 a.sec-open:focus-visible .go { transform: translate
    under it, smaller and quiet, so the pair reads together and nothing breaks
    a phrase in half at any width */
 .sec .item.course { display: flex; align-items: flex-start; gap: 0.6rem; }
-.sec .item.course .c-ico { flex: none; width: auto; height: 20px; margin-block-start: 0.22rem; color: #6f6f6f; }
+.sec .item.course .c-ico { flex: none; width: auto; height: 20px; margin-block-start: 0.22rem; color: var(--ink-3); }
 .sec .item.course .c-ico { display: inline-flex; align-items: center; gap: 0.3rem; }
 .sec .item.course .c-ico svg,
 .sec .item.course .c-ico img,
@@ -503,16 +503,19 @@ body[data-lang="en"] .sec h2 a.sec-open:focus-visible .go { transform: translate
 .sec .item.course .c-ico img { object-fit: contain; width: auto; height: 20px; max-width: 44px; }
 /* the programs' logos, held to one weight: grey and a touch faded, so the
    list reads as one set; the colour comes back under the pointer */
-.sec .item.course .c-ico img,
-.sec .item.course .c-ico .glyph { filter: grayscale(1); opacity: 0.72;
-  transition: filter 160ms ease, opacity 160ms ease; }
+/* every mark keeps the colour the program actually uses: Revit and V-Ray
+   blue, Corona orange, Lumion navy, Photoshop dark blue, Illustrator orange,
+   AutoCAD red, 3ds Max and Nano Banana their own yellows and blues */
+.sec .item.course .c-ico img { opacity: 1; transition: filter 160ms ease, opacity 160ms ease; }
+.sec .item.course .c-ico .glyph { opacity: 0.9; transition: filter 160ms ease, opacity 160ms ease; }
 .sec .item.course .c-ico img.wide { max-width: 64px; }
 /* on the dark page a logo drawn in black would vanish, so it turns over:
    same shape, light on dark, and the accent on hover stays the accent */
-html[data-theme="dark"] .sec .item.course .c-ico img { filter: grayscale(1) invert(1); opacity: 0.8; }
+html[data-theme="dark"] .sec .item.course .c-ico img { filter: brightness(1.22) saturate(1.06); }
+html[data-theme="dark"] .sec .item.course .c-ico img.mono { filter: invert(1) brightness(1.1); }
 html[data-theme="dark"] .sec .item.course:hover .c-ico img,
 html[data-theme="dark"] .sec .item.course:focus-within .c-ico img {
-  filter: grayscale(1) invert(1) sepia(1) saturate(9) hue-rotate(-18deg) brightness(1.15);
+  filter: grayscale(1) sepia(1) saturate(12) hue-rotate(-20deg) brightness(1.05);
   opacity: 1; }
 /* under the pointer the mark takes the page's accent, the way the contact
    icons do: one colour, the same one */
