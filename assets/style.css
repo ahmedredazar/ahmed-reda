@@ -1258,6 +1258,10 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
    Arabic page, so it carries its own direction and its own face */
 .hero-block {
   margin-block-start: clamp(1.7rem, 4.2vw, 2.6rem);
+  direction: rtl;
+  font-family: var(--font-display);
+}
+body[data-lang="en"] .hero-block {
   direction: ltr;
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
 }
@@ -1272,9 +1276,10 @@ body[data-view="welcome"] { min-height: 100vh; display: flex; flex-direction: co
   margin: 0.5rem 0 0;
   font-family: var(--font-body);
   font-size: clamp(0.76rem, 0.7rem + 0.26vw, 0.9rem);
-  letter-spacing: 0.045em;
+  letter-spacing: 0;
   color: var(--accent);
 }
+body[data-lang="en"] .hero-disc { letter-spacing: 0.045em; }
 .hero-tag {
   margin: 0.95rem 0 0;
   font-family: var(--font-body);
