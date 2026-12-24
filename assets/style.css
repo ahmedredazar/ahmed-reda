@@ -526,6 +526,18 @@ html[data-theme="dark"] .sec .item.course:focus-within .c-ico img {
   filter: grayscale(1) sepia(1) saturate(16) hue-rotate(-25deg) brightness(0.6);
   opacity: 1; }
 .sec .item.course .c-ico .glyph svg { fill: currentColor; }
+/* the software logos keep their own colours, under the pointer too: no tint,
+   no fade, only the brightness the dark page needs */
+.sec .item.tool .c-ico img,
+.sec .item.tool .c-ico .glyph,
+.sec .item.tool:hover .c-ico img,
+.sec .item.tool:hover .c-ico .glyph,
+.sec .item.tool:focus-within .c-ico img,
+.sec .item.tool:focus-within .c-ico .glyph { filter: none; opacity: 1; }
+html[data-theme="dark"] .sec .item.tool .c-ico img,
+html[data-theme="dark"] .sec .item.tool:hover .c-ico img,
+html[data-theme="dark"] .sec .item.tool:focus-within .c-ico img { filter: brightness(1.22) saturate(1.06); opacity: 1; }
+html[data-theme="dark"] .sec .item.tool .c-ico img.mono { filter: invert(1) brightness(1.1); }
 .sec .item.course .name { flex: 1 1 auto; min-width: 0; }
 .sec .item.course .name { display: block; line-height: 1.75; font-weight: 300;
   unicode-bidi: plaintext; overflow-wrap: break-word; text-wrap: pretty; }
