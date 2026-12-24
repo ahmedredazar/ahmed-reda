@@ -385,6 +385,65 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin-block-end: 0.7rem;
 }
 
+/* the section heading is the door to its own page: it keeps the sheet's type
+   and gains a copper underline and a quiet arrow on hover */
+.sec h2 a.sec-open {
+  color: inherit;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.06em;
+}
+.sec h2 a.sec-open .go {
+  font-size: 0.95em;
+  color: var(--accent);
+  opacity: 0.6;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.sec h2 a.sec-open:hover,
+.sec h2 a.sec-open:focus-visible { border-bottom-color: var(--accent); }
+.sec h2 a.sec-open:hover .go,
+.sec h2 a.sec-open:focus-visible .go { opacity: 1; transform: translateX(-0.22rem); }
+body[data-lang="en"] .sec h2 a.sec-open:hover .go,
+body[data-lang="en"] .sec h2 a.sec-open:focus-visible .go { transform: translateX(0.22rem); }
+@media (prefers-reduced-motion: reduce) {
+  .sec h2 a.sec-open .go { transition: none; }
+}
+
+/* one section alone on its sheet: the same paper, the same column, with a
+   way back to the CV above the title */
+.cv-one { max-width: 72ch; margin-inline: auto; padding-block: clamp(0.6rem, 1.6vw, 1.2rem) clamp(2rem, 4vw, 3rem); }
+.cv-one .back {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.1em;
+}
+.cv-one .back:hover,
+.cv-one .back:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+.cv-section-head {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0 1.1rem;
+  align-items: baseline;
+  margin-block: clamp(1.2rem, 3vw, 1.9rem) 0.4rem;
+}
+.cv-section-head .n { font-size: 0.7rem; letter-spacing: 0.08em; color: var(--ink-3); }
+.cv-section-head h1 { font-size: var(--step-2); font-weight: 600; color: var(--accent); line-height: 1.15; }
+.cv-one .sec { border-bottom: 0; padding-block: 0.4rem 0; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.cv-one .sec .body { font-size: var(--step-0); }
+.cv-one .sec p { max-width: 68ch; }
+
+/* the section page's longer text, written in the publishing page: it reads as
+   the page's own prose, above whatever rows the section already had */
+.cv-one .detail-prose { margin-block-end: clamp(1.1rem, 2.2vw, 1.8rem); }
+.cv-one .detail-prose p { max-width: 68ch; font-size: var(--step-0); line-height: 1.85; color: var(--ink); }
+.cv-one .detail-prose p + p { margin-block-start: 0.75rem; }
+
 .sec .body { font-size: var(--step-0); color: var(--ink); }
 
 .sec .body p + p { margin-block-start: 0.6rem; }

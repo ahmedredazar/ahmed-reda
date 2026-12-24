@@ -226,6 +226,34 @@
     return a;
   }
 
+  function renderSection(data, app, id) {
+    var list = data.sections || [];
+    var idx = -1, sec = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && V(list[i].id) === id) { idx = i; sec = list[i]; break; }
+    }
+    var wrap = el('div', 'cv-one');
+    var back = el('a', 'back');
+    back.href = EN ? 'cv-en.html' : 'cv.html';
+    var backGo = el('span', 'go', EN ? '\u2190' : '\u2192');
+    backGo.setAttribute('aria-hidden', 'true');
+    back.appendChild(backGo);
+    back.appendChild(document.createTextNode(EN ? ' Back to the CV' : ' رجوع للسيرة'));
+    wrap.appendChild(back);
+    if (!sec) {
+      wrap.appendChild(el('p', null, T.loadError));
+      app.appendChild(wrap);
+      return;
+    }
+    var head = el('header', 'cv-section-head');
+    head.appendChild(el('span', 'n num', pad(idx + 1)));
+    head.appendChild(el('h1', null, V(sec.title)));
+    wrap.appendChild(head);
+    wrap.appendChild(section(sec, idx, { noTitle: true, noNumber: true, link: false, full: true }));
+    app.appendChild(wrap);
+    document.title = V(sec.title) + (EN ? ' \u2014 Ahmed Reda' : ' \u2014 \u0623\u062d\u0645\u062f \u0631\u0636\u0627');
+  }
+
   function renderSheet(data, app) {
     var site = data.site;
 
@@ -312,16 +340,51 @@
     return { ar: ar, en: en };
   }
 
-  function section(s, i) {
+  /* every section heading opens its own page: the same sheet, one section
+     standing on it, so a long CV reads one part at a time on a phone */
+  function sectionHref(s) {
+    return (EN ? 'cv-en-' : 'cv-') + V(s.id) + '.html';
+  }
+
+  function section(s, i, opts) {
+    opts = opts || {};
     var sec = el('section', 'sec');
-    sec.appendChild(el('span', 'n num', pad(i + 1)));
+    if (!opts.noNumber) sec.appendChild(el('span', 'n num', pad(i + 1)));
     var box = el('div');
-    box.appendChild(el('h2', null, s.title));
+    if (!opts.noTitle) {
+      var h2 = el('h2');
+      if (opts.link === false) {
+        h2.appendChild(document.createTextNode(V(s.title)));
+      } else {
+        var secLink = el('a', 'sec-open');
+        secLink.href = sectionHref(s);
+        secLink.appendChild(document.createTextNode(V(s.title)));
+        var secGo = el('span', 'go', EN ? '\u2192' : '\u2190');
+        secGo.setAttribute('aria-hidden', 'true');
+        secLink.appendChild(secGo);
+        h2.appendChild(secLink);
+      }
+      box.appendChild(h2);
+    }
     var body = el('div', 'body');
     if (s.id === 'contact') body.id = 'contact';
 
+    /* the section page carries the longer text he writes in the publishing
+       page; the sheet keeps the short version. No text, same page as before. */
+    var detail = [];
+    if (opts.full && s.detail) {
+      var rawDetail = Array.isArray(s.detail) ? s.detail : String(V(s.detail)).split(/\n\s*\n/);
+      rawDetail.forEach(function (p) { if (realText(p)) detail.push(V(p)); });
+    }
+    if (detail.length && s.kind !== 'text') {
+      var prose = el('div', 'detail-prose');
+      detail.forEach(function (p) { prose.appendChild(field('p', null, p)); });
+      body.appendChild(prose);
+    }
+
     if (s.kind === 'text') {
-      (s.body || []).filter(realText).forEach(function (p) { body.appendChild(field('p', null, p)); });
+      if (detail.length) detail.forEach(function (p) { body.appendChild(field('p', null, p)); });
+      else (s.body || []).filter(realText).forEach(function (p) { body.appendChild(field('p', null, p)); });
     } else if (s.kind === 'items') {
       (s.items || []).forEach(function (it) {
         var isCourse = s.id === 'courses';
@@ -1090,6 +1153,8 @@
       if (view === 'cv') {
         if (document.body.getAttribute('data-direction') === 'b') renderBoard(data, app);
         else renderSheet(data, app);
+      } else if (view === 'cv-section') {
+        renderSection(data, app, document.body.getAttribute('data-section'));
       } else if (view === 'wall') renderWall(data, app);
       else if (view === 'links') renderLinks(data, app);
       else if (view === 'project') renderProject(data, app);
