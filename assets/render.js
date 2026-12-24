@@ -414,20 +414,24 @@
     { re: /3ds\s*max|ثري دي ماكس/i, src: 'assets/icons/3dsmax.png?v=4' },
     { re: /corona|كورونا/i, src: 'assets/icons/corona.svg?v=2' },
     { re: /v-?ray|فيري|في راي/i, src: 'assets/icons/vray.svg?v=2' },
-    { re: /lumion|لومي/i, src: 'assets/icons/lumion.svg?v=1', wide: true },
+    { re: /lumion|لومي/i, src: 'assets/icons/lumion.svg?v=1', wide: true, nolabel: true },
     { re: /photoshop|فوتوشوب/i, src: 'assets/icons/photoshop.png?v=2' },
     { re: /illustrator|إليستريتور/i, src: 'assets/icons/illustrator.svg?v=1' },
-    { re: /autocad|أوتوكاد/i, src: 'assets/icons/autocad.svg?v=1', wide: true },
+    { re: /autocad|أوتوكاد/i, src: 'assets/icons/autocad.svg?v=1', wide: true, nolabel: true },
     { re: /nano\s*banana|نانو/i, src: 'assets/icons/nano-banana.svg?v=1' }
   ];
+
+  function toolHit(name) {
+    for (var i = 0; i < TOOL_LOGOS.length; i++) {
+      if (TOOL_LOGOS[i].re.test(name)) return TOOL_LOGOS[i];
+    }
+    return null;
+  }
 
   function toolMark(name) {
     var box = el('span', 'c-ico');
     box.setAttribute('aria-hidden', 'true');
-    var hit = null;
-    for (var i = 0; i < TOOL_LOGOS.length; i++) {
-      if (TOOL_LOGOS[i].re.test(name)) { hit = TOOL_LOGOS[i]; break; }
-    }
+    var hit = toolHit(name);
     if (!hit) return box;
     var img = el('img', hit.wide ? 'logo wide' : 'logo');
     img.src = hit.src;
@@ -521,11 +525,18 @@
         (s.body || []).filter(realText).forEach(function (p) {
           String(V(p)).split(/\s*[–—]\s*/).forEach(function (n) { if (V(n)) names.push(V(n)); });
         });
+        /* on the CV sheet the programs sit side by side, five to a row;
+           the section page keeps one to a line */
+        var sheet = document.body.getAttribute('data-view') === 'cv';
+        var toolBox = sheet ? el('div', 'tool-grid') : body;
         names.forEach(function (n) {
+          var hit = toolHit(n);
           var toolRow = el('div', 'item course tool');
           toolRow.appendChild(toolMark(n));
-          toolRow.appendChild(field('span', 'name', n));
-          body.appendChild(toolRow);
+          /* a wordmark logo already says the name, so it is not written twice */
+          if (!(hit && hit.nolabel)) toolRow.appendChild(field('span', 'name', n));
+          else toolRow.setAttribute('aria-label', n);
+          toolBox.appendChild(toolRow);
         });
       } else if (detail.length) detail.forEach(function (p) { body.appendChild(field('p', null, p)); });
       else (s.body || []).filter(realText).forEach(function (p) { body.appendChild(field('p', null, p)); });

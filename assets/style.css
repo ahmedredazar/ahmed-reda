@@ -534,6 +534,15 @@ html[data-theme="dark"] .sec .item.course:focus-within .c-ico img {
   line-height: 1.6; unicode-bidi: isolate; }
 .sec .item.course .c-s::before { content: "\2013\00a0"; }
 .sec .item.course + .item.course { margin-block-start: 0.7rem; }
+/* the software line on the CV sheet: five programs to a row, the rest
+   wrapping under them, so the block stays a compact grid */
+.tool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem 0.9rem; align-items: center; }
+.tool-grid .item.tool { margin-block-start: 0; align-items: center; }
+.tool-grid .item.tool .name { font-size: var(--step--1); line-height: 1.5; }
+@media (max-width: 640px) {
+  .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem 0.6rem; }
+}
 @media (max-width: 560px) {
   .sec .item.course .c-s { font-size: calc(var(--step--2) * 0.95); }
   .sec .item.course .name { line-height: 1.8; }
