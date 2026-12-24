@@ -1,0 +1,3 @@
+/* portfolio wall: every plate is the same short, wide band, full content width */
+.wall .plate .frame { aspect-ratio: 5 / 1; }
+.wall .plate .frame img { object-position: center; }
