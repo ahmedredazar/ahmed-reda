@@ -1,0 +1,3329 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة النشر — أحمد رضا</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg?v=8287b9e0" type="image/svg+xml">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>/* the words he last published, put on the page before it paints: a returning
+   visitor never sees the copy in this file first */
+try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.data&&b.data.site){window.__sbSite=b.data.site;}else{document.documentElement.className+=" sb-pending";}}catch(e){document.documentElement.className+=" sb-pending";}</script>
+<link rel="preconnect" href="https://bbvfqbecfpmhcjbazjar.supabase.co" crossorigin>
+<link rel="preload" href="assets/fonts/noto-kufi-arabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=f5bf60af">
+<style>
+  .ed-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding-block: 1.4rem 0.9rem; border-bottom: 1.5px solid var(--ink);
+  }
+  .ed-head .who { display: flex; align-items: baseline; gap: 0.7rem; }
+  .ed-head .who .ar { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); }
+  .ed-head .who .lt { font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-3); }
+  .ed-head nav { display: flex; gap: 1.2rem; font-size: var(--step--1); }
+  .ed-head nav a { color: var(--ink-2); border-bottom: 1px solid transparent; }
+  .ed-head nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .how {
+    display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap;
+    padding-block: 0.9rem; font-size: var(--step--1); color: var(--ink-2);
+    border-bottom: 1px solid var(--rule);
+  }
+  .how b { font-weight: 600; color: var(--ink); }
+
+  .ed-bar {
+    position: sticky; inset-block-start: 0; z-index: 40;
+    display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap;
+    padding-block: 0.7rem; margin-block-end: 0.4rem;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .btn {
+    font: inherit; font-size: var(--step--1); cursor: pointer;
+    border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    padding: 0.42em 0.9em; border-radius: 2px;
+  }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+  .btn.ghost:hover { border-color: var(--ink); }
+  .btn.danger { background: transparent; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .status { transition: opacity .35s ease; font-size: var(--step--1); color: var(--ink-3); }
+  .status.ok { color: #2f6b3a; }
+  .status.err { color: var(--accent); }
+  .status.warn { color: #8a5a00; }
+  .ed-bar { position: sticky; top: 0; z-index: 6; background: var(--paper); padding-block: .7rem;
+            border-bottom: 1px solid var(--rule); }
+  .ed-strip { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+              padding-block: .7rem; border-bottom: 1px solid var(--rule-soft); }
+  .ed-title { font-family: var(--font-display); font-size: var(--step-1); color: var(--ink); }
+  .ed-acts { display: flex; gap: .2rem; }
+  .btn.quiet { background: transparent; border-color: transparent; color: var(--ink-3); padding: .3em .5em; }
+  .btn.quiet:hover { color: var(--ink); border-color: var(--rule); }
+  .ed-ctl { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap;
+            padding-block: .6rem; margin-block-end: .2rem; border-bottom: 1px solid var(--rule);
+            position: sticky; top: 0; z-index: 6;
+            background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(6px); }
+  .ed-ctl .ed-lang { display: inline-flex; align-items: center; gap: .15rem; border: 1px solid var(--rule);
+                     border-radius: 999px; padding: .16rem; }
+  .ed-ctl .langbtn { border: 0; background: transparent; color: var(--ink-2); font: inherit;
+                     font-size: var(--step--1); padding: .32em .95em; border-radius: 999px; cursor: pointer; }
+  .ed-ctl .langbtn.is-on { background: var(--ink); color: var(--paper); }
+  .ed-pub { display: inline-flex; align-items: center; gap: .6rem; flex-wrap: wrap; row-gap: .4rem; }
+  .ed-pub .btn { padding: .5em 1.3em; }
+  .chip { font-size: var(--step--1); padding: .25rem .6rem; border-radius: 999px;
+          border: 1px solid var(--rule); color: var(--ink-3); }
+  .chip.dirty { color: var(--accent); border-color: currentColor; }
+  .chip.live { color: #2f6b3a; border-color: currentColor; }
+  .pub-wait { font-size: var(--step--1); color: var(--ink-2); font-variant-numeric: tabular-nums;
+              min-width: 8.5rem; }
+  .pub-wait.is-late { color: #8a5a00; }
+  /* the small squares next to the publish button: the words live in a panel
+     that opens from them instead of taking a row of the page */
+  .pop-wrap { position: relative; display: inline-flex; }
+  .pop-wrap[hidden] { display: none; }
+  .ed-pub .btn.st-btn {
+    width: 2.3rem; height: 2.3rem; padding: 0; flex: none;
+    display: grid; place-items: center; line-height: 1;
+    font-family: var(--font-display); font-size: 1.05rem;
+  }
+  .ed-pub .ed-pop {
+    position: absolute; inset-block-start: calc(100% + .5rem); inset-inline-end: 0;
+    z-index: 60; margin: 0; width: max-content; max-width: min(26rem, 82vw);
+    padding: .55rem .75rem; border: 1px solid var(--rule); border-radius: 6px;
+    background: var(--paper); box-shadow: 0 8px 20px rgba(0,0,0,.10);
+    line-height: 1.55; text-align: start;
+    opacity: 0; visibility: hidden; transform: translateY(-.15rem);
+    transition: opacity .16s ease, transform .16s ease, visibility .16s;
+    pointer-events: none;
+  }
+  /* the gap between a square and its panel is still part of the square, so the
+     mouse can travel down into it without the panel closing under it */
+  .pop-wrap > .ed-pop::before {
+    content: ''; position: absolute; inset-inline: 0; inset-block-end: 100%; height: .6rem;
+  }
+  .pop-wrap.is-open > .ed-pop,
+  .pop-wrap.hover-open:hover > .ed-pop,
+  .pop-wrap.hover-open:focus-within > .ed-pop {
+    opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+  }
+  .ed-pub .ed-pop.draft-pop { display: grid; gap: .55rem; max-width: min(21rem, 82vw); }
+  .draft-acts { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .draft-acts .btn { padding: .35em .85em; }
+  /* a narrow screen has no room to hang the panel off one button: it opens
+     across the bar instead, still inside the page */
+  @media (max-width: 760px) {
+    .pop-wrap { position: static; }
+    .ed-pub .ed-pop, .ed-pub .ed-pop.draft-pop { inset-inline: 0; width: auto; max-width: none; }
+  }
+  .card-thumb { width: 44px; height: 33px; object-fit: cover; border-radius: 6px;
+                border: 1px solid var(--rule); flex: none; }
+  .card-head { display: flex; align-items: center; gap: .6rem; }
+  .card-head .ttl { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .move { display: flex; gap: .25rem; flex: none; }
+  .move button { width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--rule);
+                 border-radius: 6px; background: var(--paper); color: var(--ink-2); font-size: 1rem; }
+  @media (max-width: 640px) {
+    .card-head { gap: .45rem; }
+    .card-head .ttl { font-size: .95rem; flex: 1 1 auto; }
+    /* on a phone the account's name and handle wrap instead of being cut */
+    #accounts .card-head .ttl { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+    /* the delete label is too wide for a phone: keep the action, drop the words */
+    #projects .card-head .btn.danger, #accounts .card-head .btn.danger { font-size: 0; padding: .35rem .55rem; line-height: 1; }
+    #projects .card-head .btn.danger::after, #accounts .card-head .btn.danger::after { content: '✕'; font-size: 1rem; }
+    .move button { width: 1.9rem; height: 1.9rem; }
+    .ed-bar { gap: .5rem; }
+    .ed-bar .btn { padding: .55rem .9rem; }
+    .chip { order: 3; }
+  }
+  body.theme-a > main.wrap { min-height: calc(100vh - 9rem); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  body.theme-a > main.wrap > #editor { align-self: stretch; width: 100%; }
+  .lock { width: 100%; }
+  .fld { display: block; margin-block-end: .7rem; }
+  .fld > span { display: block; font-size: var(--step--1); color: var(--ink-3); margin-block-end: .3rem; }
+  .fld input { width: 100%; box-sizing: border-box; font: inherit; font-size: var(--step-0); color: var(--ink);
+    background: var(--paper-2); border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent); border-radius: 6px; padding: .6rem .7rem; }
+  .fld input:focus { border-color: var(--ink); outline: none; }
+  .btn.wide { width: 100%; }
+  .linklike { background: none; border: 0; padding: .2rem 0; color: var(--ink-3); text-decoration: underline; font: inherit; cursor: pointer; }
+  .ed-top { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-start; margin-block-end: .8rem; }
+  .pwbox { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; margin-block-end: 1.2rem; max-width: 26rem; }
+  .pwbox .fld input { width: 100%; box-sizing: border-box; }
+  .lock-line { margin: 0 0 .8rem; font-size: var(--step--1); color: var(--ink-2); }
+  .alt { margin-block-start: 1.2rem; font-size: var(--step--1); color: var(--ink-3); }
+  .alt summary { cursor: pointer; padding-block: .4rem; }
+  .alt .lock-hint { margin-block-start: .6rem; }
+  .signin { margin-block: 1rem 1.4rem; padding-block-end: 1.2rem; border-bottom: 1px solid var(--rule); }
+  .lock .row-inline { flex-direction: column; align-items: stretch; }
+  .row-inline { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .row-inline input { flex: 1 1 16rem; padding: .6rem .7rem; border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent); border-radius: 6px; font: inherit; background: var(--paper-2); color: var(--ink); }
+  .row-inline input:focus { border-color: var(--ink); outline: none; }
+  .status a { color: inherit; text-decoration: underline; margin-inline-start: .4rem; }
+  .status.busy::after {
+    content: '';
+    display: inline-block;
+    width: .55em; height: .55em;
+    margin-inline-start: .45em;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .group { border-bottom: 1px solid var(--rule); padding-block: clamp(1.2rem, 2.6vw, 1.9rem); }
+  .group[data-panel] { border-bottom: none; padding-block: clamp(1rem, 2.2vw, 1.6rem); }
+  .group[data-panel][hidden] { display: none; }
+
+  /* the editor is pages, not one long sheet: the bar switches, each page ends
+     with its own save button */
+  .ed-tabs {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem;
+    padding-block: 0.7rem 0.9rem; border-bottom: 1.5px solid var(--rule);
+    position: sticky; top: 0; z-index: 5; background: var(--paper);
+  }
+  .ed-tabs button {
+    font: inherit; font-size: var(--step--1); line-height: 1.2; padding: 0.45em 0.85em;
+    border-radius: 999px; cursor: pointer; color: var(--ink-2);
+    border: 1px solid color-mix(in srgb, var(--rule) 85%, transparent); background: var(--paper-2);
+  }
+  .ed-tabs button:hover { color: var(--ink); border-color: var(--ink-2); }
+  .ed-tabs button.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .panel-actions {
+    display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+    margin-block-start: 1.3rem; padding-block-start: 1rem;
+    border-top: 1px dashed color-mix(in srgb, var(--rule) 70%, transparent);
+  }
+  .panel-note { font-size: var(--step--1); color: var(--ink-3); }
+
+  /* one card per account, with the mark he will see on the button */
+  .acct-mark {
+    width: 2.1rem; height: 2.1rem; flex: none; display: grid; place-items: center;
+    border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+    border-radius: 6px; background: var(--paper-2); color: var(--ink-2);
+  }
+  .acct-mark .mk { width: 1.15rem; height: 1.15rem; display: block; }
+  .acct-mark .mk.mask {
+    background: currentColor;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+    -webkit-mask-size: contain; mask-size: contain;
+  }
+  .acct-mark .mk svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+  .onoff { display: inline-flex; align-items: center; gap: .35rem; font-size: var(--step--1);
+           color: var(--ink-3); flex: none; cursor: pointer; }
+  .onoff input { width: 1rem; height: 1rem; accent-color: var(--accent); }
+  .is-off-ttl { color: var(--ink-3); }
+  /* a phone header has no room for the word: the switch stays, the label goes */
+  @media (max-width: 640px) { .onoff .lbl { display: none; } }
+  .group > h2 {
+    font-family: var(--font-display); font-weight: 600; font-size: var(--step-1);
+    margin-block-end: 0.2rem;
+  }
+  .group > .hint2 { font-size: var(--step--1); color: var(--ink-3); margin-block-end: 1rem; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.2rem; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+  /* the cover, in the cover's own classes: what he reads here is what the
+     landing page shows, at the same steps and the same centring */
+  .cover-preview {
+    margin-block-start: 1.3rem; border: 1px solid var(--rule); border-radius: 8px;
+    background: var(--paper); padding: 1.1rem 0.9rem 1.3rem;
+    display: grid; gap: 1.4rem;
+  }
+  .cover-preview .cp-lbl {
+    display: block; text-align: center; font-size: 0.6rem; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--ink-3); margin-block-end: 0.5rem;
+  }
+  .cover-preview .welcome-inner { max-width: 32rem; }
+  .cover-preview .welcome-mark { display: none; }
+  .cover-preview .is-ph { opacity: 0.45; }
+  .cover-preview .welcome-name { font-size: var(--step-2); }
+  .cover-preview .cp-rows { margin-block-start: 1rem; border-top: 1px solid var(--ink); }
+  .cover-preview .cp-row {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.45rem;
+    align-items: center; padding: 0.45rem 0; border-bottom: 1px solid var(--rule-soft);
+  }
+  .cover-preview .cp-n { color: var(--accent); font-size: 0.7rem; text-align: center; }
+  .cover-preview .cp-mid { display: grid; gap: 0.1rem; }
+  .cover-preview .cp-t { font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
+  .cover-preview .cp-s { font-size: 0.72rem; color: var(--ink-3); }
+
+  .f { display: grid; gap: 0.28rem; }
+  .f > label { font-size: 0.74rem; color: var(--ink-3); letter-spacing: 0.02em; }
+  .f input[type=text], .f input[type=password], .f input[type=email], .f textarea, .f select {
+    font: inherit; font-size: var(--step-0); color: var(--ink);
+    background: var(--paper-2); border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+    border-radius: 6px; padding: 0.55em 0.7em; width: 100%;
+    transition: border-color 0.15s ease;
+  }
+  .f input:focus, .f textarea:focus, .f select:focus { border-color: var(--ink); outline: none; }
+  .f textarea { min-height: 5.2rem; line-height: 1.7; resize: vertical; }
+  .f .ph-toggle {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.68rem; color: var(--ink-3); cursor: pointer; width: fit-content;
+  }
+  .f .ph-toggle input { accent-color: var(--accent); }
+  .f.is-ph > label { color: var(--accent); }
+
+  .card {
+    border: 1px solid var(--rule); border-radius: 3px; padding: 0.9rem 1rem 1.1rem;
+    margin-block-end: 1rem; background: color-mix(in srgb, var(--paper-2) 70%, transparent);
+  }
+  details.card { padding-block: 0.2rem 1.1rem; }
+  details.card > summary { list-style: none; cursor: pointer; padding-block: 0.6rem; }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary::before { content: "+"; display: inline-block; width: 1.1em; color: var(--accent); }
+  details.card[open] > summary::before { content: "–"; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: 0.7rem; }
+  .card-head .ttl { font-weight: 600; font-size: var(--step-0); }
+
+  .rows { display: grid; gap: 0.5rem; }
+  .row-edit { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) auto; gap: 0.5rem; align-items: end; }
+  .row-edit.two { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; }
+  .row-edit .moves { display: flex; gap: 0.3rem; align-items: center; }
+  .row-edit .moves .btn { padding-inline: 0.5rem; min-width: 2.1rem; }
+  @media (max-width: 760px) { .row-edit, .row-edit.two { grid-template-columns: minmax(0,1fr); } }
+
+  .imgrow { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+  .imgrow .prev {
+    width: 8.5rem; aspect-ratio: 16/10; background: var(--paper-2);
+    border: 1px solid var(--rule-soft); overflow: hidden; flex: none;
+  }
+  .imgrow .prev img { width: 100%; height: 100%; object-fit: cover; }
+  .imgrow .prev.tall { aspect-ratio: 3/4; width: 5rem; }
+  .imgrow input[type=file] { font-size: 0.78rem; max-width: 15rem; }
+  .gallery-upload { position: relative; justify-self: start; }
+  .gallery-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .gallery-upload:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .gbox { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .8rem; margin-block: .4rem 1.2rem; }
+  .gcell { border: 1px solid var(--rule); border-radius: 6px; padding: .6rem; background: var(--paper-2); }
+  .gcell .prev { aspect-ratio: 4 / 3; overflow: clip; background: color-mix(in srgb, var(--paper-2) 80%, var(--rule)); border-radius: 4px; display: grid; place-items: center; margin-block-end: .5rem; }
+  .gcell .prev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gbar { display: flex; gap: .35rem; margin-block-start: .4rem; }
+  .gbar .btn { padding: .3rem .6rem; font-size: .8rem; }
+
+  .token { display: grid; gap: 0.4rem; grid-template-columns: minmax(0,1fr) auto auto; align-items: end; }
+  @media (max-width: 760px) { .token { grid-template-columns: minmax(0,1fr); } }
+
+  .ed-lang {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.1rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--paper-2);
+    font-size: var(--step--1);
+  }
+  .ed-lang .lbl { color: var(--ink-2); }
+  .langbtn {
+    font: inherit;
+    font-size: var(--step--1);
+    padding: 0.28em 0.9em;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .langbtn.is-on { border-color: var(--accent); color: var(--accent); background: var(--paper-2); }
+  .langnote { color: var(--ink-3); }
+
+  .lock {
+    max-width: 26rem;
+    margin-block: clamp(1.5rem, 5vw, 3rem);
+    padding: clamp(1.6rem, 5vw, 2.6rem) clamp(1.4rem, 4.5vw, 2.2rem);
+    border: 1px solid color-mix(in srgb, var(--rule) 60%, transparent);
+    border-radius: 18px;
+    background: var(--paper-2);
+    box-shadow: 0 24px 60px -42px rgba(0, 0, 0, 0.55);
+  }
+  .lock h1 { font-family: var(--font-display); font-size: var(--step-2); font-weight: 400; letter-spacing: 0; margin: 0 0 1.2rem; text-align: center; }
+  .lock-lede { color: var(--ink-2); margin: 0 0 1.1rem; }
+  .lock-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .lock-row label { font-size: var(--step--1); color: var(--ink-2); }
+  .lock-row input { flex: 1 1 18rem; }
+  .lock-status { min-height: 1.4em; font-size: var(--step--1); color: var(--accent); margin: 0.7rem 0 0; }
+  .lock-hint { font-size: var(--step--1); color: var(--ink-3); margin: 0.8rem 0 0; }
+</style>
+</head>
+<body class="theme-a">
+
+<header class="ed-head wrap">
+  <div class="who">
+    <span class="ar">صفحة النشر</span>
+    <span class="lt">Publishing page</span>
+  </div>
+  <nav>
+    <a href="cv.html">السيرة</a>
+    <a href="work.html">برتفوليو</a>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ico-moon"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></g><g class="ico-sun"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g></svg></button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- The page itself is public: it is a static file. What protects the site is
+       that nothing here can be published without his own GitHub token, which
+       stays in this browser. Until a token with write access to the repo is
+       present, the editor stays closed. -->
+  <section class="lock" id="lock">
+    <h1>الدخول للنشر</h1>
+
+    <div class="signin">
+      <label class="fld">
+        <span>الإيميل</span>
+        <input type="email" id="sb-email" dir="ltr" value="ahmdreda@proton.me" autocomplete="username">
+      </label>
+      <label class="fld">
+        <span>كلمة السر</span>
+        <input type="password" id="sb-pass" dir="ltr" autocomplete="current-password">
+      </label>
+      <button class="btn wide" id="sb-go" type="button">دخول</button>
+      <button class="linklike" id="sb-forgot" type="button">نسيت كلمة السر؟</button>
+      <p class="status" id="sb-status"></p>
+    </div>
+
+    <details class="alt">
+      <summary>طريقة تانية</summary>
+      <p class="lock-line">لينك على <b dir="ltr">ahmdreda@proton.me</b> — افتحه من نفس المتصفح.</p>
+      <button class="btn ghost wide" id="sb-send" type="button">أرسل لينك</button>
+      <div class="row-inline">
+        <input type="password" id="tok-gate" dir="ltr" autocomplete="off" placeholder="github_pat_…" aria-label="توكن GitHub">
+        <button class="btn ghost" id="unlock" type="button">فتح بالتوكن</button>
+      </div>
+      <p class="lock-status" id="lock-status"></p>
+      <p class="lock-hint">
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء توكن</a>
+        بصلاحية Contents: Read and write على <span dir="ltr" id="repo-name-gate"></span>.
+      </p>
+    </details>
+  </section>
+
+  <div id="editor" hidden>
+    <div class="ed-strip">
+      <span class="ed-title">صفحة النشر</span>
+      <div class="ed-acts">
+        <a class="btn quiet" href="#/cv-pdf" data-goto="cv-pdf">ملفات السيرة PDF</a>
+        <button class="btn quiet" id="signout" type="button">تسجيل خروج</button>
+        <button class="btn quiet" id="pw-open" type="button">تغيير كلمة السر</button>
+      </div>
+    </div>
+
+    <div class="pwbox" id="pwbox" hidden>
+      <label class="fld"><span>الإيميل</span><input type="email" id="pw-email" dir="ltr" value="ahmdreda@proton.me" autocomplete="username"></label>
+      <label class="fld"><span>كلمة السر الجديدة</span><input type="password" id="pw-new" dir="ltr" autocomplete="new-password"></label>
+      <label class="fld"><span>تأكيد كلمة السر</span><input type="password" id="pw-conf" dir="ltr" autocomplete="new-password"></label>
+      <button class="btn" id="pw-save" type="button">حفظ</button>
+      <p class="status" id="pw-status"></p>
+    </div>
+
+    <div class="ed-ctl">
+      <div class="ed-lang" role="group" aria-label="لغة التحرير">
+        <button class="langbtn is-on" type="button" data-edit-lang="ar">العربية</button>
+        <button class="langbtn" type="button" data-edit-lang="en">English</button>
+        <span class="langnote" id="langnote" hidden></span>
+      </div>
+      <div class="ed-pub">
+        <button class="btn" id="publish" type="button">احفظ وانشر</button>
+        <span class="pop-wrap hover-open" id="st-wrap">
+          <button class="btn st-btn" id="status-btn" type="button" aria-expanded="false" aria-controls="status" aria-label="حالة النشر" title="حالة النشر">i</button>
+          <span class="ed-pop status" id="status" role="status">جاهز.</span>
+        </span>
+        <span class="pop-wrap" id="draft-wrap" hidden>
+          <button class="btn st-btn" id="draft-btn" type="button" aria-expanded="false" aria-controls="draft-panel" aria-label="تعديلات محفوظة" title="تعديلات محفوظة">↺</button>
+          <span class="ed-pop draft-pop" id="draft-panel" role="dialog" aria-label="تعديلات محفوظة">
+            <span id="draft-text">عندك تعديلات محفوظة من آخر مرة.</span>
+            <span class="draft-acts">
+              <button class="btn" id="draft-restore" type="button">استرجعها</button>
+              <button class="btn ghost" id="draft-discard" type="button">امسحها</button>
+            </span>
+          </span>
+        </span>
+        <span class="chip" id="state-chip">محفوظ على جهازك</span>
+        <span class="pub-wait" id="publish-countdown" hidden></span>
+      </div>
+    </div>
+
+    <nav class="ed-tabs" aria-label="صفحات النشر"></nav>
+
+  <section class="group" data-panel="cv-pdf">
+    <h2>السيرة PDF</h2>
+    <p class="hint2">ارفع ملف PDF لكل لغة. الملف بيترفع ويتحفظ أول ما تختاره، وزر التحميل في شريط السيرة بيظهر لما يكون فيه ملف مرفوع للغة دي.</p>
+    <div id="cv-pdf"></div>
+  </section>
+
+  <section class="group" data-panel="site">
+    <h2>بياناتك</h2>
+    <p class="hint2">الاسم، السطر تحت الاسم، الجملة الكبيرة، البريد. تُستخدم في كل الصفحات.</p>
+    <div class="grid2" id="site-fields"></div>
+  </section>
+
+  <section class="group" data-panel="cover">
+    <h2>الكوفر</h2>
+    <p class="hint2">صفحة البداية بقت كلمة ترحيب واحدة في كل لغة: مرحباً بالعربي، وWelcome بالإنجليزي. اللي تكتبه في الخانة يظهر على الصفحة، والمعاينة تحتها بتشوفها زي ما هي على الصفحة بالظبط.</p>
+    <div class="grid2" id="cover-fields"></div>
+    <div class="cover-preview" id="cover-preview"></div>
+  </section>
+
+  <section class="group" data-panel="emails">
+    <h2>الإيميلات</h2>
+    <p class="hint2">كل عنوان يظهر على الموقع. غيّره هنا وينشر مع باقي التعديلات.</p>
+    <div class="grid2" id="email-fields"></div>
+  </section>
+
+  <section class="group" data-panel="contact">
+    <h2>التواصل</h2>
+    <p class="hint2">كل ما يظهر في قسم «تواصل» وفي تذييل الصفحة: السطر الصغير اللي فوق الإيميل، ولينك «كل الحسابات»، وأي جهة تواصل تانية تضيفها (تليفون، إيميل تاني، لينك). الإيميل نفسه في بلوك «الإيميلات» فوق.</p>
+    <div class="grid2" id="contact-labels"></div>
+    <div id="contact-list"></div>
+    <button class="btn ghost" id="add-contact">إضافة جهة تواصل</button>
+  </section>
+
+  <section class="group" data-panel="links">
+    <h2>الحسابات</h2>
+    <p class="hint2">كل زر في صفحة التواصل: الأيقونة، الاسم بالعربي والإنجليزي، الظاهر (اليوزر أو الرقم)، والرابط. الترتيب هنا هو ترتيب الأزرار على الصفحة، وتقدر تضيف حساب أو تشيله.</p>
+    <div id="accounts"></div>
+    <button class="btn ghost" id="add-account" type="button">إضافة حساب</button>
+  </section>
+
+  <section class="group" data-panel="sections">
+    <h2>أقسام السيرة</h2>
+    <p class="hint2">العنوان والنص لكل قسم. الأقسام من نوع «عناصر» أو «أزواج» يمكنك إضافة صفوف لها أو حذفها.</p>
+    <div id="sections"></div>
+    <button class="btn ghost" id="add-section" type="button">إضافة قسم جديد</button>
+    <p class="hint2">القسم الجديد بينزل آخر السيرة برقمه لوحده. تقدر تحركه بأسهم فوق/تحت، أو تخفيه، أو تحذفه — والتغيير بيمشي على النسختين العربي والإنجليزي مع بعض.</p>
+  </section>
+
+  <section class="group" data-panel="projects">
+    <h2>المشاريع</h2>
+    <p class="hint2">لكل مشروع صورة رئيسية، بيانات اختيارية، وصف، وقائمة رسومات (مساقط، واجهات، لوحات) بترتيبها.</p>
+    <div id="projects"></div>
+    <button class="btn ghost" id="add-project">إضافة مشروع</button>
+  </section>
+
+  <section class="group" data-panel="graduation">
+    <h2>مشروع التخرج</h2>
+    <p class="hint2">صفحة مشروع التخرج لوحدها: اسمها وسنتها، واللينكات اللي تظهر فيها. كل لينك زرار بنفس شكل زرار Behance، وتحته السطر اللي تكتبه هنا.</p>
+    <div id="graduation"></div>
+  </section>
+
+  <section class="group" data-panel="certs">
+    <h2>الشهادات</h2>
+    <p class="hint2">كل شهادة لها عنوان وجهة وسنة وصورة؛ الصورة هي ما يفتح عند الضغط عليها في السيرة.</p>
+    <div id="certs"></div>
+    <button class="btn ghost" id="add-cert">إضافة شهادة</button>
+  </section>
+
+  <section class="group" data-panel="publish">
+    <h2>النشر</h2>
+    <p class="hint2">
+      التوكن من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens،
+      بصلاحية <b>Contents: Read and write</b> على مستودع <span dir="ltr" id="repo-name"></span> فقط.
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء توكن</a>
+    </p>
+    <div class="token">
+      <div class="f">
+        <label for="tok">توكن GitHub (يبقى في هذا المتصفح)</label>
+        <input type="password" id="tok" dir="ltr" autocomplete="off" placeholder="github_pat_…">
+      </div>
+      <button class="btn ghost" id="save-token">حفظ التوكن</button>
+      <button class="btn danger" id="forget-token">حذفه</button>
+    </div>
+    <p class="hint2" style="margin-block-start:.8rem">
+      بدون توكن: «تنزيل نسخة» يعطيك content.json، ترفعه على GitHub بنفسك من صفحة المستودع.
+      الصور تحتاج التوكن، لأنها تُرفع مع النشر.
+    </p>
+    <div class="panel-actions">
+      <button class="btn ghost quiet" id="download" type="button">تنزيل نسخة</button>
+      <span class="panel-note">«احفظ وانشر» فوق في الشريط — بيحفظ كل الصفحات مع بعض، زي ما هي دايماً.</span>
+    </div>
+  </section>
+
+  </div>
+</main>
+
+<script src="assets/icons.js?v=b8e4bb55" defer></script>
+<script src="assets/db.js?v=01237af5"></script>
+<script>
+(function () {
+  var OWNER = 'ahmedredazar';
+  var REPO = 'ahmed-reda';
+  var BRANCH = 'main';
+  var SITE = 'https://' + OWNER + '.github.io/' + REPO + '/';
+  var TOKEN_KEY = 'ahmed-reda-gh-token';
+
+  var state = null;
+  /* Which language is being edited. Arabic lives at the top level of
+     content.json; English lives under "en". Both are saved together on every
+     publish, so one language can never go stale against the other. */
+  var EDIT_LANG = 'ar';
+  function R() { return (EDIT_LANG === 'en' && state && state.en) ? state.en : state; }
+  var pendingImages = {}; // key -> {b64, ext}
+  var galleryPending = {}; // slug -> [ {b64, ext} | null ] parallel to p.images
+  var BASE_SHA = null;    // sha of content.json when this page loaded it
+  var BASE_STATE = null;  // the content this page loaded, untouched
+  var DB_BASE = null;     // the database as it was when this page opened it
+  var currentUser = null; // the signed-in database account, when there is one
+  var dirty = false;      // edits not published yet
+  var DRAFT_KEY = 'edit-draft-v2';
+
+  function updateChip(mode) {
+    var chip = document.getElementById('state-chip');
+    if (!chip) return;
+    chip.className = 'chip' + (mode === 'dirty' ? ' dirty' : mode === 'live' ? ' live' : '');
+    chip.textContent = mode === 'dirty' ? 'تعديلات مش منشورة'
+      : mode === 'live' ? 'منشور على الموقع'
+      : mode === 'busy' ? 'بينشر…'
+      : 'محفوظ على جهازك';
+  }
+
+  /* ---- the wait after «احفظ وانشر» ---------------------------------------
+     The database answers at once, the repo file waits for the Pages build, so
+     the estimate differs by route. The bar counts it down in seconds and only
+     says «منشور على الموقع» when the public copy really carries the change:
+     the timer is an estimate, the check at the end is the truth. It survives a
+     reload, so a publish already in flight shows its remaining time too. */
+  var WAIT_KEY = 'publish-wait-v1';
+  var waitTimer = null, waitChecks = 0;
+
+  function waitRead() {
+    try { return JSON.parse(localStorage.getItem(WAIT_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function waitWrite(w) {
+    try { if (w) localStorage.setItem(WAIT_KEY, JSON.stringify(w)); else localStorage.removeItem(WAIT_KEY); } catch (e) {}
+  }
+  function waitBox() { return document.getElementById('publish-countdown'); }
+
+  /* «فاضل ثانية» / «فاضل ثانيتين» / «فاضل ٥ ثواني» / «فاضل ٤٢ ثانية» */
+  function secondsLeft(n) {
+    if (n === 1) return 'فاضل ثانية';
+    if (n === 2) return 'فاضل ثانيتين';
+    if (n <= 10) return 'فاضل ' + n + ' ثواني';
+    return 'فاضل ' + n + ' ثانية';
+  }
+
+  /* the same shape, whatever order the database hands the keys back in */
+  function canon(x) {
+    if (Array.isArray(x)) return '[' + x.map(canon).join(',') + ']';
+    if (x && typeof x === 'object') {
+      return '{' + Object.keys(x).sort().map(function (k) { return JSON.stringify(k) + ':' + canon(x[k]); }).join(',') + '}';
+    }
+    return JSON.stringify(x === undefined ? null : x);
+  }
+
+  function beginPublishWait(mode) {
+    waitChecks = 0;
+    var snap = null;
+    try { snap = state ? canon(state.site) : null; } catch (e) { snap = null; }
+    waitWrite({ mode: mode, at: Date.now() + (mode === 'gh' ? 75000 : 12000), snap: snap });
+    runPublishWait();
+  }
+
+  function stopPublishWait() {
+    clearTimeout(waitTimer);
+    var box = waitBox();
+    if (box) { box.hidden = true; box.textContent = ''; box.classList.remove('is-late'); }
+    waitWrite(null);
+  }
+
+  function finishPublishWait() {
+    stopPublishWait();
+    updateChip('live');
+  }
+
+  function runPublishWait() {
+    var w = waitRead(), box = waitBox();
+    if (!box) return;
+    if (!w) { box.hidden = true; return; }
+    var left = Math.ceil((w.at - Date.now()) / 1000);
+    if (left > 0) {
+      box.hidden = false;
+      box.classList.remove('is-late');
+      box.textContent = secondsLeft(left);
+      updateChip('busy');
+      clearTimeout(waitTimer);
+      waitTimer = setTimeout(runPublishWait, 1000);
+      return;
+    }
+    box.hidden = false;
+    box.classList.add('is-late');
+    box.textContent = 'بتأكد إن الصفحه اتحدثت…';
+    landedCheck(w).then(function (ok) {
+      if (ok) {
+        finishPublishWait();
+        status('اتنشر ✓ الصفحه بقت لايف.', 'ok');
+        return;
+      }
+      waitChecks++;
+      if (waitChecks <= 15) {
+        clearTimeout(waitTimer);
+        waitTimer = setTimeout(runPublishWait, 4000);
+      } else {
+        stopPublishWait();
+        updateChip('dirty');
+        status('النشر اتأخر أكتر من المتوقع. افتح الصفحه وشوف، ولو التغيير مش ظاهر جرّب تنشر تاني.', 'warn');
+      }
+    });
+  }
+
+  /* the public copy is the only thing that counts: the database row a visitor
+     reads, or the content.json the Pages build serves */
+  function landedCheck(w) {
+    if (!w.snap) return Promise.resolve(false);
+    if (w.mode === 'gh') {
+      return fetch('content.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return !!(j && canon(j.site) === w.snap); })
+        .catch(function () { return false; });
+    }
+    if (!window.SB) return Promise.resolve(false);
+    return window.SB.content({ publicRead: true })
+      .then(function (d) { return !!(d && canon(d.site) === w.snap); })
+      .catch(function () { return false; });
+  }
+
+  var draftTimer = null;
+  function saveDraftSoon() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ at: Date.now(), state: state, base: BASE_STATE, db: hydrated }));
+      } catch (e) { /* storage full or blocked: nothing else to do */ }
+    }, 500);
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  }
+  function hideDraftMark() {
+    var w = document.getElementById('draft-wrap');
+    if (w) w.hidden = true;
+  }
+
+  /* a saved copy only matters if restoring it would change the page: the same
+     content in another key order, or a field the form no longer has, is not
+     unsaved work and must not raise the mark */
+  function draftIsDifferent(s) {
+    if (!s) return false;
+    var base = BASE_STATE || {};
+    var a = {};
+    Object.keys(s).forEach(function (k) { if (k in base) a[k] = s[k]; });
+    Object.keys(base).forEach(function (k) { if (!(k in a)) a[k] = base[k]; });
+    return canon(a) !== canon(base);
+  }
+
+  function draftOnLoad() {
+    var raw = null;
+    try { raw = localStorage.getItem(DRAFT_KEY); } catch (e) { return; }
+    if (!raw) return;
+    var d = null;
+    try { d = JSON.parse(raw); } catch (e) { clearDraft(); return; }
+    if (!d || !d.state) { clearDraft(); return; }
+    if (!draftIsDifferent(d.state)) { clearDraft(); hideDraftMark(); return; }
+    /* his own unsaved work comes back by itself: a reload, a dropped
+       connection or a closed tab must never look like the file he just
+       uploaded disappeared. Publishing is still guarded by the database
+       check, so an old draft cannot quietly write over a newer site. */
+    /* a draft that was saved against an older database never comes back by
+       itself: restoring it and publishing would write that older picture list
+       over whatever changed since, and his pictures would disappear */
+    if (hydrated && d.db && !sameDbSnapshot(d.base, BASE_STATE)) {
+      var whenOld = new Date(d.at || Date.now()).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      status('عندك مسودة محفوظة من ' + whenOld + '، وهي من نسخة أقدم من المنشور. ما رجّعناهاش لوحدها عشان ما تمسحش تعديلات الموقع — لو محتاجها افتحها من زرار «مسودة».', 'warn');
+      return;
+    }
+    if (hydrated) {
+      var stale = d.db && !sameDbSnapshot(d.base, BASE_STATE);
+      state = d.state;
+      dirty = true;
+      updateChip('dirty');
+      renderAll();
+      hideDraftMark();
+      var savedAt = new Date(d.at || Date.now())
+        .toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      status(stale
+        ? 'رجّعت تعديلاتك المحفوظة من ' + savedAt + '، وهي من نسخة أقدم من المنشور. راجعها قبل النشر.'
+        : 'رجّعت تعديلاتك المحفوظة من ' + savedAt + '. راجعها واضغط «نشر».', stale ? 'warn' : 'ok');
+      return;
+    }
+    var banner = document.getElementById('draft-wrap');
+    var text = document.getElementById('draft-text');
+    if (!banner) return;
+    var when = new Date(d.at || Date.now());
+    text.textContent = 'عندك تعديلات محفوظة من آخر مرة (' + when.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ').';
+    banner.hidden = false;
+    document.getElementById('draft-restore').onclick = function () {
+      if (currentUser && (!hydrated || !d.db || !sameDbSnapshot(d.base, BASE_STATE))) {
+        setDraftOpen(false);
+        status('المسودة من نسخة أقدم. سيبها محفوظة عشان ما تكتبش فوق تعديلات الموقع.', 'warn');
+        return;
+      }
+      state = d.state;
+      banner.hidden = true;
+      setDraftOpen(false);
+      dirty = true;
+      updateChip('dirty');
+      renderAll();
+      status('رجّعت التعديلات المحفوظة. راجعها وانشر.', 'ok');
+    };
+    document.getElementById('draft-discard').onclick = function () {
+      banner.hidden = true;
+      clearDraft();
+      status('اتمسحت النسخة المحفوظة.', 'ok');
+    };
+  }
+  var lastCommit = null;  // {sha, url} of the last successful publish
+  var statusEl = document.getElementById('status');
+
+  function trackEditorChange(ev) {
+    if (!document.getElementById('editor').contains(ev.target)) return;
+    dirty = true;
+    updateChip('dirty');
+    saveDraftSoon();
+  }
+  document.addEventListener('input', trackEditorChange);
+  document.addEventListener('change', trackEditorChange);
+
+  /* any error anywhere shows on screen instead of leaving the page mute */
+  window.addEventListener('error', function (ev) {
+    var msg = ev && ev.message ? ev.message : 'خطأ غير معروف';
+    if (statusEl) status('خطأ في الصفحة: ' + msg + ' — ابلّغني بالخطوة اللي كنت بتعملها.', 'err');
+    var ls = document.getElementById('lock-status');
+    if (ls && !document.getElementById('lock').hidden) ls.textContent = 'خطأ في الصفحة: ' + msg;
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    var r = ev && ev.reason;
+    var msg = (r && (r.message || r)) || 'خطأ غير معروف';
+    if (statusEl) status('خطأ: ' + msg, 'err');
+  });
+  var repoNameEl = document.getElementById('repo-name');
+  if (repoNameEl) repoNameEl.textContent = OWNER + '/' + REPO;
+
+  /* ---- helpers ---------------------------------------------------------- */
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function getV(x) { return (x && typeof x === 'object' && 'v' in x) ? x.v : (x == null ? '' : x); }
+  function isPh(x) { return !!(x && typeof x === 'object' && x.ph); }
+  function setV(obj, key, text, ph) { obj[key] = ph ? { v: text, ph: true } : text; }
+
+  /* the square next to the publish button: the glyph says what kind of news
+     it is, and the sentence itself lives in the panel it opens */
+  var stWrap = document.getElementById('st-wrap');
+  var stBtn = document.getElementById('status-btn');
+  function syncStatusBtn(cls) {
+    if (!stBtn) return;
+    var glyph = 'i', label = 'حالة النشر';
+    if (cls === 'ok') { glyph = '✓'; label = 'تم'; }
+    else if (cls === 'err') { glyph = '!'; label = 'فيه خطأ'; }
+    else if (cls === 'warn') { glyph = '!'; label = 'تنبيه'; }
+    else if (cls === 'busy') { glyph = '⋯'; label = 'بيشتغل'; }
+    stBtn.textContent = glyph;
+    stBtn.className = 'btn st-btn' + (cls ? ' st-' + cls : '');
+    stBtn.setAttribute('aria-label', label);
+    stBtn.title = label;
+  }
+  function setStatusOpen(on) {
+    if (!stWrap || !stBtn) return;
+    stWrap.classList.toggle('is-open', !!on);
+    stBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  var draftWrap = document.getElementById('draft-wrap');
+  var draftBtn = document.getElementById('draft-btn');
+  function setDraftOpen(on) {
+    if (!draftWrap || !draftBtn) return;
+    draftWrap.classList.toggle('is-open', !!on);
+    draftBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) draftBtn.blur();
+  }
+  if (draftBtn) {
+    /* the saved-work square opens on a click only: it holds a delete, and a
+       stray hover must never put that one tap away */
+    draftBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setDraftOpen(!draftWrap.classList.contains('is-open'));
+    });
+  }
+
+  if (stBtn) {
+    stBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !stWrap.classList.contains('is-open');
+      setStatusOpen(open);
+      /* a second tap closes it: focus alone must not hold the panel open */
+      if (!open) stBtn.blur();
+    });
+    /* pointerdown, not click: a publish click can auto-open the panel, and the
+       click itself must not immediately close what it just opened */
+    document.addEventListener('pointerdown', function (e) {
+      if (!stWrap.contains(e.target)) setStatusOpen(false);
+      if (!draftWrap || !draftWrap.contains(e.target)) setDraftOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { setStatusOpen(false); setDraftOpen(false); }
+    });
+    syncStatusBtn(null);
+  }
+
+  function status(msg, cls) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    /* keep the popover class: without it the sentence falls back into the row */
+    statusEl.className = 'ed-pop status' + (cls ? ' ' + cls : '');
+    if (lastCommit && cls !== 'err') {
+      var a = el('a');
+      a.href = lastCommit.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'نسخة ' + lastCommit.sha;
+      statusEl.appendChild(a);
+    }
+    syncStatusBtn(cls);
+    /* a failure or a warning opens itself: nothing that matters waits for a hover */
+    if (cls === 'err' || cls === 'warn') setStatusOpen(true);
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function norm(t) { try { return JSON.stringify(JSON.parse(t)); } catch (e) { return t; } }
+
+  /* a labelled text field bound to obj[key], with a "مؤقت" toggle */
+  function field(label, obj, key, opts) {
+    opts = opts || {};
+    var wrap = el('div', 'f');
+    var id = 'f' + Math.random().toString(36).slice(2, 8);
+    var lab = el('label', null, label);
+    lab.setAttribute('for', id);
+    wrap.appendChild(lab);
+
+    var input;
+    if (opts.multiline) {
+      input = el('textarea');
+    } else {
+      input = el('input');
+      input.type = 'text';
+    }
+    input.id = id;
+    input.value = getV(obj[key]);
+    if (opts.dir) input.dir = opts.dir;
+    if (opts.placeholder) input.placeholder = opts.placeholder;
+    input.addEventListener('input', function () {
+      setV(obj, key, input.value, phBox.checked);
+    });
+    wrap.appendChild(input);
+
+    var phBox = el('input');
+    phBox.type = 'checkbox';
+    phBox.checked = isPh(obj[key]);
+    var phLab = el('label', 'ph-toggle');
+    phLab.appendChild(phBox);
+    phLab.appendChild(document.createTextNode('مؤقت'));
+    phBox.addEventListener('change', function () {
+      setV(obj, key, input.value, phBox.checked);
+      wrap.classList.toggle('is-ph', phBox.checked);
+    });
+    wrap.classList.toggle('is-ph', phBox.checked);
+    wrap.appendChild(phLab);
+    return wrap;
+  }
+
+  /* paragraphs kept as an array; blank line separates them */
+  function paragraphs(label, obj, key) {
+    var wrap = el('div', 'f');
+    var lab = el('label', null, label);
+    wrap.appendChild(lab);
+    var ta = el('textarea');
+    var originals = (obj[key] || []).slice();
+    ta.value = originals.map(getV).join('\n\n');
+    ta.style.minHeight = '8rem';
+    ta.addEventListener('input', function () {
+      var parts = ta.value.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      obj[key] = parts.map(function (t, i) {
+        var o = originals[i];
+        if (o && typeof o === 'object' && o.ph && getV(o) === t) return o;
+        return t;
+      });
+    });
+    wrap.appendChild(ta);
+    return wrap;
+  }
+
+  function imageRow(label, key, currentPath, tall) {
+    var row = el('div', 'imgrow');
+    var prev = el('div', 'prev' + (tall ? ' tall' : ''));
+    var img = el('img');
+    img.alt = '';
+    var pending = pendingImages[key];
+    if (pending) img.src = 'data:image/' + (pending.ext === 'png' ? 'png' : 'jpeg') + ';base64,' + pending.b64;
+    else if (currentPath) img.src = currentPath;
+    else img.style.display = 'none';
+    prev.appendChild(img);
+    row.appendChild(prev);
+
+    var lab = el('div', 'f');
+    lab.appendChild(el('label', null, label));
+    var file = el('input');
+    file.type = 'file';
+    file.accept = 'image/*';
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0];
+      if (!f) return;
+      downscale(f).then(function (out) {
+        pendingImages[key] = out;
+        img.src = 'data:image/' + (out.ext === 'png' ? 'png' : 'jpeg') + ';base64,' + out.b64;
+        img.style.display = '';
+        status('صورة جاهزة للنشر — اضغط «نشر».');
+      }).catch(function () { status('تعذّر قراءة الصورة.', 'err'); });
+    });
+    lab.appendChild(file);
+    row.appendChild(lab);
+
+    var clear = el('button', 'btn ghost', 'مسح');
+    clear.type = 'button';
+    clear.addEventListener('click', function () {
+      delete pendingImages[key];
+      setPath(key, null);
+      img.style.display = 'none';
+    });
+    row.appendChild(clear);
+    return row;
+  }
+
+  /* Optional video: a project with none looks exactly as it does today. */
+  function videoRow(label, key, currentPath) {
+    var row = el('div', 'imgrow');
+    var prev = el('div', 'prev');
+    var vid = el('video');
+    vid.controls = true;
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.preload = 'metadata';
+    var pending = pendingImages[key];
+    if (pending && pending.objectUrl) vid.src = pending.objectUrl;
+    else if (currentPath) vid.src = currentPath;
+    else vid.style.display = 'none';
+    prev.appendChild(vid);
+    row.appendChild(prev);
+
+    var lab = el('div', 'f');
+    lab.appendChild(el('label', null, label));
+    var file = el('input');
+    file.type = 'file';
+    file.accept = 'video/*';
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0];
+      if (!f) return;
+      if (f.size > 45 * 1024 * 1024) {
+        status('الفيديو ' + Math.round(f.size / 1048576) + ' ميجا — الحد ٤٥ ميجا. اضغطه الأول أو ارفعه على يوتيوب وحط اللينك.', 'err');
+        file.value = '';
+        return;
+      }
+      status('بقرا الفيديو…', 'busy');
+      var reader = new FileReader();
+      reader.onload = function () {
+        var data = String(reader.result || '');
+        var b64 = data.split(',')[1] || '';
+        var ext = (f.name.split('.').pop() || 'mp4').toLowerCase();
+        if (['mp4', 'webm', 'mov', 'm4v'].indexOf(ext) < 0) ext = 'mp4';
+        pendingImages[key] = { b64: b64, ext: ext, objectUrl: URL.createObjectURL(f) };
+        vid.src = pendingImages[key].objectUrl;
+        vid.style.display = '';
+        status('الفيديو جاهز للنشر (' + Math.round(f.size / 1048576) + ' ميجا) — اضغط «نشر».', 'ok');
+      };
+      reader.onerror = function () { status('تعذّر قراءة الفيديو.', 'err'); };
+      reader.readAsDataURL(f);
+    });
+    lab.appendChild(file);
+    row.appendChild(lab);
+
+    var clear = el('button', 'btn ghost', 'مسح');
+    clear.type = 'button';
+    clear.addEventListener('click', function () {
+      delete pendingImages[key];
+      setPath(key, null);
+      vid.removeAttribute('src');
+      vid.style.display = 'none';
+      status('اتشال الفيديو — انشر لو عايز تشيله من الموقع.', 'ok');
+    });
+    row.appendChild(clear);
+    return row;
+  }
+
+  /* Downscale for the web without ever flattening a transparent image:
+     anything with real transparency is written as PNG and keeps its alpha,
+     everything else goes out as a smaller JPEG. */
+  function hasAlpha(ctx, w, h) {
+    try {
+      var d = ctx.getImageData(0, 0, w, h).data;
+      var step = Math.max(4, Math.floor((w * h) / 40000) * 4);
+      for (var i = 3; i < d.length; i += step) { if (d[i] < 250) return true; }
+    } catch (e) { /* tainted canvas — assume opaque */ }
+    return false;
+  }
+
+  /* Every picture he picks leaves the browser ready for the web: WebP, at most
+     1400 pixels on the long side, plus the two smaller copies the phone asks
+     for. A 200 KB JPEG becomes a 60-90 KB WebP and the phone downloads a
+     400-pixel copy of it. */
+  var IMG_MAX = 1400;
+
+  function scaled(im, max) {
+    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+    var s = Math.min(1, max / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * s));
+    c.height = Math.max(1, Math.round(h * s));
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.drawImage(im, 0, 0, c.width, c.height);
+    return c;
+  }
+
+  function downscale(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () {
+        var main = scaled(im, IMG_MAX);
+        var ctx = main.getContext('2d');
+        var alpha = hasAlpha(ctx, main.width, main.height);
+        var out = { b64: null, ext: null };
+        if (alpha) {
+          /* a cut-out keeps its transparency: PNG for the big one, no copies */
+          out.b64 = main.toDataURL('image/png').split(',')[1];
+          out.ext = 'png';
+        } else {
+          out.b64 = main.toDataURL('image/webp', 0.82).split(',')[1];
+          out.ext = 'webp';
+          out.v800 = scaled(im, 800).toDataURL('image/webp', 0.78).split(',')[1];
+          out.v400 = scaled(im, 400).toDataURL('image/webp', 0.76).split(',')[1];
+        }
+        URL.revokeObjectURL(url);
+        resolve(out);
+      };
+      im.onerror = reject;
+      im.src = url;
+    });
+  }
+
+  /* ---- rendering -------------------------------------------------------- */
+
+  var SITE_FIELDS = [
+    ['name_ar', 'الاسم (عربي)', {}],
+    ['title_ar', 'المسمى — يظهر تحت الاسم', {}],
+    ['name_en', 'الاسم (إنجليزي)', { dir: 'ltr' }],
+    ['role_en', 'المسمى بالإنجليزي', { dir: 'ltr' }],
+    ['hero_note_ar', 'السطر التعريفي', {}],
+    ['avail_ar', 'سطر الإتاحة', {}],
+    ['city_ar', 'المكان', {}],
+    ['email', 'البريد', { dir: 'ltr' }]
+  ];
+
+  function renderSite() {
+    renderEmails();
+    var box = document.getElementById('site-fields');
+    box.innerHTML = '';
+    SITE_FIELDS.forEach(function (f) {
+      box.appendChild(field(f[1], R().site, f[0], f[2]));
+    });
+  }
+
+  /* ---- the cover ---------------------------------------------------------
+     Both landing pages say one word now: مرحباً in Arabic, Welcome in English.
+     Each language has its own field so he writes the word himself, and the
+     preview under them uses the cover's own classes: this page shows the same
+     shape the page shows. A field he has never touched opens on that word. */
+  var COVER_FIELDS = [
+    /* both covers say one word now, so each has one field */
+    ['cover_welcome_ar', 'كلمة الترحيب بالعربي', { placeholder: 'مرحباً' }],
+    ['cover_welcome_en', 'كلمة الترحيب بالإنجليزي', { dir: 'ltr', placeholder: 'Welcome' }],
+
+    /* the four numbered rows under them: title, the line under it, and where
+       the row goes. Nothing on the cover is out of his reach now. */
+    ['cover_e1_t', '01 السيرة — العنوان', {}],
+    ['cover_e1_s', '01 السيرة — السطر تحت العنوان', {}],
+    ['cover_e1_url', '01 السيرة — اللينك', { dir: 'ltr', placeholder: 'cv.html' }],
+    ['cover_e2_t', '02 المشاريع — العنوان', {}],
+    ['cover_e2_s', '02 المشاريع — السطر تحت العنوان', {}],
+    ['cover_e2_url', '02 المشاريع — اللينك', { dir: 'ltr', placeholder: 'project.html?p=graduation' }],
+    ['cover_e3_t', '03 برتفوليو — العنوان', {}],
+    ['cover_e3_s', '03 برتفوليو — السطر تحت العنوان', {}],
+    ['cover_e3_url', '03 برتفوليو — اللينك', { dir: 'ltr', placeholder: 'work.html' }],
+    ['cover_e4_t', '04 تواصل — العنوان', {}],
+    ['cover_e4_s', '04 تواصل — السطر تحت العنوان', {}],
+    ['cover_e4_url', '04 تواصل — اللينك', { dir: 'ltr', placeholder: 'links.html' }],
+
+    ['cover_e1_t_en', '01 CV — العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e1_s_en', '01 CV — السطر تحت العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e1_url_en', '01 CV — اللينك بالإنجليزي', { dir: 'ltr', placeholder: 'cv-en.html' }],
+    ['cover_e2_t_en', '02 Projects — العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e2_s_en', '02 Projects — السطر تحت العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e2_url_en', '02 Projects — اللينك بالإنجليزي', { dir: 'ltr', placeholder: 'project-en.html?p=graduation' }],
+    ['cover_e3_t_en', '03 Portfolio — العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e3_s_en', '03 Portfolio — السطر تحت العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e3_url_en', '03 Portfolio — اللينك بالإنجليزي', { dir: 'ltr', placeholder: 'work-en.html' }],
+    ['cover_e4_t_en', '04 Contact — العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e4_s_en', '04 Contact — السطر تحت العنوان بالإنجليزي', { dir: 'ltr' }],
+    ['cover_e4_url_en', '04 Contact — اللينك بالإنجليزي', { dir: 'ltr', placeholder: 'links-en.html' }]
+  ];
+
+  var COVER_OPENING = {
+    cover_welcome_ar: 'مرحباً',
+    cover_welcome_en: 'Welcome',
+    cover_e1_t: 'السيرة',
+    cover_e1_s: 'السيرة الذاتية، الخبرة، والشهادات',
+    cover_e1_url: 'cv.html',
+    cover_e2_t: 'المشاريع',
+    cover_e2_s: 'مشروع التخرج، وروابط كل مشروع',
+    cover_e2_url: 'project.html?p=graduation',
+    cover_e3_t: 'برتفوليو',
+    cover_e3_s: 'أعمال مختارة، كل مشروع بصفحته',
+    cover_e3_url: 'work.html',
+    cover_e4_t: 'تواصل',
+    cover_e4_s: 'الإيميل، واتساب، وكل الحسابات',
+    cover_e4_url: 'links.html',
+    cover_e1_t_en: 'CV',
+    cover_e1_s_en: 'The CV, experience and certificates',
+    cover_e1_url_en: 'cv-en.html',
+    cover_e2_t_en: 'Projects',
+    cover_e2_s_en: 'The graduation project, and every project link',
+    cover_e2_url_en: 'project-en.html?p=graduation',
+    cover_e3_t_en: 'Portfolio',
+    cover_e3_s_en: 'Selected projects, each on its own page',
+    cover_e3_url_en: 'work-en.html',
+    cover_e4_t_en: 'Contact',
+    cover_e4_s_en: 'Email, WhatsApp and every account',
+    cover_e4_url_en: 'links-en.html'
+  };
+
+  var COVER_STEPS = ['welcome-greeting', 'welcome-name', 'welcome-role', 'welcome-lede', 'welcome-note'];
+
+  function renderCover() {
+    var box = document.getElementById('cover-fields');
+    if (!box) return;
+    if (!state.site) state.site = {};
+    /* only a line that has never been stored takes the opening copy: a line he
+       emptied on purpose stays empty */
+    Object.keys(COVER_OPENING).forEach(function (key) {
+      if (!Object.prototype.hasOwnProperty.call(state.site, key)) state.site[key] = COVER_OPENING[key];
+    });
+    box.innerHTML = '';
+    COVER_FIELDS.forEach(function (f) {
+      box.appendChild(field(f[1], state.site, f[0], f[2]));
+    });
+    coverPreview();
+  }
+
+  function coverPreview() {
+    var box = document.getElementById('cover-preview');
+    if (!box || !state || !state.site) return;
+    box.innerHTML = '';
+    box.appendChild(coverColumn('عربي', 'ar', ['cover_welcome_ar']));
+    box.appendChild(coverColumn('إنجليزي', 'en', ['cover_welcome_en']));
+  }
+
+  function coverColumn(label, lang, keys) {
+    var wrap = el('div', 'cp');
+    wrap.appendChild(el('span', 'cp-lbl', label));
+    var inner = el('div', 'welcome-inner');
+    inner.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+    keys.forEach(function (key, i) {
+      var raw = state.site[key];
+      var text = getV(raw).trim();
+      /* the English cover's one word is set in the class the page sets it in */
+      var p = el('p', /^cover_welcome_/.test(key) ? 'welcome-word' : COVER_STEPS[i], text || '…');
+      if (!text || isPh(raw)) p.classList.add('is-ph');
+      inner.appendChild(p);
+    });
+    inner.appendChild(coverRows(lang));
+    wrap.appendChild(inner);
+    return wrap;
+  }
+
+  /* the four ways in, shown as the page shows them: number, word, line under it */
+  function coverRows(lang) {
+    var wrap = el('div', 'cp-rows');
+    for (var i = 1; i <= 4; i++) {
+      var suf = lang === 'en' ? '_en' : '';
+      var t = getV(state.site['cover_e' + i + '_t' + suf]).trim();
+      var sub = getV(state.site['cover_e' + i + '_s' + suf]).trim();
+      var row = el('div', 'cp-row');
+      row.appendChild(el('span', 'cp-n', '0' + i));
+      var mid = el('div', 'cp-mid');
+      var title = el('span', 'cp-t', t || '…');
+      if (!t) title.classList.add('is-ph');
+      mid.appendChild(title);
+      if (sub) mid.appendChild(el('span', 'cp-s', sub));
+      row.appendChild(mid);
+      wrap.appendChild(row);
+    }
+    return wrap;
+  }
+
+  /* every address the site shows, both languages, plus the contact row */
+  function emailTargets() {
+    var list = [];
+    if (state.site) list.push({ label: 'البريد في الموقع (عربي)', obj: state.site, key: 'email' });
+    if (state.en && state.en.site) list.push({ label: 'البريد في الموقع (إنجليزي)', obj: state.en.site, key: 'email' });
+    (state.links || []).forEach(function (l) {
+      if (l && l.id === 'email') {
+        list.push({ label: 'بريد صفحة التواصل (عربي) — الظاهر', obj: l, key: 'handle' });
+        list.push({ label: 'بريد صفحة التواصل (عربي) — الرابط', obj: l, key: 'url' });
+      }
+    });
+    ((state.en && state.en.links) || []).forEach(function (l) {
+      if (l && l.id === 'email') {
+        list.push({ label: 'بريد صفحة التواصل (إنجليزي) — الظاهر', obj: l, key: 'handle' });
+        list.push({ label: 'بريد صفحة التواصل (إنجليزي) — الرابط', obj: l, key: 'url' });
+      }
+    });
+    return list;
+  }
+
+  function renderEmails() {
+    var box = document.getElementById('email-fields');
+    if (!box) return;
+    box.innerHTML = '';
+    emailTargets().forEach(function (t) {
+      box.appendChild(field(t.label, t.obj, t.key, { dir: 'ltr' }));
+    });
+  }
+
+  /* ---- the contact block -------------------------------------------------
+     The two lines that were fixed in the code are now his: the small line
+     above the email, and the accounts link. Under them, the contact entries
+     he adds, each with a label in both languages and a value, optionally a
+     link. They show on the CV page and in the footer, in the reader's
+     language. */
+  function renderContact() {
+    if (!Array.isArray(state.contacts)) state.contacts = [];
+    var labels = document.getElementById('contact-labels');
+    if (labels) {
+      labels.innerHTML = '';
+      var arSite = state.site;
+      var enSite = state.en && state.en.site;
+      /* the two lines used to live in the code: start each field from what the
+         site already shows, so the block opens with his words in it */
+      if (arSite) {
+        if (!getV(arSite.work_for)) arSite.work_for = 'للعمل والاستفسار';
+        if (!getV(arSite.all_links)) arSite.all_links = 'كل الحسابات ←';
+      }
+      if (enSite) {
+        if (!getV(enSite.work_for)) enSite.work_for = 'For work and enquiries';
+        if (!getV(enSite.all_links)) enSite.all_links = 'All accounts →';
+      }
+      if (arSite) {
+        labels.appendChild(field('السطر الصغير فوق الإيميل (عربي)', arSite, 'work_for'));
+        labels.appendChild(field('لينك «كل الحسابات» (عربي)', arSite, 'all_links'));
+      }
+      if (enSite) {
+        labels.appendChild(field('The small line above the email (English)', enSite, 'work_for', { dir: 'ltr' }));
+        labels.appendChild(field('The accounts link (English)', enSite, 'all_links', { dir: 'ltr' }));
+      }
+    }
+
+    var box = document.getElementById('contact-list');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!state.contacts.length) {
+      box.appendChild(el('p', 'hint2', 'مفيش جهات تواصل زيادة. الإيميل لوحده ظاهر في القسم والتذييل.'));
+    }
+    state.contacts.forEach(function (c, i) {
+      var card = el('div', 'card');
+      var head = el('div', 'card-head');
+      head.appendChild(el('span', 'ttl', (i + 1) + ' — ' + (getV(c.label_ar) || getV(c.value) || 'جهة تواصل')));
+      var del = el('button', 'btn danger', 'حذف');
+      del.type = 'button';
+      del.addEventListener('click', function () {
+        if (!confirm('حذف «' + (getV(c.label_ar) || getV(c.value) || 'جهة التواصل') + '» من صفحة التواصل؟')) return;
+        state.contacts.splice(i, 1);
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+        renderContact();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+
+      var grid = el('div', 'grid2');
+      grid.appendChild(field('التسمية (عربي)', c, 'label_ar'));
+      grid.appendChild(field('التسمية (إنجليزي)', c, 'label_en', { dir: 'ltr' }));
+      grid.appendChild(field('القيمة اللي تظهر', c, 'value', { dir: 'ltr' }));
+      grid.appendChild(field('الرابط — اختياري', c, 'url', { dir: 'ltr', placeholder: 'tel:… أو mailto:… أو https://…' }));
+      card.appendChild(grid);
+      box.appendChild(card);
+    });
+  }
+
+  /* nothing that is meant to be an address goes out unless it looks like one */
+  function emailProblem() {
+    var bad = null;
+    emailTargets().forEach(function (t) {
+      var v = t.obj[t.key];
+      var s = typeof v === 'string' ? v.trim() : '';
+      if (!s) return;
+      var probe = s.replace(/^mailto:/i, '');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(probe)) bad = bad || t.label;
+    });
+    return bad;
+  }
+
+  /* ---- the accounts on the contact page ----------------------------------
+     One card per button on links.html: the mark, the name in both languages,
+     the handle he wants shown, and the link. The order here is the order on the
+     page, and a button he adds lands at the end where he can see it. */
+  var ICON_CHOICES = [
+    ['instagram', 'إنستجرام'], ['threads', 'ثريدز'], ['facebook', 'فيسبوك'],
+    ['x', 'إكس (تويتر)'], ['tiktok', 'تيك توك'], ['youtube', 'يوتيوب'],
+    ['snapchat', 'سناب شات'], ['pinterest', 'بينترست'], ['behance', 'بيهانس'],
+    ['artstation', 'آرت ستيشن'], ['dribbble', 'دريبل'], ['vimeo', 'فيميو'],
+    ['linkedin', 'لينكدإن'], ['github', 'جيت هاب'], ['figma', 'فيجما'],
+    ['substack', 'سبستاك'], ['reddit', 'ريديت'], ['spotify', 'سبوتيفاي'],
+    ['whatsapp', 'واتساب'], ['telegram', 'تليجرام'], ['phone', 'تليفون'],
+    ['bluesky', 'بلوسكاي'], ['gmail', 'جيميل'], ['proton', 'بروتون'], ['mail', 'بريد']
+  ];
+
+  /* the accounts he has not opened yet: a slot per platform, switched off,
+     waiting in the editor. It reaches the page the moment he fills the link
+     and turns it on, no code and no new build. */
+  var LINK_SLOTS = [
+    { id: 'x', icon: 'x', name_ar: 'إكس', name_en: 'X' },
+    { id: 'tiktok', icon: 'tiktok', name_ar: 'تيك توك', name_en: 'TikTok' },
+    { id: 'youtube', icon: 'youtube', name_ar: 'يوتيوب', name_en: 'YouTube' },
+    { id: 'pinterest', icon: 'pinterest', name_ar: 'بينترست', name_en: 'Pinterest' },
+    { id: 'artstation', icon: 'artstation', name_ar: 'آرت ستيشن', name_en: 'ArtStation' },
+    { id: 'dribbble', icon: 'dribbble', name_ar: 'دريبل', name_en: 'Dribbble' },
+    { id: 'vimeo', icon: 'vimeo', name_ar: 'فيميو', name_en: 'Vimeo' }
+  ];
+
+  function iconMark(name) {
+    var box = el('span', 'acct-mark');
+    var ic = window.SOCIAL_ICONS && window.SOCIAL_ICONS[name];
+    if (!ic) { box.textContent = '·'; return box; }
+    if (ic.mask) {
+      var m = el('span', 'mk mask');
+      m.style.setProperty('-webkit-mask-image', 'url("' + ic.mask + '")');
+      m.style.setProperty('mask-image', 'url("' + ic.mask + '")');
+      if (ic.ratio) m.style.setProperty('aspect-ratio', ic.ratio);
+      box.appendChild(m);
+    } else {
+      var s = el('span', 'mk');
+      s.innerHTML = '<svg viewBox="' + ic.vb + '" aria-hidden="true" focusable="false">' + ic.body + '</svg>';
+      box.appendChild(s);
+    }
+    return box;
+  }
+
+  function renderAccounts() {
+    var box = document.getElementById('accounts');
+    if (!box) return;
+    if (!Array.isArray(state.links)) state.links = [];
+    /* the slots are added once, then they are his to keep, fill or delete */
+    if (state.site && !state.site.links_slots) {
+      LINK_SLOTS.forEach(function (s2) {
+        var there = state.links.some(function (l) { return l && l.id === s2.id; });
+        if (there) return;
+        state.links.push({
+          id: s2.id, name: s2.name_en, name_ar: s2.name_ar, name_en: s2.name_en,
+          handle: '', icon: s2.icon, url: '', off: true
+        });
+      });
+      state.site.links_slots = true;
+      /* before the database copy is in hand this stays silent: a page that
+         said it had unsaved work would stop the editor from loading the
+         published record at all */
+      if (hydrated) {
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+      }
+    }
+    box.innerHTML = '';
+    state.links.forEach(function (l, i) {
+      /* a link that only ever carried one name opens with that name in both
+         boxes, so nothing looks empty when he opens the card */
+      if (!getV(l.name_ar)) l.name_ar = getV(l.name) || getV(l.name_en) || '';
+      if (!getV(l.name_en)) l.name_en = getV(l.name) || getV(l.name_ar) || '';
+      var card = el('details', 'card');
+      card.open = true;
+      var head = el('summary', 'card-head');
+      head.appendChild(iconMark(getV(l.icon)));
+      var label = getV(l.name_ar) || getV(l.name) || getV(l.name_en) || 'حساب بلا اسم';
+      var handle = getV(l.handle);
+      var ttl = el('span', 'ttl', (i + 1) + ' — ' + label + (handle ? ' · ' + handle : ''));
+      if (l.off) {
+        ttl.textContent = (i + 1) + ' — ' + label + ' · مقفول';
+        ttl.classList.add('is-off-ttl');
+      }
+      head.appendChild(ttl);
+
+      /* on or off the page: a slot he has not opened yet stays off */
+      var onWrap = el('label', 'onoff');
+      var on = el('input');
+      on.type = 'checkbox';
+      on.checked = !l.off;
+      onWrap.appendChild(on);
+      onWrap.appendChild(el('span', 'lbl', 'يظهر'));
+      on.addEventListener('change', function () {
+        l.off = !on.checked;
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+        renderAccounts();
+      });
+      head.appendChild(onWrap);
+
+      var move = el('span', 'move');
+      [['↑', -1, 'فوق'], ['↓', 1, 'تحت']].forEach(function (m) {
+        var b = el('button', null, m[0]);
+        b.type = 'button';
+        b.title = 'حرّك ' + m[2];
+        b.setAttribute('aria-label', 'حرّك الحساب ' + m[2]);
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var to = i + m[1];
+          if (to < 0 || to >= state.links.length) return;
+          var moved = state.links.splice(i, 1)[0];
+          state.links.splice(to, 0, moved);
+          dirty = true;
+          updateChip('dirty');
+          saveDraftSoon();
+          renderAccounts();
+        });
+        move.appendChild(b);
+      });
+      head.appendChild(move);
+
+      var del = el('button', 'btn danger', 'حذف الحساب');
+      del.type = 'button';
+      del.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!confirm('حذف «' + label + '» من صفحة التواصل؟')) return;
+        state.links.splice(i, 1);
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+        renderAccounts();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+
+      var g = el('div', 'grid2');
+      g.appendChild(field('الاسم بالعربي', l, 'name_ar'));
+      g.appendChild(field('الاسم بالإنجليزي', l, 'name_en', { dir: 'ltr' }));
+      g.appendChild(field('الظاهر — اليوزر أو الرقم', l, 'handle', { dir: 'ltr' }));
+      g.appendChild(field('الرابط', l, 'url', { dir: 'ltr' }));
+
+      var ic = el('div', 'f');
+      ic.appendChild(el('label', null, 'الأيقونة'));
+      var sel = el('select');
+      ICON_CHOICES.forEach(function (c) {
+        var o = el('option', null, c[1]);
+        o.value = c[0];
+        if (getV(l.icon) === c[0]) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () {
+        l.icon = sel.value;
+        /* the mark beside the title follows the pick without rebuilding the
+           card under his cursor */
+        head.replaceChild(iconMark(sel.value), head.firstChild);
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+      });
+      ic.appendChild(sel);
+      g.appendChild(ic);
+      card.appendChild(g);
+
+      if (getV(l.id) === 'email' || getV(l.url).indexOf('mailto:') === 0) {
+        card.appendChild(el('p', 'hint2', 'ده عنوان بريد، وله خانته في صفحة «الإيميلات» كمان — تغييره هنا أو هناك بيغيّر الاتنين.'));
+      }
+      box.appendChild(card);
+    });
+  }
+
+  /* the two languages hold the same sections in the same order, so moving,
+     hiding or deleting one here does the same to its twin over there */
+  function twinSections() {
+    var other = (R() === state) ? (state && state.en) : state;
+    return (other && other.sections) ? other.sections : null;
+  }
+  function twinIndex(id) {
+    var list = twinSections();
+    if (!list) return -1;
+    for (var i = 0; i < list.length; i++) { if (list[i] && list[i].id === id) return i; }
+    return -1;
+  }
+  function sectionTouched() {
+    dirty = true;
+    updateChip('dirty');
+    saveDraftSoon();
+  }
+  function moveSection(i, by) {
+    var list = R().sections;
+    var j = i + by;
+    if (j < 0 || j >= list.length) return;
+    var moved = list.splice(i, 1)[0];
+    list.splice(j, 0, moved);
+    var t = twinIndex(moved.id);
+    if (t >= 0 && t + by >= 0 && t + by < twinSections().length) {
+      var tl = twinSections();
+      var tm = tl.splice(t, 1)[0];
+      tl.splice(t + by, 0, tm);
+    }
+    sectionTouched();
+    renderSections();
+  }
+  function toggleSection(s) {
+    s.hidden = !s.hidden;
+    var t = twinIndex(s.id);
+    if (t >= 0) twinSections()[t].hidden = !!s.hidden;
+    sectionTouched();
+    renderSections();
+  }
+  function deleteSection(s) {
+    var list = R().sections;
+    var i = list.indexOf(s);
+    if (i < 0) return;
+    if (!window.confirm('تحذف قسم «' + s.title + '» من النسختين؟')) return;
+    list.splice(i, 1);
+    var t = twinIndex(s.id);
+    if (t >= 0) twinSections().splice(t, 1);
+    sectionTouched();
+    renderSections();
+  }
+  function newSectionId(title) {
+    var base = String(title || '').trim().toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+    if (!base) base = 'section';
+    var all = [].concat(state.sections || [], (state.en && state.en.sections) || []);
+    var id = base, n = 2;
+    function taken(x) {
+      for (var i = 0; i < all.length; i++) { if (all[i] && all[i].id === x) return true; }
+      return false;
+    }
+    while (taken(id)) { id = base + '-' + n; n++; }
+    return id;
+  }
+  function addSection() {
+    var title = window.prompt('عنوان القسم الجديد (بالعربي). هيظهر آخر السيرة، وتقدر تحركه بعد كده.', 'قسم جديد');
+    if (title === null) return;
+    title = String(title).trim() || 'قسم جديد';
+    var id = newSectionId(title);
+    var sec = { id: id, title: title, kind: 'text', body: [''] };
+    state.sections = state.sections || [];
+    state.sections.push(sec);
+    if (state.en) {
+      state.en.sections = state.en.sections || [];
+      state.en.sections.push({ id: id, title: title, kind: 'text', body: [''] });
+    }
+    sectionTouched();
+    renderSections();
+    var cards = document.querySelectorAll('#sections .card');
+    if (cards.length) cards[cards.length - 1].scrollIntoView({ block: 'center' });
+  }
+
+  function renderSections() {
+    var box = document.getElementById('sections');
+    box.innerHTML = '';
+    R().sections.forEach(function (s, si) {
+      var card = el('details', 'card');
+      card.open = true;
+      if (s.hidden) card.style.opacity = '0.55';
+      var head = el('summary', 'card-head');
+      head.appendChild(el('span', 'ttl', (si + 1) + ' — ' + s.title + (s.hidden ? ' (مخفي)' : '')));
+      card.appendChild(head);
+
+      var tools = el('div', 'moves');
+      var up = el('button', 'btn ghost', '\u2191');
+      up.type = 'button'; up.title = 'تحريك لفوق'; up.setAttribute('aria-label', 'تحريك لفوق');
+      up.disabled = si === 0;
+      up.addEventListener('click', function (e) { e.preventDefault(); moveSection(si, -1); });
+      tools.appendChild(up);
+      var down = el('button', 'btn ghost', '\u2193');
+      down.type = 'button'; down.title = 'تحريك لتحت'; down.setAttribute('aria-label', 'تحريك لتحت');
+      down.disabled = si === R().sections.length - 1;
+      down.addEventListener('click', function (e) { e.preventDefault(); moveSection(si, 1); });
+      tools.appendChild(down);
+      var hide = el('button', 'btn ghost', s.hidden ? 'إظهار' : 'إخفاء');
+      hide.type = 'button'; hide.title = s.hidden ? 'إظهار القسم في السيرة' : 'إخفاء القسم من السيرة';
+      hide.addEventListener('click', function (e) { e.preventDefault(); toggleSection(s); });
+      tools.appendChild(hide);
+      var del = el('button', 'btn danger', 'حذف القسم');
+      del.type = 'button';
+      del.addEventListener('click', function (e) { e.preventDefault(); deleteSection(s); });
+      tools.appendChild(del);
+      card.appendChild(tools);
+
+      var t = el('div', 'f');
+      t.appendChild(el('label', null, 'عنوان القسم'));
+      var ti = el('input');
+      ti.type = 'text';
+      ti.value = s.title;
+      ti.addEventListener('input', function () { s.title = ti.value; });
+      t.appendChild(ti);
+      card.appendChild(t);
+
+      /* the section page's own text: his words, longer than the sheet line.
+         Empty means that page shows the same short version as the CV. */
+      var dw = el('div', 'f');
+      dw.appendChild(el('label', null, 'النص التفصيلي (صفحة القسم لوحده)'));
+      var dta = el('textarea');
+      dta.style.minHeight = '10rem';
+      var seeded = Array.isArray(s.detail) ? s.detail.map(getV).join('\n\n') : getV(s.detail);
+      if (!seeded && s.kind === 'text') seeded = (s.body || []).map(getV).join('\n\n');
+      dta.value = seeded;
+      dta.placeholder = 'اكتب هنا النسخة التفصيلية. لو سبتها فاضية، صفحة القسم بتعرض نفس المختصر اللي في السيرة.';
+      dta.addEventListener('input', function () {
+        var parts = dta.value.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+        s.detail = parts.length ? parts : '';
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+      });
+      dw.appendChild(dta);
+      dw.appendChild(el('p', 'hint2', 'بتظهر في صفحة القسم لوحده بس. صفحة السيرة تفضل بالمختصر زي ما هي، والأسطر اللي تحت بتفضل ظاهرة في الصفحتين.'));
+      card.appendChild(dw);
+
+      if (s.kind === 'text') {
+        card.appendChild(paragraphs('النص (فقرة لكل سطرين)', s, 'body'));
+      } else if (s.kind === 'items') {
+        card.appendChild(itemsEditor(s, ['name', 'when', 'note'], ['الاسم', 'السنة/الجهة', 'ملاحظة']));
+      } else if (s.kind === 'pairs') {
+        card.appendChild(itemsEditor(s, ['k', 'v'], ['العنصر', 'الوصف'], 'two'));
+      } else if (s.kind === 'groups') {
+        s.groups = s.groups || [];
+        s.groups.forEach(function (g) {
+          card.appendChild(field('عنوان المجموعة', g, 'title'));
+          var w = el('div', 'f');
+          w.appendChild(el('label', null, 'الأسطر (سطر لكل عنصر)'));
+          var ta = el('textarea');
+          ta.value = (g.items || []).map(function (it) { return getV(it.name); }).join('\n');
+          ta.addEventListener('input', function () {
+            g.items = ta.value.split('\n').map(function (x) { return x.trim(); })
+              .filter(function (x) { return x.length; })
+              .map(function (x) { return { name: x }; });
+          });
+          w.appendChild(ta);
+          card.appendChild(w);
+        });
+      } else if (s.kind === 'certs') {
+        card.appendChild(el('p', 'hint2', 'تُحرَّر الشهادات في قسم «الشهادات» أسفل.'));
+      } else if (s.kind === 'contact') {
+        card.appendChild(el('p', 'hint2', 'يظهر البريد من «بياناتك».'));
+      }
+      box.appendChild(card);
+    });
+  }
+
+  function itemsEditor(s, keys, labels, cls) {
+    var box = el('div', 'rows');
+    /* adding, removing or moving a row changes the page, so the chip and the
+       saved draft have to know it too — a click is not an input event */
+    function touched() {
+      dirty = true;
+      updateChip('dirty');
+      saveDraftSoon();
+    }
+    function move(i, by) {
+      var j = i + by;
+      if (!s.items || j < 0 || j >= s.items.length) return;
+      var row = s.items.splice(i, 1)[0];
+      s.items.splice(j, 0, row);
+      touched();
+      draw();
+    }
+    function draw() {
+      box.innerHTML = '';
+      (s.items || []).forEach(function (it, i) {
+        var row = el('div', 'row-edit' + (cls ? ' ' + cls : ''));
+        keys.forEach(function (k, ki) {
+          var f = el('div', 'f');
+          f.appendChild(el('label', null, labels[ki]));
+          var inp = el('input');
+          inp.type = 'text';
+          inp.value = getV(it[k]);
+          inp.addEventListener('input', function () { setV(it, k, inp.value, isPh(it[k])); });
+          f.appendChild(inp);
+          row.appendChild(f);
+        });
+        var moves = el('div', 'moves');
+        var up = el('button', 'btn ghost', '\u2191');
+        up.type = 'button';
+        up.title = 'تحريك لفوق';
+        up.setAttribute('aria-label', 'تحريك لفوق');
+        up.disabled = i === 0;
+        up.addEventListener('click', function () { move(i, -1); });
+        moves.appendChild(up);
+        var down = el('button', 'btn ghost', '\u2193');
+        down.type = 'button';
+        down.title = 'تحريك لتحت';
+        down.setAttribute('aria-label', 'تحريك لتحت');
+        down.disabled = i === s.items.length - 1;
+        down.addEventListener('click', function () { move(i, 1); });
+        moves.appendChild(down);
+        var del = el('button', 'btn danger', 'حذف');
+        del.type = 'button';
+        del.addEventListener('click', function () { s.items.splice(i, 1); touched(); draw(); });
+        moves.appendChild(del);
+        row.appendChild(moves);
+        box.appendChild(row);
+      });
+      var add = el('button', 'btn ghost', 'إضافة صف');
+      add.type = 'button';
+      add.addEventListener('click', function () {
+        var o = {};
+        keys.forEach(function (k) { o[k] = ''; });
+        s.items = s.items || [];
+        s.items.push(o);
+        touched();
+        draw();
+      });
+      box.appendChild(add);
+    }
+    draw();
+    return box;
+  }
+
+  /* the graduation project is edited on its own page: its name, its year and
+     the links that stand on it instead of the pictures */
+  function gradProject() {
+    return (state.projects || []).filter(function (x) { return x && x.slug === 'graduation'; })[0] || null;
+  }
+
+  function renderGraduation() {
+    var box = document.getElementById('graduation');
+    if (!box) return;
+    box.innerHTML = '';
+    var p = gradProject();
+    if (!p) {
+      box.appendChild(el('p', 'hint2', 'مفيش مشروع تخرج في القائمة. أضفه من صفحة المشاريع باسمه، وارجع هنا.'));
+      return;
+    }
+    var g = el('div', 'grid2');
+    g.appendChild(field('الاسم (عربي)', p, 'ar'));
+    g.appendChild(field('الاسم (إنجليزي)', p, 'en', { dir: 'ltr' }));
+    g.appendChild(field('النوع', p, 'kind'));
+    g.appendChild(field('السنة', p, 'year'));
+    g.appendChild(field('رابط المشروع على Behance — العنوان نفسه يبقى لينك', p, 'behance', { dir: 'ltr' }));
+    box.appendChild(g);
+
+    box.appendChild(el('h3', null, 'اللينكات'));
+    box.appendChild(el('p', 'hint2', 'كل لينك: نص الزرار، وسطر صغير تحته (اختياري)، والرابط. أول لينك يبقى أول زرار في الصفحة.'));
+    var list = el('div', 'gbox');
+    if (!Array.isArray(p.links)) p.links = [];
+    /* the project's own name already opens Behance, so no button is made
+       for it here; any button he adds below still stands */
+
+    p.links.forEach(function (l, li) {
+      var card = el('div', 'card');
+      var head = el('div', 'card-head');
+      head.appendChild(el('span', 'ttl', (li + 1) + ' — ' + (getV(l.title) || 'لينك بلا عنوان')));
+      var move = el('span', 'move');
+      [['↑', -1, 'فوق'], ['↓', 1, 'تحت']].forEach(function (m) {
+        var b = el('button', null, m[0]);
+        b.type = 'button';
+        b.title = 'حرّك ' + m[2];
+        b.addEventListener('click', function () {
+          var to = li + m[1];
+          if (to < 0 || to >= p.links.length) return;
+          var a = p.links.splice(li, 1)[0];
+          p.links.splice(to, 0, a);
+          dirty = true; updateChip('dirty'); saveDraftSoon(); renderGraduation();
+        });
+        move.appendChild(b);
+      });
+      head.appendChild(move);
+      var del = el('button', 'btn danger', 'حذف اللينك');
+      del.type = 'button';
+      del.addEventListener('click', function () {
+        p.links.splice(li, 1);
+        dirty = true; updateChip('dirty'); saveDraftSoon(); renderGraduation();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+      card.appendChild(field('نص الزرار', l, 'title'));
+      card.appendChild(field('السطر تحت الزرار (اختياري)', l, 'note'));
+      card.appendChild(field('الرابط', l, 'url', { dir: 'ltr', placeholder: 'https://…' }));
+      list.appendChild(card);
+    });
+    box.appendChild(list);
+    var add = el('button', 'btn ghost', 'إضافة لينك');
+    add.type = 'button';
+    add.addEventListener('click', function () {
+      p.links.push({ title: '', note: '', url: '' });
+      dirty = true; updateChip('dirty'); saveDraftSoon(); renderGraduation();
+    });
+    box.appendChild(add);
+  }
+
+  function renderProjects() {
+    var box = document.getElementById('projects');
+    box.innerHTML = '';
+    var gradBox = el('p', 'hint2', 'مشروع التخرج له صفحته الخاصة «مشروع التخرج» في الشريط فوق.');
+    box.appendChild(gradBox);
+    var shown = 0;
+    R().projects.forEach(function (p, pi) {
+      /* the graduation project is edited on its own page; the index still
+         counts it, so nothing here shifts */
+      if (p && p.slug === 'graduation') return;
+      var card = el('details', 'card');
+      /* one project open at a time: a long list stays readable on a phone */
+      card.open = false;
+      card.addEventListener('toggle', function () {
+        if (!card.open) return;
+        document.querySelectorAll('#projects > .card').forEach(function (other) {
+          if (other !== card) other.open = false;
+        });
+      });
+      var head = el('summary', 'card-head');
+      var thumb = el('img', 'card-thumb');
+      if (p.hero) { thumb.src = p.hero; thumb.alt = ''; }
+      else { thumb.style.visibility = 'hidden'; }
+      head.appendChild(thumb);
+      head.appendChild(el('span', 'ttl', (++shown) + ' — ' + (getV(p.ar) || 'مشروع بلا اسم')));
+
+      /* order is what he sees on the wall, so it moves from here */
+      var move = el('span', 'move');
+      [['↑', -1, 'فوق'], ['↓', 1, 'تحت']].forEach(function (m) {
+        var b = el('button', null, m[0]);
+        b.type = 'button';
+        b.title = 'حرّك ' + m[2];
+        b.setAttribute('aria-label', 'حرّك المشروع ' + m[2]);
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var to = pi + m[1];
+          if (to < 0 || to >= state.projects.length) return;
+          var a = state.projects.splice(pi, 1)[0];
+          state.projects.splice(to, 0, a);
+          if (state.en && state.en.projects && state.en.projects[pi]) {
+            var b2 = state.en.projects.splice(pi, 1)[0];
+            state.en.projects.splice(to, 0, b2);
+          }
+          dirty = true;
+          updateChip('dirty');
+          saveDraftSoon();
+          renderProjects();
+        });
+        move.appendChild(b);
+      });
+      head.appendChild(move);
+
+      var del = el('button', 'btn danger', 'حذف المشروع');
+      del.type = 'button';
+      del.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!confirm('حذف المشروع «' + getV(p.ar) + '»؟')) return;
+        state.projects.splice(pi, 1);
+        if (state.en && state.en.projects) state.en.projects.splice(pi, 1);
+        renderProjects();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+
+      var g = el('div', 'grid2');
+      g.appendChild(field('الاسم (عربي)', p, 'ar'));
+      g.appendChild(field('الاسم (إنجليزي)', p, 'en', { dir: 'ltr' }));
+      g.appendChild(field('النوع', p, 'kind'));
+      g.appendChild(field('السنة', p, 'year'));
+      card.appendChild(g);
+
+      card.appendChild(imageRow('الصورة الرئيسية', 'project:' + p.slug + ':hero', p.hero, false));
+      card.appendChild(imageRow('البلان — يظهر تحت الصورة الرئيسية على طول', 'project:' + p.slug + ':plan', p.plan, false));
+      /* the pictures and the link live on the Arabic project, whichever
+         language he is editing in: they are the same on both sides */
+      var canon = (state.projects.filter(function (x) { return x.slug === p.slug; })[0]) || p;
+      card.appendChild(imageRow('صورة الفكرة — تظهر تحت الوصف', 'project:' + p.slug + ':idea', canon.idea || null, false));
+      card.appendChild(field('رابط المشروع على Behance (اختياري) — العنوان نفسه يبقى لينك', canon, 'behance', { dir: 'ltr' }));
+
+      /* extra images: any number, ordered, each opens its own page */
+      var gh = el('div', 'f');
+      gh.appendChild(el('label', null, 'صور إضافية (كل صورة بتفتح لوحدها)'));
+      card.appendChild(gh);
+      var gBox = el('div', 'gbox');
+      var gPending = {};                     /* index -> {b64, ext}, per project */
+      function galPend() { galleryPending[p.slug] = galleryPending[p.slug] || []; return galleryPending[p.slug]; }
+      function drawGallery() {
+        gBox.innerHTML = '';
+        var pend = galPend();
+        (p.images || []).forEach(function (src, i) {
+          var wrap = el('div', 'gcell');
+          var prev = el('div', 'prev');
+          var img = el('img');
+          img.alt = '';
+          if (pend[i]) img.src = 'data:image/' + (pend[i].ext === 'png' ? 'png' : 'jpeg') + ';base64,' + pend[i].b64;
+          else if (src) img.src = src;
+          else img.style.display = 'none';
+          prev.appendChild(img);
+          wrap.appendChild(prev);
+
+          var lab = el('div', 'f');
+          lab.appendChild(el('label', null, 'صورة ' + (i + 1)));
+          var file = el('input');
+          file.type = 'file';
+          file.accept = 'image/*';
+          file.addEventListener('change', function () {
+            var f = file.files && file.files[0];
+            if (!f) return;
+            downscale(f).then(function (out) {
+              galPend()[i] = out;
+              p.images[i] = null;
+              img.src = 'data:image/' + (out.ext === 'png' ? 'png' : 'jpeg') + ';base64,' + out.b64;
+              img.style.display = '';
+              status('صورة جاهزة للنشر — اضغط «نشر».');
+            }).catch(function () { status('تعذّر قراءة الصورة.', 'err'); });
+          });
+          lab.appendChild(file);
+          wrap.appendChild(lab);
+
+          var bar = el('div', 'gbar');
+          function mover(dir) {
+            var b = el('button', 'btn ghost', dir < 0 ? '↑' : '↓');
+            b.type = 'button';
+            b.addEventListener('click', function () {
+              var to = i + dir;
+              if (to < 0 || to >= p.images.length) return;
+              var arr = p.images, pe = galPend();
+              var t = arr[i]; arr[i] = arr[to]; arr[to] = t;
+              var q = pe[i]; pe[i] = pe[to]; pe[to] = q;
+              drawGallery();
+            });
+            return b;
+          }
+          var del = el('button', 'btn danger', 'حذف');
+          del.type = 'button';
+          del.addEventListener('click', function () {
+            p.images.splice(i, 1);
+            galPend().splice(i, 1);
+            drawGallery();
+          });
+          bar.appendChild(mover(-1));
+          bar.appendChild(mover(1));
+          bar.appendChild(del);
+          wrap.appendChild(bar);
+          gBox.appendChild(wrap);
+        });
+
+        var upload = el('label', 'btn ghost gallery-upload', 'إضافة صور');
+        var multi = el('input');
+        multi.type = 'file';
+        multi.accept = 'image/*';
+        multi.multiple = true;
+        multi.setAttribute('aria-label', 'إضافة صور');
+        multi.addEventListener('change', async function () {
+          var files = Array.prototype.slice.call(multi.files || []);
+          if (!files.length) return;
+          var result = await Promise.allSettled(files.map(downscale));
+          var added = 0;
+          result.forEach(function (r) {
+            if (r.status !== 'fulfilled') return;
+            p.images = p.images || [];
+            p.images.push(null);
+            galPend()[p.images.length - 1] = r.value;
+            added++;
+          });
+          drawGallery();
+          status(added === files.length ? 'الصور جاهزة للنشر.' : 'بعض الصور ما اترفعتش. جرّب ملف JPG أو PNG.',
+            added === files.length ? 'ok' : 'warn');
+        });
+        upload.appendChild(multi);
+        gBox.appendChild(upload);
+      }
+      p.images = p.images || [];
+      drawGallery();
+      card.appendChild(gBox);
+      card.appendChild(videoRow('فيديو المشروع (اختياري)', 'project:' + p.slug + ':video', p.video || null));
+      card.appendChild(field('سطر الوصف القصير', p, 'summary'));
+      card.appendChild(paragraphs('الوصف', p, 'body'));
+
+      // facts
+      var fh = el('div', 'f');
+      fh.appendChild(el('label', null, 'البيانات (تُعرض في بلوك اختياري، اتركه فارغًا لإخفائه)'));
+      card.appendChild(fh);
+      var factsBox = el('div', 'rows');
+      function drawFacts() {
+        factsBox.innerHTML = '';
+        (p.facts || []).forEach(function (f, i) {
+          var row = el('div', 'row-edit two');
+          ['k', 'v'].forEach(function (k, ki) {
+            var w = el('div', 'f');
+            w.appendChild(el('label', null, ki ? 'القيمة' : 'البند'));
+            var inp = el('input');
+            inp.type = 'text';
+            inp.value = getV(f[k]);
+            inp.addEventListener('input', function () { setV(f, k, inp.value, isPh(f[k])); });
+            w.appendChild(inp);
+            row.appendChild(w);
+          });
+          var d = el('button', 'btn danger', 'حذف');
+          d.type = 'button';
+          d.addEventListener('click', function () { p.facts.splice(i, 1); drawFacts(); });
+          row.appendChild(d);
+          factsBox.appendChild(row);
+        });
+        var add = el('button', 'btn ghost', 'إضافة بند');
+        add.type = 'button';
+        add.addEventListener('click', function () { p.facts = p.facts || []; p.facts.push({ k: '', v: '' }); drawFacts(); });
+        factsBox.appendChild(add);
+      }
+      drawFacts();
+      card.appendChild(factsBox);
+
+      // drawings
+      var dh = el('div', 'f');
+      dh.appendChild(el('label', null, 'الرسومات والصور (بالترتيب)'));
+      card.appendChild(dh);
+      var dBox = el('div', 'rows');
+      function drawDrawings() {
+        dBox.innerHTML = '';
+        (p.drawings || []).forEach(function (d, i) {
+          var wrap = el('div', 'card');
+          wrap.style.marginBlockEnd = '0.6rem';
+          var row = el('div', 'row-edit two');
+          ['kind', 'caption'].forEach(function (k, ki) {
+            var w = el('div', 'f');
+            w.appendChild(el('label', null, ki ? 'التعليق' : 'النوع (مسقط، واجهة، لوحة…)'));
+            var inp = el('input');
+            inp.type = 'text';
+            inp.value = getV(d[k]);
+            inp.addEventListener('input', function () { setV(d, k, inp.value, isPh(d[k])); });
+            w.appendChild(inp);
+            row.appendChild(w);
+          });
+          var del = el('button', 'btn danger', 'حذف');
+          del.type = 'button';
+          del.addEventListener('click', function () { p.drawings.splice(i, 1); drawDrawings(); });
+          row.appendChild(del);
+          wrap.appendChild(row);
+          wrap.appendChild(imageRow('الصورة', 'project:' + p.slug + ':d' + i, d.image, false));
+          dBox.appendChild(wrap);
+        });
+        var add = el('button', 'btn ghost', 'إضافة رسمة');
+        add.type = 'button';
+        add.addEventListener('click', function () {
+          p.drawings = p.drawings || [];
+          p.drawings.push({ kind: '', caption: '', image: null });
+          drawDrawings();
+        });
+        dBox.appendChild(add);
+      }
+      drawDrawings();
+      card.appendChild(dBox);
+
+      /* the boards: full width, one under the other, in this order */
+      var bh = el('div', 'f');
+      bh.appendChild(el('label', null, 'اللوحات — بعرض الصفحة، واحدة تحت التانية'));
+      card.appendChild(bh);
+      var bBox = el('div', 'rows');
+      function drawBoards() {
+        bBox.innerHTML = '';
+        canon.boards = canon.boards || [];
+        canon.boards.forEach(function (b, i) {
+          var wrap = el('div', 'card');
+          wrap.style.marginBlockEnd = '0.6rem';
+          var w = el('div', 'f');
+          w.appendChild(el('label', null, 'التعليق تحت اللوحة'));
+          var inp = el('input');
+          inp.type = 'text';
+          inp.value = getV(b.caption);
+          inp.addEventListener('input', function () { setV(b, 'caption', inp.value, isPh(b.caption)); });
+          w.appendChild(inp);
+          wrap.appendChild(w);
+          wrap.appendChild(imageRow('اللوحة ' + (i + 1), 'project:' + p.slug + ':b' + i, b.src, false));
+          var bar = el('div', 'gbar');
+          function bmove(dir) {
+            var btn = el('button', 'btn ghost', dir < 0 ? '↑' : '↓');
+            btn.type = 'button';
+            btn.addEventListener('click', function () {
+              var to = i + dir;
+              if (to < 0 || to >= canon.boards.length) return;
+              var arr = canon.boards;
+              var t = arr[i]; arr[i] = arr[to]; arr[to] = t;
+              var pend = pendingImages;
+              var k1 = 'project:' + p.slug + ':b' + i, k2 = 'project:' + p.slug + ':b' + to;
+              var q = pend[k1]; pend[k1] = pend[k2]; pend[k2] = q;
+              drawBoards();
+            });
+            return btn;
+          }
+          var bdel = el('button', 'btn danger', 'حذف');
+          bdel.type = 'button';
+          bdel.addEventListener('click', function () {
+            canon.boards.splice(i, 1);
+            for (var j = i; j < 40; j++) pendingImages['project:' + p.slug + ':b' + j] = pendingImages['project:' + p.slug + ':b' + (j + 1)];
+            drawBoards();
+          });
+          bar.appendChild(bmove(-1));
+          bar.appendChild(bmove(1));
+          bar.appendChild(bdel);
+          wrap.appendChild(bar);
+          bBox.appendChild(wrap);
+        });
+        var addB = el('button', 'btn ghost', 'إضافة لوحة');
+        addB.type = 'button';
+        addB.addEventListener('click', function () {
+          canon.boards.push({ src: null, caption: '' });
+          drawBoards();
+        });
+        bBox.appendChild(addB);
+      }
+      drawBoards();
+      card.appendChild(bBox);
+
+      box.appendChild(card);
+    });
+  }
+
+  function renderCerts() {
+    var box = document.getElementById('certs');
+    box.innerHTML = '';
+    R().certs.forEach(function (c, i) {
+      var card = el('details', 'card');
+      card.open = true;
+      var head = el('summary', 'card-head');
+      head.appendChild(el('span', 'ttl', (i + 1) + ' — ' + (getV(c.title) || 'شهادة')));
+      var del = el('button', 'btn danger', 'حذف');
+      del.type = 'button';
+      del.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        state.certs.splice(i, 1);
+        if (state.en && state.en.certs) state.en.certs.splice(i, 1);
+        renderCerts();
+      });
+      head.appendChild(del);
+      card.appendChild(head);
+
+      var g = el('div', 'grid2');
+      g.appendChild(field('العنوان', c, 'title'));
+      g.appendChild(field('الجهة', c, 'issuer'));
+      g.appendChild(field('السنة', c, 'year'));
+      card.appendChild(g);
+      card.appendChild(imageRow('صورة الشهادة', 'cert:' + i, c.image, true));
+      box.appendChild(card);
+    });
+  }
+
+  function setEditLang(lang) {
+    if (lang === 'en' && !(state && state.en)) return;
+    EDIT_LANG = lang;
+    document.querySelectorAll('[data-edit-lang]').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-edit-lang') === lang);
+    });
+    var note = document.getElementById('langnote');
+    if (note) {
+      note.textContent = lang === 'en'
+        ? 'You are editing the English version. Arabic is kept beside it and both are published together.'
+        : 'تعدّل النسخة العربية. النسخة الإنجليزية محفوظة معها وتُنشر معها.';
+    }
+    /* the page keeps its own direction: switching the language changes the
+       words, never where anything sits on the page */
+    renderAll();
+    document.querySelectorAll('#editor input, #editor textarea').forEach(function (i) {
+      if (!i.hasAttribute('dir')) i.setAttribute('dir', 'auto');
+    });
+  }
+
+  function renderAll() {
+    renderSite();
+    renderCover();
+    renderContact();
+    renderAccounts();
+    renderSections();
+    renderCvPdf();
+    renderProjects();
+    renderGraduation();
+    renderCerts();
+  }
+
+  /* ---- the CV as a file -------------------------------------------------- */
+
+  var pendingCvPdf = { ar: null, en: null };  // chosen but not uploaded yet
+
+  function fmtSize(n) {
+    if (!n) return '';
+    return n >= 1048576 ? (n / 1048576).toFixed(1) + ' ميجا' : Math.round(n / 1024) + ' كيلو';
+  }
+
+  function renderCvPdf() {
+    var box = document.getElementById('cv-pdf');
+    if (!box) return;
+    box.innerHTML = '';
+    /* arriving from the CV button with no file in place: say it here, plainly */
+    var want = null;
+    try { want = new URLSearchParams(location.search).get('cvpdf'); } catch (e) {}
+    if (want === 'ar' || want === 'en') {
+      var note = el('p', 'cvpdf-note', want === 'en'
+        ? 'ملف السيرة الإنجليزية مش مرفوع لسه. اختار الملف من الخانة اللي تحت، وبعدين اضغط «نشر».'
+        : 'ملف السيرة العربية مش مرفوع لسه. اختار الملف من الخانة اللي تحت، وبعدين اضغط «نشر».');
+      box.appendChild(note);
+      if (!window.__cvpdfShown) {
+        window.__cvpdfShown = true;
+        setTimeout(function () {
+          var sec = box.closest('.group') || box;
+          sec.scrollIntoView({ block: 'start', behavior: 'auto' });
+          window.scrollBy(0, -12);
+        }, 80);
+      }
+    }
+    [['ar', 'ملف السيرة — عربي (PDF)'], ['en', 'ملف السيرة — إنجليزي (PDF)']].forEach(function (pair) {
+      var lang = pair[0];
+      var card = el('div', 'f');
+      card.appendChild(el('label', null, pair[1]));
+
+      var row = el('div', 'imgrow');
+      var inp = el('input');
+      inp.type = 'file';
+      inp.accept = 'application/pdf,.pdf';
+      var info = el('p', 'hint2');
+      info.style.marginBlockStart = '0.3rem';
+
+      function current() { return (state.cv_pdf && state.cv_pdf[lang]) || null; }
+      function paint() {
+        var pend = pendingCvPdf[lang];
+        var cur = current();
+        if (pend) info.textContent = pend.name + ' — ' + fmtSize(pend.size) + ' · هيترفع مع النشر';
+        else if (cur && cur.url) info.textContent = cur.name + ' — ' + fmtSize(cur.size) + ' · مرفوع';
+        else info.textContent = 'مفيش ملف مرفوع للغة دي، فزر التحميل مش ظاهر.';
+      }
+
+      inp.addEventListener('change', function () {
+        var f = inp.files && inp.files[0];
+        if (!f) return;
+        var isPdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
+        if (!isPdf) { status('الملف لازم يكون PDF.', 'err'); inp.value = ''; return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          pendingCvPdf[lang] = { b64: String(reader.result).split(',')[1], name: f.name, size: f.size };
+          dirty = true;
+          updateChip('dirty');
+          saveDraftSoon();
+          paint();
+          /* up to storage now, not carried in the tab until publish: a reload,
+             a dropped connection or a closed tab used to take the file with it,
+             and then the download button walked him into this page again */
+          if (!(currentUser && window.SB && window.SB.session())) {
+            status('الملف جاهز: ' + f.name + ' — سجّل الدخول عشان يترفع ويتحفظ.', 'err');
+            return;
+          }
+          status('برفع ' + f.name + '…', 'busy');
+          var stamp = Date.now().toString(36).slice(-5);
+          window.SB.upload('site-media', 'cv/cv-' + lang + '-' + stamp + '.pdf',
+                           b64ToBlob(pendingCvPdf[lang].b64, 'application/pdf'), 'application/pdf')
+            .then(function (url) {
+              state.cv_pdf = state.cv_pdf || {};
+              state.cv_pdf[lang] = { url: url, name: f.name, size: f.size };
+              pendingCvPdf[lang] = null;
+              dirty = true;
+              updateChip('dirty');
+              saveDraftSoon();
+              paint();
+              status('الملف اترفع واتحفظ: ' + f.name + ' — اضغط «نشر» عشان زر التحميل يظهر على الموقع.', 'ok');
+            })
+            .catch(function (e) {
+              status('مقدرتش أرفع الملف: ' + ((e && e.message) || 'جرّب تاني') + ' — الملف لسه هنا، اضغط «نشر».', 'err');
+            });
+        };
+        reader.readAsDataURL(f);
+      });
+      row.appendChild(inp);
+
+      var clear = el('button', 'btn danger', 'حذف الملف');
+      clear.type = 'button';
+      clear.addEventListener('click', function () {
+        pendingCvPdf[lang] = null;
+        inp.value = '';
+        if (state.cv_pdf && state.cv_pdf[lang]) {
+          state.cv_pdf[lang] = null;
+          dirty = true;
+          updateChip('dirty');
+          saveDraftSoon();
+        }
+        paint();
+        status('اتشال. اضغط «نشر» عشان الزر يختفي من الموقع.', 'ok');
+      });
+      row.appendChild(clear);
+
+      card.appendChild(row);
+      card.appendChild(info);
+      box.appendChild(card);
+      paint();
+    });
+  }
+
+  /* ---- paths ------------------------------------------------------------ */
+
+  function setPath(key, path) {
+    var parts = key.split(':');
+    if (parts[0] === 'project') {
+      var p = R().projects.filter(function (x) { return x.slug === parts[1]; })[0];
+      if (!p) return;
+      if (parts[2] === 'hero') p.hero = path;
+      else if (parts[2] === 'plan') p.plan = path;
+      else if (parts[2] === 'idea') p.idea = path;
+      else if (parts[2] === 'video') p.video = path;
+      else if (parts[2][0] === 'b') {
+        var bi = parseInt(parts[2].slice(1), 10);
+        if (p.boards && p.boards[bi]) p.boards[bi].src = path;
+      }
+      else if (parts[2][0] === 'd') {
+        var idx = parseInt(parts[2].slice(1), 10);
+        if (p.drawings && p.drawings[idx]) p.drawings[idx].image = path;
+      }
+    } else if (parts[0] === 'site') {
+      if (parts[1] === 'bg') R().site.bg = path;
+    } else if (parts[0] === 'cert') {
+      var i = parseInt(parts[1], 10);
+      if (R().certs[i]) R().certs[i].image = path;
+    }
+  }
+
+  function pathFor(key) {
+    var stamp = Date.now().toString(36).slice(-5);
+    var parts = key.split(':');
+    var p = pendingImages[key];
+    var ext = (p && p.ext) ? p.ext : 'jpg';
+    if (parts[0] === 'project') {
+      if (parts[2] === 'video') return 'assets/video/' + parts[1] + '-' + stamp + '.' + ext;
+      return 'assets/img/projects/' + parts[1] + '-' + parts[2] + '-' + stamp + '.' + ext;
+    }
+    return 'assets/cert/cert-' + parts[1] + '-' + stamp + '.' + ext;
+  }
+
+  /* ---- github ----------------------------------------------------------- */
+
+  /* Some browsers (in-app webviews, private modes) throw on localStorage.
+     The editor must still open and publish, so fall back to memory and say so. */
+  var memStore = {};
+  var storeOk = true;
+  function storeGet(k) {
+    try { return localStorage.getItem(k) || ''; }
+    catch (e) { storeOk = false; return memStore[k] || ''; }
+  }
+  function storeSet(k, v) {
+    try { localStorage.setItem(k, v); }
+    catch (e) { storeOk = false; memStore[k] = v; }
+  }
+  function storeDel(k) {
+    try { localStorage.removeItem(k); } catch (e) { storeOk = false; }
+    delete memStore[k];
+  }
+  function token() { return storeGet(TOKEN_KEY); }
+
+  /* Ask GitHub whether this token can actually write to the repo. A token
+     that cannot push keeps the editor closed, so the page never half-works. */
+  async function checkToken(t) {
+    if (!t) return { ok: false, reason: 'empty' };
+    try {
+      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '?ts=' + Date.now(), {
+        headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
+      });
+      if (r.status === 401) return { ok: false, reason: 'bad' };
+      if (!r.ok) return { ok: false, reason: 'repo' };
+      var j = await r.json();
+      var push = j.permissions && j.permissions.push;
+      return push ? { ok: true } : { ok: false, reason: 'readonly' };
+    } catch (e) { return { ok: false, reason: 'network' }; }
+  }
+
+  function lockMessage(res) {
+    if (res.reason === 'empty') return 'اكتب التوكن أولًا.';
+    if (res.reason === 'bad') return 'التوكن غير صالح أو منتهي.';
+    if (res.reason === 'readonly') return 'التوكن يقرأ فقط: يحتاج صلاحية Contents: Read and write على هذا المستودع.';
+    if (res.reason === 'repo') return 'التوكن لا يصل إلى المستودع ' + OWNER + '/' + REPO + '.';
+    return 'تعذّر الوصول إلى GitHub. تحقق من الاتصال.';
+  }
+
+  /* the database is what the site shows, so it is what the editor edits:
+     content.json is only the fallback. Runs on every way into the editor. */
+  /* a block that exists only in content.json (added before the database had
+     it) still opens here, so it can be edited and published instead of being
+     invisible in the editor and showing on the site anyway */
+  function carryFileSections(db, file) {
+    if (!db || !file) return;
+    function carry(target, source) {
+      if (!target || !source) return;
+      var have = {};
+      target.forEach(function (s) { if (s && s.id) have[s.id] = 1; });
+      source.forEach(function (s, i) {
+        if (!s || !s.id || have[s.id]) return;
+        /* it takes the place it has in the file, so the editor shows the same
+           order the CV does */
+        target.splice(Math.min(i, target.length), 0, JSON.parse(JSON.stringify(s)));
+        have[s.id] = 1;
+      });
+    }
+    if (Array.isArray(db.sections) && Array.isArray(file.sections)) carry(db.sections, file.sections);
+    if (file.en && file.en.sections) {
+      db.en = db.en || {};
+      if (!Array.isArray(db.en.sections)) db.en.sections = [];
+      carry(db.en.sections, file.en.sections);
+    }
+  }
+
+  /* the same for a project: one that only lives in content.json still opens
+     here, so he can edit and publish it instead of finding it missing */
+  function carryFileProjects(db, file) {
+    if (!db || !file || !Array.isArray(file.projects)) return;
+    db.projects = db.projects || [];
+    db.en = db.en || {};
+    if (!Array.isArray(db.en.projects)) db.en.projects = [];
+    var have = {}, haveEn = {};
+    db.projects.forEach(function (p) { if (p && p.slug) have[p.slug] = 1; });
+    db.en.projects.forEach(function (p) { if (p && p.slug) haveEn[p.slug] = 1; });
+    file.projects.forEach(function (p, i) {
+      if (!p || !p.slug || have[p.slug]) return;
+      var copy = JSON.parse(JSON.stringify(p));
+      db.projects.splice(Math.min(i, db.projects.length), 0, copy);
+      have[p.slug] = 1;
+      if (haveEn[p.slug]) return;
+      /* the English twin keeps its own words and shares the pictures */
+      var enSrc = ((file.en && file.en.projects) || []).filter(function (q) { return q && q.slug === p.slug; })[0];
+      var twin = enSrc ? JSON.parse(JSON.stringify(enSrc)) : {};
+      ['hero', 'plan', 'idea', 'boards', 'images', 'drawings', 'video', 'behance'].forEach(function (k) {
+        var v = twin[k];
+        if (v == null || (Array.isArray(v) && !v.length)) twin[k] = copy[k];
+      });
+      db.en.projects.splice(Math.min(i, db.en.projects.length), 0, twin);
+      haveEn[p.slug] = 1;
+    });
+  }
+
+  var hydrated = false;
+  async function openEditor() {
+    if (currentUser && !hydrated) {
+      var gateStatus = document.getElementById('lock-status');
+      gateStatus.textContent = 'بحمّل آخر نسخة من الموقع…';
+      var db = await window.SB.content();
+      if (!db || !db.site || dirty) {
+        gateStatus.textContent = 'مقدرتش أحمّل آخر نسخة من الموقع. مفيش حاجة اتنشرت. حدّث الصفحة وحاول تاني.';
+        return false;
+      }
+      DB_BASE = JSON.parse(JSON.stringify(db));
+      carryFileSections(db, BASE_STATE);
+      carryFileProjects(db, BASE_STATE);
+      hydrated = true;
+      state = db;
+      BASE_STATE = JSON.parse(JSON.stringify(db));
+      renderAll();
+      updateChip('live');
+      /* the mark is judged against what is published right now, not the copy
+         this page booted from */
+      draftOnLoad();
+      /* a publish that was already running when the page opened keeps its
+         countdown instead of being wiped by the "live" state above */
+      runPublishWait();
+    }
+    document.getElementById('lock').hidden = true;
+    document.getElementById('editor').hidden = false;
+    return true;
+  }
+
+  function closeEditor() {
+    document.getElementById('lock').hidden = false;
+    document.getElementById('editor').hidden = true;
+  }
+
+  function b64utf8(text) {
+    var bytes = new TextEncoder().encode(text);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  async function putFile(path, contentB64, message) {
+    var url = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + path;
+    var headers = {
+      Authorization: 'Bearer ' + token(),
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    var lastErr = null;
+    for (var attempt = 0; attempt < 2; attempt++) {
+      var sha = null;
+      var g = await fetch(url + '?ref=' + BRANCH + '&ts=' + Date.now(), { headers: headers, cache: 'no-store' });
+      if (g.ok) {
+        var j = await g.json();
+        sha = j.sha;
+      } else if (g.status !== 404) {
+        throw new Error('GitHub ' + g.status);
+      }
+      var body = { message: message, content: contentB64, branch: BRANCH };
+      if (sha) body.sha = sha;
+      var r = await fetch(url, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+      if (r.ok) return r.json();
+      var t = await r.text();
+      lastErr = new Error('GitHub ' + r.status + ' — ' + t.slice(0, 160));
+      /* 409 means the file moved between our read and our write: read again */
+      if (r.status !== 409) throw lastErr;
+    }
+    throw lastErr;
+  }
+
+  /* Publish only what he changed. Anything that changed on GitHub since the
+     page loaded (another tab, another device) is kept, not overwritten. */
+  function sameJSON(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+  function merge3(base, mine, theirs) {
+    if (sameJSON(mine, base)) return theirs;
+    if (sameJSON(theirs, base)) return mine;
+    if (Array.isArray(mine) && Array.isArray(theirs)) {
+      /* a project or row added or removed here is a structural change: keep ours */
+      if (!Array.isArray(base) || mine.length !== base.length) return mine;
+      return mine.map(function (m, i) { return merge3(base[i], m, theirs[i]); });
+    }
+    if (mine && theirs && typeof mine === 'object' && typeof theirs === 'object'
+        && !Array.isArray(mine) && !Array.isArray(theirs)) {
+      var b = (base && typeof base === 'object') ? base : {};
+      var keys = {};
+      [mine, theirs, b].forEach(function (o) { Object.keys(o || {}).forEach(function (k) { keys[k] = 1; }); });
+      var out = {};
+      Object.keys(keys).forEach(function (k) {
+        var hasM = Object.prototype.hasOwnProperty.call(mine, k);
+        var hasT = Object.prototype.hasOwnProperty.call(theirs, k);
+        var hasB = Object.prototype.hasOwnProperty.call(b, k);
+        if (!hasM) { if (!hasB && hasT) out[k] = theirs[k]; return; }
+        if (!hasT) { out[k] = mine[k]; return; }
+        out[k] = merge3(b[k], mine[k], theirs[k]);
+      });
+      return out;
+    }
+    return mine; /* he edited it here: his value wins */
+  }
+
+  /* the content.json GitHub holds right now, or null */
+  async function remoteContent() {
+    try {
+      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/content.json?ref=' + BRANCH + '&ts=' + Date.now(), {
+        headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
+      });
+      if (!r.ok) return null;
+      var j = await r.json();
+      var bin = atob((j.content || '').replace(/\s/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return null; }
+  }
+
+  /* the sha GitHub holds right now, or null when it cannot be read */
+  async function remoteSha() {
+    try {
+      var r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/content.json?ref=' + BRANCH + '&ts=' + Date.now(), {
+        headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
+      });
+      if (!r.ok) return null;
+      var j = await r.json();
+      return j.sha || null;
+    } catch (e) { return null; }
+  }
+
+  /* GitHub Pages rebuilds after a push; this waits until the file the site
+     serves is the file we just published, and says how long it took. */
+  async function waitForSite(published) {
+    var want = norm(published);
+    var step = 8000;
+    for (var i = 1; i <= 22; i++) {
+      await sleep(step);
+      try {
+        var r = await fetch(SITE + 'content.json?ts=' + Date.now(), { cache: 'no-store' });
+        if (r.ok && norm(await r.text()) === want) return Math.round(i * step / 1000);
+      } catch (e) { /* keep waiting */ }
+      status('اتنشر ✓ — بستنى الموقع يظهر التغيير… ' + Math.round(i * step / 1000) + 'ث', 'ok');
+    }
+    return 0;
+  }
+
+  function emptyProjects() {
+    return state.projects.filter(function (p) {
+      return !getV(p.ar) && !getV(p.en) && !p.hero && !(p.drawings && p.drawings.length);
+    });
+  }
+
+  function b64ToBlob(b64, type) {
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: type || 'application/octet-stream' });
+  }
+
+  function sortedJson(value) {
+    if (Array.isArray(value)) return value.map(sortedJson);
+    if (!value || typeof value !== 'object') return value;
+    var out = Object.create(null);
+    Object.keys(value).sort().forEach(function (key) { out[key] = sortedJson(value[key]); });
+    return out;
+  }
+
+  function sameDbSnapshot(a, b) {
+    return !!(a && b) && sameJSON(sortedJson(a), sortedJson(b));
+  }
+
+  async function requireCurrentDb() {
+    var latest = hydrated && await window.SB.content();
+    /* compare with the database as it was, not with the carried copy: a
+       project that only lives in the file is ours to add, not a conflict */
+    if (!sameDbSnapshot(latest, DB_BASE || BASE_STATE)) {
+      var issue = new Error(latest
+        ? 'في نسخة أحدث منشورة. تعديلاتك لسه هنا؛ ما عملناش نشر عشان ما نمسحش اللي اتغيّر.'
+        : 'مقدرتش أتأكد من آخر نسخة. تعديلاتك لسه هنا، جرّب تاني لما الاتصال يرجع.');
+      issue.noWrite = true;
+      throw issue;
+    }
+  }
+
+  /* a board with no picture yet is not published: no broken frame on the page */
+  function liveBoards(p) {
+    return (p.boards || []).filter(function (b) { return b && b.src; });
+  }
+
+  function extrasSummary(projects) {
+    return (projects || []).map(function (p) {
+      return { slug: p.slug, idea: p.idea || null, boards: liveBoards(p), behance: p.behance || null, links: p.links || [] };
+    });
+  }
+
+  function siteWithoutProjects(data) {
+    var copy = Object.assign({}, data);
+    delete copy.projects;
+    copy.project_extras = extrasSummary(data.projects);
+    if (copy.en) {
+      copy.en = Object.assign({}, copy.en);
+      copy.en.projects = (copy.en.projects || []).map(function (p) {
+        return { slug: p.slug, kind: p.kind, summary: p.summary, body: p.body, facts: p.facts };
+      });
+    }
+    return copy;
+  }
+
+  function mediaSnapshot(projects) {
+    return projects.map(function (p) {
+      return [p.slug, p.hero || null, p.plan || null, p.idea || null,
+        (p.images || []).filter(Boolean), p.video || null,
+        (p.drawings || []).map(function (d) { return (d && d.image) || null; }),
+        liveBoards(p).map(function (b) { return b.src; })];
+    });
+  }
+
+  /* publish through the database account: files to storage, rows to Postgres */
+  async function publishToDb() {
+    await requireCurrentDb();
+
+    /* the CV files he picked go up before the content is saved */
+    var cvLangs = Object.keys(pendingCvPdf).filter(function (l) { return pendingCvPdf[l]; });
+    for (var ci = 0; ci < cvLangs.length; ci++) {
+      var cvLang = cvLangs[ci];
+      var cvItem = pendingCvPdf[cvLang];
+      status('برفع سيرة ' + (cvLang === 'ar' ? 'عربية' : 'إنجليزية') + '…', 'busy');
+      var cvStamp = Date.now().toString(36).slice(-5);
+      var cvPath = 'cv/cv-' + cvLang + '-' + cvStamp + '.pdf';
+      var cvUrl = await window.SB.upload('site-media', cvPath, b64ToBlob(cvItem.b64, 'application/pdf'), 'application/pdf');
+      state.cv_pdf = state.cv_pdf || {};
+      state.cv_pdf[cvLang] = { url: cvUrl, name: cvItem.name, size: cvItem.size };
+      pendingCvPdf[cvLang] = null;
+    }
+
+    var keys = Object.keys(pendingImages);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      var item = pendingImages[key];
+      var parts = key.split(':');
+      status('برفع ملف ' + (i + 1) + ' من ' + keys.length + '…', 'busy');
+      var stamp = Date.now().toString(36).slice(-5);
+      var path, bucket, type;
+      if (parts[0] === 'project' && parts[2] === 'video') {
+        bucket = 'site-video';
+        path = parts[1] + '/clip-' + stamp + '.' + (item.ext || 'mp4');
+        type = 'video/mp4';
+      } else if (parts[0] === 'site') {
+        bucket = 'site-media';
+        path = 'site/bg-' + stamp + '.' + (item.ext || 'jpg');
+        type = item.ext === 'png' ? 'image/png' : (item.ext === 'webp' ? 'image/webp' : 'image/jpeg');
+      } else if (parts[0] === 'project') {
+        bucket = 'site-media';
+        path = 'projects/' + parts[1] + '/' + parts[2] + '-' + stamp + '.' + (item.ext || 'jpg');
+        type = item.ext === 'png' ? 'image/png' : (item.ext === 'webp' ? 'image/webp' : 'image/jpeg');
+      } else {
+        bucket = 'site-media';
+        path = 'certificates/cert-' + parts[1] + '-' + stamp + '.' + (item.ext || 'jpg');
+        type = item.ext === 'png' ? 'image/png' : (item.ext === 'webp' ? 'image/webp' : 'image/jpeg');
+      }
+      var url = await window.SB.upload(bucket, path, b64ToBlob(item.b64, type), type);
+      setPath(key, url);
+      delete pendingImages[key];
+    }
+
+    /* the gallery: every new image goes to site-media under projects/<slug>/ */
+    var slugs = Object.keys(galleryPending);
+    for (var gi = 0; gi < slugs.length; gi++) {
+      var proj = state.projects.filter(function (x) { return x.slug === slugs[gi]; })[0];
+      var arr = galleryPending[slugs[gi]] || [];
+      if (!proj) continue;
+      for (var k = 0; k < arr.length; k++) {
+        if (!arr[k]) continue;
+        var it = arr[k];
+        var st2 = Date.now().toString(36).slice(-5);
+        var base2 = 'projects/' + slugs[gi] + '/img-' + (k + 1) + '-' + st2;
+        var t2 = it.ext === 'png' ? 'image/png' : (it.ext === 'webp' ? 'image/webp' : 'image/jpeg');
+        status('برفع صورة ' + (k + 1) + ' من ' + arr.length + '…', 'busy');
+        var path2 = it.v800 ? base2 + '-w1400.webp' : base2 + '.' + (it.ext || 'jpg');
+        var url2 = await window.SB.upload('site-media', path2, b64ToBlob(it.b64, t2), t2);
+        if (it.v800) {
+          await window.SB.upload('site-media', base2 + '-w800.webp', b64ToBlob(it.v800, 'image/webp'), 'image/webp');
+          await window.SB.upload('site-media', base2 + '-w400.webp', b64ToBlob(it.v400, 'image/webp'), 'image/webp');
+        }
+        proj.images = proj.images || [];
+        proj.images[k] = url2;
+        arr[k] = null;
+      }
+    }
+
+    await requireCurrentDb();
+    var expectedMedia = mediaSnapshot(state.projects);
+    var changedProjects = [];
+    var positions = [];
+    /* a project that is not in the database yet (it lived in the file), or one
+       added or removed here, changes every position: write them all, in the
+       order he sees, so the wall cannot reshuffle itself */
+    var known = {};
+    ((DB_BASE && DB_BASE.projects) || []).forEach(function (p) { known[p.slug] = 1; });
+    var structural = state.projects.length !== Object.keys(known).length ||
+      state.projects.some(function (p) { return !known[p.slug]; });
+    state.projects.forEach(function (project, index) {
+      var base = BASE_STATE.projects[index];
+      if (structural || !sameDbSnapshot(project, base)) {
+        changedProjects.push(project);
+        positions.push(index);
+      }
+    });
+    var siteChanged = !sameDbSnapshot(siteWithoutProjects(state), siteWithoutProjects(BASE_STATE));
+    if (changedProjects.length) {
+      status('بحفظ المشاريع اللي اتعدلت…', 'busy');
+      await window.SB.upsertProjects(changedProjects, positions);
+    }
+    /* the idea image, the boards and the Behance link have no column of their
+       own, so they travel with the site record: write it whenever a row moved */
+    if (siteChanged || changedProjects.length) {
+      status('بحفظ بيانات السيرة…', 'busy');
+      await window.SB.saveSite(state);
+    }
+    lastCommit = null;
+    renderAll();
+
+    status('اتحفظ ✓ — بتأكد إن الموقع بيقرا من القاعدة…', 'ok');
+    var back = await window.SB.content({ publicRead: true });
+    if (back && Array.isArray(back.projects) && sameJSON(mediaSnapshot(back.projects), expectedMedia)) {
+      state = back;
+      BASE_STATE = JSON.parse(JSON.stringify(back));
+      DB_BASE = JSON.parse(JSON.stringify(back));
+      clearTimeout(draftTimer);
+      clearDraft();
+      dirty = false;
+      renderAll();
+      finishPublishWait();
+      status('اتحفظ ✓ واتأكدت إن الصور والفيديو على النسخة المنشورة.', 'ok');
+    } else {
+      stopPublishWait();
+      updateChip('dirty');
+      status('الحفظ اترد عليه، لكن النسخة اللي قدام الزوار مختلفة أو ما رجعتش. تعديلاتك لسه هنا. ما تنشرش تاني قبل المراجعة.', 'warn');
+    }
+  }
+
+  async function publish() {
+    var badEmail = emailProblem();
+    if (badEmail) {
+      status('الإيميل مش مظبوط: ' + badEmail + ' — صلّحه قبل النشر.', 'err');
+      return;
+    }
+    var btn = document.getElementById('publish');
+    status('بدأت النشر…', 'busy');
+    updateChip('busy');
+    beginPublishWait((currentUser && window.SB && window.SB.session()) ? 'db' : 'gh');
+    if (btn) btn.disabled = true;
+
+    if (currentUser && window.SB && window.SB.session()) {
+      try {
+        await publishToDb();
+      } catch (e) {
+        stopPublishWait();
+        updateChip('dirty');
+        status(e.noWrite ? e.message : 'النشر ما اتأكدش. تعديلاتك لسه قدامك. راجع حالة الموقع قبل ما تجرّب تاني.', 'err');
+      }
+      if (btn) btn.disabled = false;
+      return;
+    }
+
+    if (!token()) {
+      status('مش مسجل دخول: اكتب إيميلك فوق واضغط «أرسل لي لينك الدخول»، أو استخدم توكن GitHub تحت. وبعدين انشر تاني.', 'err');
+      if (btn) btn.disabled = false;
+      return;
+    }
+
+    if (pendingCvPdf.ar || pendingCvPdf.en) {
+      status('ملف الـ PDF بيترفع مع النشر من الحساب: سجّل الدخول الأول، وبعدين انشر.', 'err');
+      if (btn) btn.disabled = false;
+      return;
+    }
+
+    var empty = emptyProjects();
+    if (empty.length) {
+      var go = confirm('في ' + empty.length + ' مشروع من غير اسم ومن غير صورة. هيتنشروا فاضيين على صفحة برتفوليو.\n\nتحب تنشر برضه؟ (اختيار «إلغاء» يوقف النشر عشان تملأهم أو تحذفهم)');
+      if (!go) { status('النشر متوقف: املأ المشاريع الفاضية أو احذفها، وبعدين انشر.', 'warn'); return; }
+    }
+
+    btn.disabled = true;
+    try {
+      status('بقرا آخر نسخة على GitHub…', 'busy');
+      var theirs = await remoteContent();
+      var mergedNote = '';
+      if (theirs && BASE_STATE) {
+        var merged = merge3(BASE_STATE, state, theirs);
+        if (!sameJSON(merged, state)) {
+          state = merged;
+          renderAll();
+          mergedNote = ' (ضمّنت معاها تعديلات كانت على GitHub)';
+        }
+      }
+
+      var keys = Object.keys(pendingImages);
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        status('برفع ملف ' + (i + 1) + ' من ' + keys.length + '…', 'busy');
+        var path = pathFor(key);
+        await putFile(path, pendingImages[key].b64, 'ملف: ' + path);
+        setPath(key, path);
+        delete pendingImages[key];
+      }
+
+      status('بكتب المحتوى على GitHub…', 'busy');
+      /* the moment of this publish travels with the file, so the site can tell
+         it from a database publish and show whichever came last */
+      state.updated_at = new Date().toISOString();
+      var res = await putFile('content.json', b64utf8(JSON.stringify(state, null, 2)), 'تحديث السيرة والأعمال');
+      var sha = (res && res.commit && res.commit.sha) ? res.commit.sha : '';
+      BASE_SHA = (res && res.content && res.content.sha) ? res.content.sha : BASE_SHA;
+      lastCommit = sha ? { sha: sha.slice(0, 7), url: 'https://github.com/' + OWNER + '/' + REPO + '/commit/' + sha } : null;
+      renderAll();
+      if (mergedNote) status('اتنشر ✓' + mergedNote + ' — بستنى الموقع يظهر التغيير…', 'ok');
+      else status('اتنشر ✓ — بستنى الموقع يظهر التغيير…', 'ok');
+
+      var secs = await waitForSite(JSON.stringify(state, null, 2));
+      BASE_STATE = JSON.parse(JSON.stringify(state));
+      clearDraft(); hideDraftMark(); dirty = false; finishPublishWait();
+      if (secs) status('اتنشر ✓' + mergedNote + ' وظهر على الموقع بعد ' + secs + ' ثانية. لو الصفحة مفتوحة عندك، اعمل تحديث لها.', 'ok');
+      else status('اتنشر ✓ على GitHub، لكن الموقع لسه بيوري النسخة القديمة بعد ٣ دقايق. التغيير مش ضايع: افتح النسخة وشوف حالة النشر، أو جرّب تحديث الصفحة بعد شوية.', 'warn');
+    } catch (e) {
+      status('فشل النشر: ' + e.message + ' — مفيش حاجة اتغيّرت على الموقع.', 'err');
+    }
+    btn.disabled = false;
+  }
+
+  function download() {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    var a = el('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'content.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  /* ---- a link that came back broken -------------------------------------- */
+  /* Supabase sends failures back in the fragment too. He should read one plain
+     line and get a fresh link, never a GitHub 404 or a silent page. */
+  function handleLinkFragment() {
+    var h = location.hash || '';
+    if (h.indexOf('error=') < 0) return;
+    var msg = '';
+    try {
+      var p = {};
+      h.slice(1).split('&').forEach(function (kv) {
+        var i = kv.indexOf('=');
+        p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+      });
+      msg = (p.error_code || '') + ' ' + (p.error_description || '');
+    } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.search);
+    var st = document.getElementById('sb-status');
+    var btn = document.getElementById('sb-send');
+    var expired = msg.indexOf('otp_expired') >= 0 || msg.indexOf('invalid') >= 0;
+    if (st) {
+      st.className = 'status err';
+      st.textContent = expired ? 'اللينك انتهت صلاحيتها — اطلب واحد جديد.' : 'اللينك مش مظبوط — اطلب واحد جديد.';
+    }
+    if (btn) {
+      btn.textContent = 'اطلب لينك جديد';
+      /* an expired link is not a send: let him ask again right away */
+      try { localStorage.removeItem('sb-link-sent'); } catch (e) {}
+      btn.disabled = false;
+    }
+  }
+
+  /* ---- boot ------------------------------------------------------------- */
+
+  fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      state = data;
+      BASE_STATE = JSON.parse(JSON.stringify(data));
+      renderAll();
+      draftOnLoad();
+      if (token()) remoteSha().then(function (sh) { BASE_SHA = sh; });
+      document.querySelectorAll('[data-edit-lang]').forEach(function (b) {
+        b.addEventListener('click', function () { setEditLang(b.getAttribute('data-edit-lang')); });
+      });
+      document.getElementById('tok').value = token();
+      /* a magic link comes back with the tokens in the URL */
+      var fromLink = window.SB ? window.SB.takeHashSession() : null;
+      if (fromLink) status('تم تسجيل الدخول ✓');
+      handleLinkFragment();
+      var rg = document.getElementById('repo-name-gate');
+      if (rg) rg.textContent = OWNER + '/' + REPO;
+      /* signed in with the database account: no token needed at all */
+      (window.SB ? window.SB.currentUser() : Promise.resolve(null)).then(function (user) {
+        if (user) {
+          currentUser = user;
+          openEditor();
+          status('مسجل الدخول كـ ' + user.email + ' — النشر يحفظ في قاعدة البيانات.');
+          var sb = document.getElementById('sb-status');
+          if (sb) sb.textContent = 'مسجل الدخول كـ ' + user.email;
+          return;
+        }
+        checkToken(token()).then(function (res) {
+          if (res.ok) openEditor();
+          else {
+            closeEditor();
+            document.getElementById('lock-status').textContent = token() ? lockMessage(res) : '';
+          }
+        });
+      });
+      status('جاهز.');
+    })
+    .catch(function () { status('تعذّر تحميل content.json.', 'err'); });
+
+  document.getElementById('unlock').addEventListener('click', function () {
+    var t = document.getElementById('tok-gate').value.trim();
+    var st = document.getElementById('lock-status');
+    st.textContent = 'جارٍ التحقق…';
+    checkToken(t).then(function (res) {
+      if (!res.ok) { st.textContent = lockMessage(res); return; }
+      storeSet(TOKEN_KEY, t);
+      document.getElementById('tok').value = t;
+      st.textContent = '';
+      openEditor();
+      if (!storeOk) status('المتصفح ده مش بيحفظ التوكن — هيفضل في الذاكرة لحد ما تقفل الصفحة.', 'warn');
+      remoteSha().then(function (sh) { BASE_SHA = sh; });
+      status('تم الفتح. التعديلات تُنشر بتوكنك.');
+    });
+  });
+
+  /* every failure gets one plain sentence; nothing raw ever reaches the page */
+  function plainError(res) {
+    var raw = String((res && res.message) || '');
+    var body = {};
+    if (raw.charAt(0) === '{') { try { body = JSON.parse(raw); } catch (e) { body = {}; } }
+    var code = (res && res.code) || body.code || 0;
+    var errCode = body.error_code || (res && res.error_code) || '';
+    var msg = String(body.msg || body.error_description || body.message || raw);
+    if (code === 429 || /rate_limit|rate limit|too many/i.test(errCode + ' ' + msg)) {
+      if (/email/i.test(errCode + ' ' + msg)) return 'الإيميلات محدودة مرتين في الساعة. جرب بعد شوية.';
+      return 'محاولات كتير، استنى دقيقة وجرب تاني.';
+    }
+    if (/invalid_grant|invalid login|Invalid login credentials/i.test(errCode + ' ' + msg)) return 'الإيميل أو كلمة السر غلط.';
+    if (/failed to fetch|networkerror|network error|load failed/i.test(msg)) return 'مش قادر أوصل، اتأكد من النت وجرب تاني.';
+    return 'حصلت مشكلة، جرب تاني.';
+  }
+
+  /* password: the main way in — no email, no wait */
+  var sbGo = document.getElementById('sb-go');
+  if (sbGo) sbGo.addEventListener('click', function () {
+    var email = (document.getElementById('sb-email').value || '').trim();
+    var pw = document.getElementById('sb-pass').value || '';
+    var st = document.getElementById('sb-status');
+    if (!email || email.indexOf('@') < 0) { st.className = 'status err'; st.textContent = 'اكتب إيميل صحيح.'; return; }
+    if (!pw) { st.className = 'status err'; st.textContent = 'اكتب كلمة السر.'; return; }
+    st.className = 'status busy'; st.textContent = 'بدخل…';
+    window.SB.signInPassword(email, pw).then(function (res) {
+      if (!res.ok) {
+        st.className = 'status err';
+        st.textContent = plainError(res);
+        return;
+      }
+      window.SB.currentUser().then(function (u) {
+        currentUser = u;
+        st.textContent = '';
+        openEditor();
+        status('مسجل الدخول كـ ' + (u && u.email ? u.email : email) + ' — النشر يحفظ في قاعدة البيانات.');
+      });
+    });
+  });
+
+  /* forgot it: the magic link is the reset */
+  var sbForgot = document.getElementById('sb-forgot');
+  if (sbForgot) sbForgot.addEventListener('click', function () {
+    var b = document.getElementById('sb-send');
+    if (b) b.click();
+  });
+
+  /* his own password, set from the page — never sent through a chat */
+  var pwOpen = document.getElementById('pw-open');
+  if (pwOpen) pwOpen.addEventListener('click', function () {
+    var b = document.getElementById('pwbox');
+    b.hidden = !b.hidden;
+    if (!b.hidden) document.getElementById('pw-new').focus();
+  });
+  var pwSave = document.getElementById('pw-save');
+  if (pwSave) pwSave.addEventListener('click', function () {
+    var st = document.getElementById('pw-status');
+    var email = (document.getElementById('pw-email').value || '').trim();
+    var a = document.getElementById('pw-new').value || '';
+    var b = document.getElementById('pw-conf').value || '';
+    if (!email || email.indexOf('@') < 0) { st.className = 'status err'; st.textContent = 'اكتب إيميل صحيح.'; return; }
+    if (a.length < 8) { st.className = 'status err'; st.textContent = 'كلمة السر 8 حروف على الأقل.'; return; }
+    if (a !== b) { st.className = 'status err'; st.textContent = 'الكلمتين مش زي بعض.'; return; }
+    st.className = 'status busy'; st.textContent = 'بحفظ…';
+    window.SB.updatePassword(email, a).then(function (res) {
+      if (!res.ok) { st.className = 'status err'; st.textContent = plainError(res); return; }
+      st.className = 'status ok';
+      st.textContent = 'اتحفظت. تدخل بيها من المرة الجاية — الإيميل ' + email + '.';
+      document.getElementById('pw-new').value = '';
+      document.getElementById('pw-conf').value = '';
+    });
+  });
+
+  /* out: clears the database session and the saved token, gate comes back */
+  var soBtn = document.getElementById('signout');
+  if (soBtn) soBtn.addEventListener('click', function () {
+    if (window.SB) window.SB.signOut();
+    storeDel(TOKEN_KEY);
+    document.getElementById('tok').value = '';
+    currentUser = null;
+    closeEditor();
+    var st = document.getElementById('sb-status');
+    if (st) {
+      st.className = 'status';
+      st.textContent = 'خرجت.';
+      clearTimeout(window.__outTimer);
+      window.__outTimer = setTimeout(function () { st.textContent = ''; }, 2500);
+    }
+    var ls = document.getElementById('lock-status');
+    if (ls) ls.textContent = '';
+    document.getElementById('sb-pass').value = '';
+  });
+
+  /* the default sender allows two messages an hour: one button, with a wait
+     that counts down instead of letting him press into silence */
+  var LINK_WAIT_MS = 15 * 60 * 1000;
+  var LINK_KEY = 'sb-link-sent';
+  function lastLinkAt() { try { return parseInt(localStorage.getItem(LINK_KEY) || '0', 10) || 0; } catch (e) { return 0; } }
+  function setLastLinkAt(t) { try { localStorage.setItem(LINK_KEY, String(t)); } catch (e) {} }
+
+  function tickSendButton() {
+    var sbSend = document.getElementById('sb-send');
+    var st = document.getElementById('sb-status');
+    if (!sbSend || !st) return;
+    var left = LINK_WAIT_MS - (Date.now() - lastLinkAt());
+    if (left > 0) {
+      var mins = Math.ceil(left / 60000);
+      sbSend.disabled = true;
+      st.className = 'status warn';
+      st.textContent = 'اتبعت لينك قبل كده — استنى ' + mins + ' دقيقة قبل ما تطلب واحد تاني (الحد رسالتين في الساعة).';
+      return;
+    }
+    sbSend.disabled = false;
+  }
+  setInterval(tickSendButton, 15000);
+
+  var sbSend = document.getElementById('sb-send');
+  if (sbSend) sbSend.addEventListener('click', function () {
+    var email = (document.getElementById('sb-email').value || '').trim();
+    var st = document.getElementById('sb-status');
+    if (!email || email.indexOf('@') < 0) { st.textContent = 'اكتب إيميل صحيح.'; st.className = 'status err'; return; }
+    if (email.toLowerCase() !== 'ahmdreda@proton.me') {
+      st.className = 'status err';
+      st.textContent = 'الإيميل ده مش المسجل على الحساب. استخدم ahmdreda@proton.me.';
+      return;
+    }
+    st.textContent = 'ببعت اللينك…'; st.className = 'status busy';
+    window.SB.sendLink(email).then(function (res) {
+      if (res.ok) {
+        setLastLinkAt(Date.now());
+        st.textContent = 'اتبعت لينك على ' + email + ' — افتحه من نفس المتصفح وهترجع هنا مسجل الدخول.';
+        st.className = 'status ok';
+        tickSendButton();
+      } else {
+        st.textContent = plainError(res); st.className = 'status err';
+      }
+    });
+  });
+
+  document.getElementById('publish').addEventListener('click', publish);
+  runPublishWait();
+  document.getElementById('download').addEventListener('click', download);
+
+  document.getElementById('save-token').addEventListener('click', function () {
+    var v = document.getElementById('tok').value.trim();
+    if (!v) { status('اكتب التوكن أولًا.', 'err'); return; }
+    storeSet(TOKEN_KEY, v);
+    status('تم حفظ التوكن في هذا المتصفح.', 'ok');
+  });
+  document.getElementById('forget-token').addEventListener('click', function () {
+    storeDel(TOKEN_KEY);
+    document.getElementById('tok').value = '';
+    status('تم حذف التوكن من هذا المتصفح.');
+  });
+
+  /* typing in a cover field redraws the preview as he types, and the "مؤقت"
+     switch dims the line so a placeholder is visible before it is published */
+  ['input', 'change'].forEach(function (ev) {
+    document.getElementById('cover-fields').addEventListener(ev, coverPreview);
+  });
+
+  /* ---- one page per job ---------------------------------------------------
+     Nine pages, not one long sheet: the bar switches between them, only the
+     chosen one is on screen, and every page ends with its own save button so
+     nothing has to be hunted for. The publish page keeps the two buttons that
+     only make sense there. */
+  var TABS = [
+    ['site', 'بياناتك'],
+    ['cover', 'الكوفر'],
+    ['emails', 'الإيميلات'],
+    ['contact', 'التواصل'],
+    ['links', 'الحسابات'],
+    ['sections', 'أقسام السيرة'],
+    ['projects', 'المشاريع'],
+    ['graduation', 'مشروع التخرج'],
+    ['certs', 'الشهادات'],
+    ['cv-pdf', 'السيرة PDF'],
+    ['publish', 'النشر']
+  ];
+
+  function panelOf(name) { return document.querySelector('[data-panel="' + name + '"]'); }
+
+  function showPanel(name) {
+    if (!panelOf(name)) name = TABS[0][0];
+    TABS.forEach(function (t) {
+      var p = panelOf(t[0]);
+      if (p) p.hidden = t[0] !== name;
+      var b = document.querySelector('.ed-tabs [data-tab="' + t[0] + '"]');
+      if (b) b.classList.toggle('is-on', t[0] === name);
+    });
+    try { history.replaceState(null, '', '#/' + name); } catch (e) { /* file:// */ }
+    window.scrollTo(0, 0);
+  }
+
+  function buildTabs() {
+    var bar = document.querySelector('.ed-tabs');
+    if (!bar) return;
+    bar.innerHTML = '';
+    TABS.forEach(function (t) {
+      var b = el('button', null, t[1]);
+      b.type = 'button';
+      b.setAttribute('data-tab', t[0]);
+      b.addEventListener('click', function () { showPanel(t[0]); });
+      bar.appendChild(b);
+    });
+    /* one publish button, in the bar at the top: nothing to hunt for at the
+       foot of a long page, and no second copy of the same action */
+    showPanel((location.hash || '').replace(/^#\//, '') || TABS[0][0]);
+  }
+
+  document.querySelectorAll('[data-goto]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      showPanel(a.getAttribute('data-goto'));
+    });
+  });
+
+  /* the pages exist before anything else is wired: this is the first thing
+     after the tables it needs */
+  buildTabs();
+
+  var addSectionBtn = document.getElementById('add-section');
+  if (addSectionBtn) addSectionBtn.addEventListener('click', addSection);
+
+  document.getElementById('add-account').addEventListener('click', function () {
+    if (!Array.isArray(state.links)) state.links = [];
+    state.links.push({
+      id: 'l-' + Date.now().toString(36), name: '', name_ar: '', name_en: '',
+      handle: '', icon: 'instagram', url: '', off: true
+    });
+    dirty = true;
+    updateChip('dirty');
+    saveDraftSoon();
+    renderAccounts();
+    var cards = document.querySelectorAll('#accounts .card');
+    var last = cards[cards.length - 1];
+    if (last) last.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  document.getElementById('add-contact').addEventListener('click', function () {
+    if (!Array.isArray(state.contacts)) state.contacts = [];
+    state.contacts.push({ id: 'c-' + Date.now().toString(36), label_ar: '', label_en: '', value: '', url: '' });
+    dirty = true;
+    updateChip('dirty');
+    saveDraftSoon();
+    renderContact();
+    var cards = document.querySelectorAll('#contact-list .card');
+    var last = cards[cards.length - 1];
+    if (last) last.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  document.getElementById('add-project').addEventListener('click', function () {
+    var n = state.projects.length + 1;
+    var slug = 'project-' + n + '-' + Date.now().toString(36).slice(-4);
+    state.projects.push({
+      slug: slug, ar: '', en: '', kind: '', year: '', hero: null, plan: null, video: null, summary: '',
+      body: [''], facts: [], drawings: []
+    });
+    /* the English side gets the same slot, so the two languages always line up */
+    if (state.en && state.en.projects) {
+      state.en.projects.push({
+        slug: slug, ar: '', en: '', kind: '', year: '', hero: null, plan: null, video: null, summary: '',
+        body: [''], facts: [], drawings: []
+      });
+    }
+    renderProjects();
+    var cards = document.querySelectorAll('#projects .card');
+    var last = cards[cards.length - 1];
+    if (last) {
+      last.open = true;
+      last.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var firstInput = last.querySelector('input[type="text"]');
+      if (firstInput) firstInput.focus({ preventScroll: true });
+    }
+    status('اتضاف مشروع جديد (' + n + ') — اكتب اسمه، وبعدين انشر.', 'ok');
+  });
+
+  document.getElementById('add-cert').addEventListener('click', function () {
+    state.certs.push({ title: '', issuer: '', year: '', image: null });
+    if (state.en && state.en.certs) state.en.certs.push({ title: '', issuer: '', year: '', image: null });
+    renderCerts();
+  });
+})();
+</script>
+<script src="assets/theme.js?v=01fc04d6"></script>
+<script>/* applied the moment the body exists, before the deferred scripts and before
+   the first paint: no flash of the old words */
+(function(){var s=window.__sbSite;if(!s)return;
+function val(k){var v=s[k];if(v&&typeof v==="object")v=("v" in v)?v.v:"";return (v==null?"":String(v)).trim();}
+document.querySelectorAll("[data-cover]").forEach(function(n){var k=n.getAttribute("data-cover");if(!Object.prototype.hasOwnProperty.call(s,k))return;var v=val(k);if(v){n.textContent=v;n.hidden=false;}else{n.textContent="";n.hidden=true;}});
+document.querySelectorAll("[data-cover-href]").forEach(function(n){var k=n.getAttribute("data-cover-href");if(!Object.prototype.hasOwnProperty.call(s,k))return;var v=val(k);if(v&&!/\s/.test(v)&&!/^javascript:/i.test(v)&&/^(https?:\/\/)?[a-z0-9._~\/#?=&%+-]+$/i.test(v))n.setAttribute("href",v);});
+document.documentElement.classList.remove("sb-pending");})();</script>
+</body>
+</html>
