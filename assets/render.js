@@ -549,7 +549,9 @@
              software page */
           if (!sheet) toolRow.appendChild(toolMark(n));
           /* a wordmark logo already says the name, so it is not written twice */
-          if (!(hit && hit.nolabel)) {
+          /* with no logo on the sheet every program is written out, including
+             the two whose wordmark used to carry the name */
+          if (sheet || !(hit && hit.nolabel)) {
             /* in the grid the program's own short name keeps the label on one line */
             var label = (sheet && hit && hit.short) ? hit.short[EN ? 0 : 1] : n;
             toolRow.appendChild(field('span', 'name', label));
