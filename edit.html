@@ -13,7 +13,7 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
 <link rel="preconnect" href="https://bbvfqbecfpmhcjbazjar.supabase.co" crossorigin>
 <link rel="preload" href="assets/fonts/noto-kufi-arabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=bdcb3d70">
+<link rel="stylesheet" href="assets/style.css?v=077d0620">
 <style>
   .ed-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -1570,6 +1570,27 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
       ti.addEventListener('input', function () { s.title = ti.value; });
       t.appendChild(ti);
       card.appendChild(t);
+
+      /* the section page's own text: his words, longer than the sheet line.
+         Empty means that page shows the same short version as the CV. */
+      var dw = el('div', 'f');
+      dw.appendChild(el('label', null, 'النص التفصيلي (صفحة القسم لوحده)'));
+      var dta = el('textarea');
+      dta.style.minHeight = '10rem';
+      var seeded = Array.isArray(s.detail) ? s.detail.map(getV).join('\n\n') : getV(s.detail);
+      if (!seeded && s.kind === 'text') seeded = (s.body || []).map(getV).join('\n\n');
+      dta.value = seeded;
+      dta.placeholder = 'اكتب هنا النسخة التفصيلية. لو سبتها فاضية، صفحة القسم بتعرض نفس المختصر اللي في السيرة.';
+      dta.addEventListener('input', function () {
+        var parts = dta.value.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+        s.detail = parts.length ? parts : '';
+        dirty = true;
+        updateChip('dirty');
+        saveDraftSoon();
+      });
+      dw.appendChild(dta);
+      dw.appendChild(el('p', 'hint2', 'بتظهر في صفحة القسم لوحده بس. صفحة السيرة تفضل بالمختصر زي ما هي، والأسطر اللي تحت بتفضل ظاهرة في الصفحتين.'));
+      card.appendChild(dw);
 
       if (s.kind === 'text') {
         card.appendChild(paragraphs('النص (فقرة لكل سطرين)', s, 'body'));
