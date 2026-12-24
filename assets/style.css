@@ -552,12 +552,17 @@ html[data-theme="dark"] .sec .item.tool .c-ico img.mono { filter: invert(1) brig
 .sec .item.course + .item.course { margin-block-start: 0.7rem; }
 /* the software line on the CV sheet: five programs to a row, the rest
    wrapping under them, so the block stays a compact grid */
-.tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem 0.6rem; align-items: center; }
+.tool-grid { display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 0.3rem 0.1rem; text-align: start; }
 /* one line per program: the mark, then its name, inside an equal column so
    the two rows line up exactly */
-.tool-grid .item.tool { margin-block-start: 0; display: flex; flex-direction: row;
-  align-items: center; justify-content: flex-start; gap: 0.16rem; min-width: 0; }
+.tool-grid .item.tool { margin-block-start: 0; display: inline-flex; flex-direction: row;
+  align-items: baseline; justify-content: flex-start; gap: 0.16rem; min-width: 0; }
+/* the programs run on one line with a dash between them, wrapping where the
+   line ends; the dash belongs to the program after it, so a break never
+   leaves a dash hanging at the end of a line */
+.tool-grid .item.tool + .item.tool::before { content: "\2013"; color: var(--ink-3);
+  margin-inline-end: 0.45rem; margin-inline-start: 0.1rem; }
 .tool-grid .item.tool .c-ico { margin-block-start: 0; flex: none; width: 18px;
   height: 18px; display: flex; align-items: center; justify-content: center; }
 .tool-grid .item.tool .c-ico img,
@@ -569,7 +574,7 @@ html[data-theme="dark"] .sec .item.tool .c-ico img.mono { filter: invert(1) brig
   overflow-wrap: normal; word-break: normal; unicode-bidi: plaintext; }
 .tool-grid .item.tool img.wide { max-width: 50px; width: auto; height: 14px; }
 @media (max-width: 640px) {
-  .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 0.3rem; }
+  .tool-grid { gap: 0.35rem 0.05rem; }
   .tool-grid { gap: 0.4rem 0.2rem; }
   .tool-grid .item.tool .c-ico { width: 16px; height: 16px; }
   .tool-grid .item.tool .name { font-size: var(--step-0); }
