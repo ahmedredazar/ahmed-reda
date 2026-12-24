@@ -1,0 +1,13 @@
+/* portfolio wall: every plate is the same short, wide band, full content width */
+.wall .plate .frame { aspect-ratio: 5 / 1; }
+.wall .plate .frame img {
+  object-position: center;
+  filter: grayscale(1);
+  opacity: 0.9;
+  transition: filter 0.35s ease, opacity 0.35s ease;
+}
+.wall .plate:hover .frame img,
+.wall .plate:focus-visible .frame img { filter: grayscale(0); opacity: 1; }
+@media (hover: none) {
+  .wall .plate .frame img { filter: grayscale(1); opacity: 0.9; }
+}
