@@ -410,15 +410,15 @@
   /* the software line names programs, so each name gets the program's own
      logo, held to the same grey weight as the course marks */
   var TOOL_LOGOS = [
-    { re: /revit|ريفي/i, src: 'assets/icons/revit.svg?v=2' },
-    { re: /3ds\s*max|ثري دي ماكس/i, src: 'assets/icons/3dsmax.png?v=4' },
-    { re: /corona|كورونا/i, src: 'assets/icons/corona.svg?v=2' },
-    { re: /v-?ray|فيري|في راي/i, src: 'assets/icons/vray.svg?v=2' },
+    { re: /revit|ريفي/i, src: 'assets/icons/revit.svg?v=2', short: ['Revit', 'ريفيـت'] },
+    { re: /3ds\s*max|ثري دي ماكس/i, src: 'assets/icons/3dsmax.png?v=4', short: ['3ds Max', 'ثري دي ماكس'] },
+    { re: /corona|كورونا/i, src: 'assets/icons/corona.svg?v=2', short: ['Corona', 'كورونا'] },
+    { re: /v-?ray|فيري|في راي/i, src: 'assets/icons/vray.svg?v=2', short: ['V-Ray', 'في راي'] },
     { re: /lumion|لومي/i, src: 'assets/icons/lumion.svg?v=1', wide: true, nolabel: true },
-    { re: /photoshop|فوتوشوب/i, src: 'assets/icons/photoshop.png?v=2' },
-    { re: /illustrator|إليستريتور/i, src: 'assets/icons/illustrator.svg?v=1' },
+    { re: /photoshop|فوتوشوب/i, src: 'assets/icons/photoshop.png?v=2', short: ['Photoshop', 'فوتوشوب'] },
+    { re: /illustrator|إليستريتور/i, src: 'assets/icons/illustrator.svg?v=1', short: ['Illustrator', 'إليستريتور'] },
     { re: /autocad|أوتوكاد/i, src: 'assets/icons/autocad.svg?v=1', wide: true, nolabel: true },
-    { re: /nano\s*banana|نانو/i, src: 'assets/icons/nano-banana.svg?v=1' }
+    { re: /nano\s*banana|نانو/i, src: 'assets/icons/nano-banana.svg?v=1', short: ['Nano Banana', 'نانو بانانا'] }
   ];
 
   function toolHit(name) {
@@ -534,8 +534,12 @@
           var toolRow = el('div', 'item course tool');
           toolRow.appendChild(toolMark(n));
           /* a wordmark logo already says the name, so it is not written twice */
-          if (!(hit && hit.nolabel)) toolRow.appendChild(field('span', 'name', n));
-          else toolRow.setAttribute('aria-label', n);
+          if (!(hit && hit.nolabel)) {
+            /* in the grid the program's own short name keeps the label on one line */
+            var label = (sheet && hit && hit.short) ? hit.short[EN ? 0 : 1] : n;
+            toolRow.appendChild(field('span', 'name', label));
+            if (sheet) toolRow.setAttribute('title', n);
+          } else toolRow.setAttribute('aria-label', n);
           toolBox.appendChild(toolRow);
         });
         if (sheet) body.appendChild(toolBox);
