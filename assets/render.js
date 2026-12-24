@@ -538,6 +538,7 @@
           else toolRow.setAttribute('aria-label', n);
           toolBox.appendChild(toolRow);
         });
+        if (sheet) body.appendChild(toolBox);
       } else if (detail.length) detail.forEach(function (p) { body.appendChild(field('p', null, p)); });
       else (s.body || []).filter(realText).forEach(function (p) { body.appendChild(field('p', null, p)); });
     } else if (s.kind === 'items') {
