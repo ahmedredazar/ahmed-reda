@@ -552,29 +552,27 @@ html[data-theme="dark"] .sec .item.tool .c-ico img.mono { filter: invert(1) brig
 .sec .item.course + .item.course { margin-block-start: 0.7rem; }
 /* the software line on the CV sheet: five programs to a row, the rest
    wrapping under them, so the block stays a compact grid */
-.tool-grid { display: grid; grid-template-columns: repeat(5, auto);
-  justify-content: space-between; align-items: center;
-  gap: 0.42rem 0.45rem; }
-/* every cell is the same height and its content is centred, so all the marks
-   in a row share one line and every label sits on that same line */
-.tool-grid .item.tool { margin-block-start: 0; display: grid;
-  grid-template-columns: 23px auto; align-items: center; column-gap: 0.34rem;
-  min-height: 25px; min-width: 0; }
-.tool-grid .item.tool .c-ico { margin-block-start: 0; width: 23px; height: 23px;
-  display: flex; align-items: center; justify-content: center; }
+.tool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem 0.45rem; align-items: start; }
+/* every cell is one column wide: the mark on top, the name under it, both
+   centred, so the two rows line up as columns */
+.tool-grid .item.tool { margin-block-start: 0; display: flex; flex-direction: column;
+  align-items: center; gap: 0.16rem; min-width: 0; text-align: center; }
+.tool-grid .item.tool .c-ico { margin-block-start: 0; width: auto; min-width: 23px;
+  height: 23px; display: flex; align-items: center; justify-content: center; }
 .tool-grid .item.tool .c-ico img,
 .tool-grid .item.tool .c-ico svg,
 .tool-grid .item.tool .c-ico .glyph { width: 23px; height: 23px; object-fit: contain; }
-/* the name is never cut: the cell takes the width the word needs */
-.tool-grid .item.tool .name { font-size: 0.72rem; line-height: 1.1;
-  white-space: nowrap; overflow: visible; text-overflow: clip;
-  unicode-bidi: plaintext; }
-.tool-grid .item.tool img.wide { max-width: 58px; width: auto; }
+/* the name is never cut and never broken mid-word */
+.tool-grid .item.tool .name { font-size: 0.66rem; line-height: 1.15;
+  white-space: normal; overflow: visible; text-overflow: clip;
+  overflow-wrap: normal; word-break: normal; unicode-bidi: plaintext; }
+.tool-grid .item.tool img.wide { max-width: 58px; width: auto; height: 21px; }
 @media (max-width: 640px) {
   .tool-grid { gap: 0.4rem 0.3rem; }
-  .tool-grid .item.tool { grid-template-columns: 20px auto; column-gap: 0.24rem; }
-  .tool-grid .item.tool .c-ico { width: 20px; height: 20px; }
-  .tool-grid .item.tool .name { font-size: 0.62rem; }
+  .tool-grid { gap: 0.45rem 0.3rem; }
+  .tool-grid .item.tool .c-ico { min-width: 20px; height: 20px; }
+  .tool-grid .item.tool .name { font-size: 0.58rem; }
   .tool-grid .item.tool .c-ico img,
   .tool-grid .item.tool .c-ico svg,
   .tool-grid .item.tool .c-ico .glyph { width: 20px; height: 20px; }
