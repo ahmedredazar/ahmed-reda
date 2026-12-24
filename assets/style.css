@@ -567,7 +567,7 @@ html[data-theme="dark"] .sec .item.tool .c-ico img.mono { filter: invert(1) brig
 .tool-grid .item.tool .name { font-size: 0.66rem; line-height: 1.15;
   white-space: normal; overflow: visible; text-overflow: clip;
   overflow-wrap: normal; word-break: normal; unicode-bidi: plaintext; }
-.tool-grid .item.tool img.wide { max-width: 58px; width: auto; height: 21px; }
+.tool-grid .item.tool img.wide { max-width: 68px; width: auto; height: 23px; }
 @media (max-width: 640px) {
   .tool-grid { gap: 0.4rem 0.3rem; }
   .tool-grid { gap: 0.45rem 0.3rem; }
