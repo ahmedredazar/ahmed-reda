@@ -2036,18 +2036,18 @@ body.has-bg .wall figure { background-color: var(--paper); }
 
 .sheet-head .wordmark .sig {
   display: block;
-  height: 30px;
-  width: calc(30px * 1069 / 1016);
+  height: 28px;
+  width: calc(28px * 1074 / 467);
   background-color: currentColor;
-  -webkit-mask: url("monogram.png") no-repeat center / contain;
-  mask: url("monogram.png") no-repeat center / contain;
+  -webkit-mask: url("signature.svg") no-repeat center / contain;
+  mask: url("signature.svg") no-repeat center / contain;
   transition: opacity 200ms ease;
 }
 .sheet-head a.wordmark:hover .sig,
 .sheet-head a.wordmark:focus-visible .sig { opacity: 0.72; }
 
 @media (max-width: 640px) {
-  .sheet-head .wordmark .sig { height: 26px; width: calc(26px * 1069 / 1016); }
+  .sheet-head .wordmark .sig { height: 24px; width: calc(24px * 1074 / 467); }
 }
 .board-head .who a { color: inherit; }
 .board-head .who a:hover { color: #d8734f; }
