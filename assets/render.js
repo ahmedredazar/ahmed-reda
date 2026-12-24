@@ -545,7 +545,9 @@
         names.forEach(function (n) {
           var hit = toolHit(n);
           var toolRow = el('div', 'item course tool');
-          toolRow.appendChild(toolMark(n));
+          /* on the sheet the programs are named only; the logos belong to the
+             software page */
+          if (!sheet) toolRow.appendChild(toolMark(n));
           /* a wordmark logo already says the name, so it is not written twice */
           if (!(hit && hit.nolabel)) {
             /* in the grid the program's own short name keeps the label on one line */
