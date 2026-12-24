@@ -1,0 +1,29 @@
+/* portfolio wall: same short wide band per plate, warm duotone until hover */
+.wall .plate .frame { aspect-ratio: 5 / 1; }
+
+.wall .plate .frame img {
+  object-position: center;
+  filter: grayscale(1) sepia(0.45) saturate(0.9) brightness(1.02);
+  opacity: 0.95;
+  transition: filter 0.4s ease, opacity 0.4s ease;
+}
+
+.wall .plate .frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(255, 250, 240, 0.6), rgba(96, 60, 28, 0.55));
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.wall .plate:hover .frame img,
+.wall .plate:focus-visible .frame img {
+  filter: none;
+  opacity: 1;
+}
+
+.wall .plate:hover .frame::after,
+.wall .plate:focus-visible .frame::after { opacity: 0; }
