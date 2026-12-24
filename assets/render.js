@@ -414,10 +414,10 @@
     { re: /3ds\s*max|ثري دي ماكس/i, src: 'assets/icons/3dsmax.png?v=4', short: ['3ds Max', 'ثري دي ماكس'] },
     { re: /corona|كورونا/i, src: 'assets/icons/corona.svg?v=2', short: ['Corona', 'كورونا'] },
     { re: /v-?ray|فيري|في راي/i, src: 'assets/icons/vray.svg?v=2', short: ['V-Ray', 'في راي'] },
-    { re: /lumion|لومي/i, src: 'assets/icons/lumion.svg?v=1', dark: 'assets/icons/lumion-dark.svg?v=1', wide: true, nolabel: true },
+    { re: /lumion|لومي/i, src: 'assets/icons/lumion.svg?v=1', dark: 'assets/icons/lumion-dark.svg?v=1', wide: true, nolabel: true, short: ['Lumion', 'لوميـون'] },
     { re: /photoshop|فوتوشوب/i, src: 'assets/icons/photoshop.png?v=2', short: ['Photoshop', 'فوتوشوب'] },
     { re: /illustrator|إليستريتور/i, src: 'assets/icons/illustrator.svg?v=1', short: ['Illustrator', 'إليستريتور'] },
-    { re: /autocad|أوتوكاد/i, src: 'assets/icons/autocad.svg?v=1', dark: 'assets/icons/autocad-dark.svg?v=1', wide: true, nolabel: true },
+    { re: /autocad|أوتوكاد/i, src: 'assets/icons/autocad.svg?v=1', dark: 'assets/icons/autocad-dark.svg?v=1', wide: true, nolabel: true, short: ['AutoCAD', 'أوتوكاد'] },
     { re: /nano\s*banana|نانو/i, src: 'assets/icons/nano-banana.svg?v=1', short: ['Nano Banana', 'نانو بانانا'] }
   ];
 
