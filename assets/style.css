@@ -2034,6 +2034,8 @@ body.has-bg .wall figure { background-color: var(--paper); }
 .sheet-head .where a.wordmark:hover,
 .sheet-head .where a.wordmark:focus-visible { border-bottom-color: transparent; }
 
+/* the header mark is his signature, as it always was; the monogram is the
+   tab icon only */
 .sheet-head .wordmark .sig {
   display: block;
   height: 28px;
