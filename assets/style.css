@@ -553,7 +553,7 @@ html[data-theme="dark"] .sec .item.tool .c-ico img.mono { filter: invert(1) brig
 /* the software line on the CV sheet: five programs to a row, the rest
    wrapping under them, so the block stays a compact grid */
 .tool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.45rem 0.25rem; align-items: center; }
+  gap: 0.45rem 0.15rem; align-items: center; }
 /* one line per program: the mark, then its name, inside an equal column so
    the two rows line up exactly */
 .tool-grid .item.tool { margin-block-start: 0; display: flex; flex-direction: row;
@@ -564,7 +564,7 @@ html[data-theme="dark"] .sec .item.tool .c-ico img.mono { filter: invert(1) brig
 .tool-grid .item.tool .c-ico svg,
 .tool-grid .item.tool .c-ico .glyph { width: 18px; height: 18px; object-fit: contain; }
 /* the name is never cut and never broken mid-word */
-.tool-grid .item.tool .name { font-size: 0.55rem; line-height: 1.1;
+.tool-grid .item.tool .name { font-size: var(--step--2); line-height: 1.15;
   white-space: nowrap; overflow: visible; text-overflow: clip;
   overflow-wrap: normal; word-break: normal; unicode-bidi: plaintext; }
 .tool-grid .item.tool img.wide { max-width: 50px; width: auto; height: 14px; }
@@ -572,7 +572,7 @@ html[data-theme="dark"] .sec .item.tool .c-ico img.mono { filter: invert(1) brig
   .tool-grid { gap: 0.4rem 0.3rem; }
   .tool-grid { gap: 0.4rem 0.2rem; }
   .tool-grid .item.tool .c-ico { width: 16px; height: 16px; }
-  .tool-grid .item.tool .name { font-size: 0.5rem; }
+  .tool-grid .item.tool .name { font-size: var(--step--2); }
   .tool-grid .item.tool .c-ico img,
   .tool-grid .item.tool .c-ico svg,
   .tool-grid .item.tool .c-ico .glyph { width: 20px; height: 20px; }
