@@ -802,11 +802,16 @@ body[data-lang="en"] .sec h2 a.sec-open:focus-visible .go { transform: translate
 
 /* the wall: a grid of equal cells, three across, the image alone in each */
 .wall {
+  /* one column of the same small rectangle, one under the next: the wall
+     reads top to bottom instead of across, and a short list leaves no gaps */
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.5rem, 1.2vw, 0.9rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.6rem, 1.4vw, 0.9rem);
+  max-width: 34rem;
+  margin-inline: auto;
   padding-block-end: clamp(2rem, 4vw, 3rem);
 }
+.wall .plate .frame { aspect-ratio: 16 / 10; }
 
 .plate {
   display: block;
@@ -856,7 +861,7 @@ body[data-lang="en"] .sec h2 a.sec-open:focus-visible .go { transform: translate
 .plate:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (max-width: 900px) {
-  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wall { max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
