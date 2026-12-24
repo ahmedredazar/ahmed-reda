@@ -556,8 +556,8 @@ html[data-theme="dark"] .sec .item.tool .c-ico img.mono { filter: invert(1) brig
   gap: 0.45rem 0.25rem; align-items: center; }
 /* one line per program: the mark, then its name, inside an equal column so
    the two rows line up exactly */
-.tool-grid .item.tool { margin-block-start: 0; display: flex; align-items: center;
-  gap: 0.16rem; min-width: 0; }
+.tool-grid .item.tool { margin-block-start: 0; display: flex; flex-direction: row;
+  align-items: center; gap: 0.16rem; min-width: 0; }
 .tool-grid .item.tool .c-ico { margin-block-start: 0; flex: none; width: 18px;
   height: 18px; display: flex; align-items: center; justify-content: center; }
 .tool-grid .item.tool .c-ico img,
