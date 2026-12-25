@@ -9,7 +9,7 @@
   var LANG = (document.body.getAttribute('data-lang') === 'en') ? 'en' : 'ar';
   var EN = LANG === 'en';
   var T = EN ? {
-    works: 'Portfolio', allLinks: 'All accounts →', workFor: 'For work and enquiries',
+    works: 'Portfolio', projects: 'Projects', allLinks: 'All accounts →', workFor: 'For work and enquiries',
     downloadCv: 'Download CV (PDF)',
     cvMissing: 'No CV file uploaded yet — opens the upload field',
     cvAr: 'Download CV (Arabic)', cvEn: 'Download CV (English)',
@@ -25,7 +25,7 @@
     gmail: 'Send via Gmail', 
     behance: 'Full project on Behance'
   } : {
-    works: 'برتفوليو', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
+    works: 'برتفوليو', projects: 'المشاريع', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
     downloadCv: 'تحميل السيرة PDF',
     cvMissing: 'ملف السيرة مش مرفوع لسه — بيفتح خانة الرفع',
     cvAr: 'تحميل السيرة (عربي)', cvEn: 'تحميل السيرة (إنجليزي)',
@@ -701,17 +701,25 @@
     return wrap;
   }
 
-  function worksCta(data) {
-    var wrap = el('div', 'works-end');
+  /* one band: the word at the reading edge, the same word as a small link with
+     an arrow at the other end. No count on it, just the word. */
+  function bandRow(href, label) {
     var a = el('a', 'works-cta');
-    a.href = page('work.html');
+    a.href = href;
     var lead = el('span', 'lead');
-    lead.appendChild(el('span', 't', T.works));
+    lead.appendChild(el('span', 't', label));
     a.appendChild(lead);
     /* the arrow points the way the reader moves: into the page in English,
        back out of it in Arabic */
-    a.appendChild(el('span', 'go', EN ? T.works + ' \u2192' : T.works + ' \u2190'));
-    wrap.appendChild(a);
+    a.appendChild(el('span', 'go', EN ? label + ' \u2192' : label + ' \u2190'));
+    return a;
+  }
+
+  function worksCta(data) {
+    var wrap = el('div', 'works-end');
+    /* the wall, then the projects, one band under the other in the same shape */
+    wrap.appendChild(bandRow(page('work.html'), T.works));
+    wrap.appendChild(bandRow(page('project.html') + '?p=graduation', T.projects));
 
     /* the same link again for each CV file, right under the band: one for the
        Arabic CV and one for the English, whatever language is being read */
