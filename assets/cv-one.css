@@ -1,0 +1,11 @@
+/* a CV section page: the heading and the rows sit in the middle of the page.
+   The block is centred as a whole, the rows keep their own left alignment to
+   each other, so a short list (the software page, say) no longer leaves the
+   right half of a wide column empty. Text sections are untouched: only a
+   block that actually holds rows is centred. */
+.cv-one .cv-section-head,
+.cv-one .sec .body:has(.item) {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
