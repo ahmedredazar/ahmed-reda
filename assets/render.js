@@ -567,12 +567,17 @@
         /* a service reads as a numbered entry: the number in the margin, the
            name, the line under it, then his description line */
         if (s.id === 'services') {
+          /* the sheet carries the four names alone; the line under each name
+             and his description live on the services page, one level in */
+          var onSheet = document.body.getAttribute('data-view') === 'cv';
           var svc = el('div', 'item svc');
           svc.appendChild(el('span', 'n num', pad(ii + 1)));
           var svcBody = el('div', 'svc-body');
           svcBody.appendChild(field('span', 'name', V(it.name)));
-          if (V(it.when)) svcBody.appendChild(field('span', 'svc-sub', V(it.when)));
-          if (V(it.note)) svcBody.appendChild(el('p', 'svc-line', V(it.note)));
+          if (!onSheet) {
+            if (V(it.when)) svcBody.appendChild(field('span', 'svc-sub', V(it.when)));
+            if (V(it.note)) svcBody.appendChild(el('p', 'svc-line', V(it.note)));
+          }
           svc.appendChild(svcBody);
           body.appendChild(svc);
           return;
