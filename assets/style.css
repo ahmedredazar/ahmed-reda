@@ -385,6 +385,11 @@ html { scroll-padding-top: 5rem; }
   border-inline-start: 1px solid var(--rule-soft);
   padding-inline-start: clamp(1.6rem, 4vw, 3.4rem);
 }
+/* the two note columns share one height. The grid already stretches both to
+   the taller one; spreading the shorter column's sections over that same
+   distance keeps the sheet even instead of leaving a block of empty paper
+   under the last line of one side */
+.cv-grid > div { display: flex; flex-direction: column; justify-content: space-between; }
 
 .sec {
   display: grid;
