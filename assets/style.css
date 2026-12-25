@@ -488,17 +488,17 @@ body[data-lang="en"] .sec h2 a.sec-open:focus-visible .go { transform: translate
 .sec .body > .sub:first-child { margin-block-start: 0; }
 .sec .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: baseline; }
 .sec .item + .item { margin-block-start: 0.65rem; }
-/* a service: the number in the margin, then the two names and his two lines */
+/* a service: the number in the margin, then the name, the line under it and
+   his description line */
 .sec .item.svc { display: flex; align-items: flex-start; gap: 0.5rem; }
 .sec .item.svc > .n { font-size: 0.7rem; letter-spacing: 0.08em; color: var(--ink-3);
-  padding-block-start: 0.45em; flex: none; min-width: 1.15rem; }
+  padding-block-start: 0.42em; flex: none; min-width: 1.15rem; }
 .sec .item.svc .svc-body { min-width: 0; }
 .sec .item.svc .name { display: block; font-weight: 500; }
-.sec .item.svc .c-s { display: block; font-size: var(--step--2); color: var(--ink-3);
-  font-weight: 400; line-height: 1.5; }
-.sec .item.svc .svc-line { margin: 0.1rem 0 0; font-size: var(--step--2); color: var(--ink-2);
+.sec .item.svc .svc-sub { display: block; font-size: var(--step--2); color: var(--ink-3);
+  line-height: 1.5; }
+.sec .item.svc .svc-line { margin: 0.15rem 0 0; font-size: var(--step--2); color: var(--ink-2);
   line-height: 1.6; }
-.sec .item.svc .svc-line:first-of-type { margin-block-start: 0.3rem; }
 .sec .item .name { font-weight: 500; }
 .sec .item .when { font-size: var(--step--2); color: var(--ink-3); letter-spacing: 0.04em; white-space: nowrap; }
 
