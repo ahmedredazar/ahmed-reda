@@ -109,23 +109,38 @@
     },
     {
       "id": "services",
-      "title": "الخدمات",
       "kind": "items",
+      "title": "الخدمات",
       "items": [
         {
-          "name": "نمذجة Revit",
-          "when": "من المساقط",
-          "note": "ملف RVT ولوحات PDF جاهزة للطبع."
+          "name": "التصميم المعماري",
+          "name_en": "Architectural Design",
+          "note": "تصميم المشروعات المعمارية وتطوير الأفكار.\nإعداد المساقط والواجهات والقطاعات."
         },
         {
-          "name": "مساقط وواجهات وقطاعات",
-          "when": "رسم معماري",
-          "note": "من سكتش أو من الصفر."
+          "name": "التصميم الداخلي",
+          "name_en": "Interior Design",
+          "note": "تصميم وتنسيق الفراغات الداخلية.\nاختيار الخامات والألوان والإضاءة."
         },
         {
-          "name": "إخراج داخلي وخارجي",
-          "when": "3ds Max وV-Ray",
-          "note": "إضاءة نهارية ونسخة ليلية."
+          "name": "نمذجة BIM",
+          "name_en": "BIM Modeling",
+          "note": "نمذجة المشروعات باستخدام Revit.\nتسليم ملفات RVT ولوحات تنفيذية PDF."
+        },
+        {
+          "name": "التصور المعماري",
+          "name_en": "3D Visualization",
+          "note": "إنشاء النماذج ثلاثية الأبعاد.\nرندرات معمارية واقعية باستخدام 3ds Max وLumion."
+        },
+        {
+          "name": "الإخراج المعماري",
+          "name_en": "Architectural Presentation",
+          "note": "إعداد اللوحات المعمارية والبوردات.\nتنسيق المشاريع وتجهيزها للعرض والتقديم."
+        },
+        {
+          "name": "التصميم الجرافيكي",
+          "name_en": "Graphic Design",
+          "note": "تصميم الهويات البصرية والعناصر الجرافيكية.\nتصميم العروض التقديمية والمحتوى البصري"
         }
       ]
     },
@@ -716,23 +731,38 @@
       },
       {
         "id": "services",
-        "title": "Services",
         "kind": "items",
+        "title": "Services",
         "items": [
           {
-            "name": "Revit modelling",
-            "when": "From drawings",
-            "note": "RVT model and print-ready PDF sheets."
+            "name": "التصميم المعماري",
+            "name_en": "Architectural Design",
+            "note": "تصميم المشروعات المعمارية وتطوير الأفكار.\nإعداد المساقط والواجهات والقطاعات."
           },
           {
-            "name": "Plans, elevations, sections",
-            "when": "Architectural drafting",
-            "note": "From a sketch or from scratch."
+            "name": "التصميم الداخلي",
+            "name_en": "Interior Design",
+            "note": "تصميم وتنسيق الفراغات الداخلية.\nاختيار الخامات والألوان والإضاءة."
           },
           {
-            "name": "Interior and exterior rendering",
-            "when": "3ds Max and V-Ray",
-            "note": "Daylight, plus a night version."
+            "name": "نمذجة BIM",
+            "name_en": "BIM Modeling",
+            "note": "نمذجة المشروعات باستخدام Revit.\nتسليم ملفات RVT ولوحات تنفيذية PDF."
+          },
+          {
+            "name": "التصور المعماري",
+            "name_en": "3D Visualization",
+            "note": "إنشاء النماذج ثلاثية الأبعاد.\nرندرات معمارية واقعية باستخدام 3ds Max وLumion."
+          },
+          {
+            "name": "الإخراج المعماري",
+            "name_en": "Architectural Presentation",
+            "note": "إعداد اللوحات المعمارية والبوردات.\nتنسيق المشاريع وتجهيزها للعرض والتقديم."
+          },
+          {
+            "name": "التصميم الجرافيكي",
+            "name_en": "Graphic Design",
+            "note": "تصميم الهويات البصرية والعناصر الجرافيكية.\nتصميم العروض التقديمية والمحتوى البصري"
           }
         ]
       },
