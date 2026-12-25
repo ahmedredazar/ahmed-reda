@@ -66,6 +66,8 @@
     d.appendChild(nameLink(V(site.name_en)));
     return d;
   }
+  var DATA = null;
+
   var V = function (x) { return x && typeof x === 'object' && 'v' in x ? x.v : (x == null ? '' : x); };
   var isPh = function (x) { return !!(x && typeof x === 'object' && x.ph); };
   /* placeholder copy is his to fill in, never something a visitor should read */
@@ -494,6 +496,14 @@
     return box;
   }
 
+  /* the same section in the other language, used where a page shows the pair */
+  function otherName(secId, idx) {
+    if (!DATA || !DATA.en || EN) return '';
+    var list = (DATA.en.sections || []).filter(function (x) { return x.id === secId; });
+    var items = (list[0] && list[0].items) || [];
+    return items[idx] ? V(items[idx].name) : '';
+  }
+
   function section(s, i, opts) {
     opts = opts || {};
     var sec = el('section', 'sec');
@@ -573,10 +583,28 @@
           var svc = el('div', 'item svc');
           svc.appendChild(el('span', 'n num', pad(ii + 1)));
           var svcBody = el('div', 'svc-body');
-          svcBody.appendChild(field('span', 'name', V(it.name)));
+          var svcName = field('span', 'name', V(it.name));
+          /* the services page pairs his Arabic name with the English one on the
+             same line, so the reader sees both names at once. A trailing
+             parenthetical that the English name already spells out is dropped
+             there rather than said twice. */
+          if (!onSheet && !EN) {
+            var other = otherName(s.id, ii);
+            var arName = V(it.name);
+            if (other) {
+              var par = arName.match(/\s*\(([^)]+)\)\s*$/);
+              if (par && other.toLowerCase().indexOf(par[1].toLowerCase()) > -1) {
+                arName = arName.slice(0, par.index).trim();
+                svcName.textContent = arName;
+              }
+              svcName.appendChild(el('span', 'nm-sep', ' | '));
+              svcName.appendChild(field('span', 'nm-en', other));
+            }
+          }
+          svcBody.appendChild(svcName);
           if (!onSheet) {
             if (V(it.when)) svcBody.appendChild(field('span', 'svc-sub', V(it.when)));
-            if (V(it.note)) svcBody.appendChild(el('p', 'svc-line', V(it.note)));
+            if (V(it.note)) svcBody.appendChild(field('p', 'svc-line', V(it.note)));
           }
           svc.appendChild(svcBody);
           body.appendChild(svc);
@@ -1342,6 +1370,7 @@
         document.body.style.setProperty('--bg-image', 'url("' + data.site.bg + '")');
         document.body.classList.add('has-bg');
       }
+      DATA = data;
       _email = V(data.site.email);
 
       document.querySelectorAll('[data-bind]').forEach(function (n) {
