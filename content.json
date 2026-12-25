@@ -113,24 +113,24 @@
       "title": "الخدمات",
       "items": [
         {
-          "name": "Revit Modeling",
-          "when": "Architectural Modeling",
-          "note": "Detailed 3D models and print-ready PDF sheets."
+          "name": "نمذجة Revit",
+          "when": "النمذجة المعمارية ثلاثية الأبعاد",
+          "note": "إنشاء نماذج تفصيلية وإعداد لوحات معمارية بصيغة PDF جاهزة للطباعة."
         },
         {
-          "name": "BIM Modeling",
-          "when": "Building Information Modeling",
-          "note": "Intelligent 3D models, data coordination and documentation."
+          "name": "نمذجة معلومات البناء (BIM)",
+          "when": "نمذجة معلومات المباني",
+          "note": "إنشاء نماذج ثلاثية الأبعاد ذكية، وتنسيق البيانات والتوثيق المعماري."
         },
         {
-          "name": "Architectural Drafting",
-          "when": "Plans, Elevations & Sections",
-          "note": "From sketches or developed from scratch."
+          "name": "الرسم المعماري",
+          "when": "المساقط الأفقية والواجهات والقطاعات",
+          "note": "إعداد الرسومات المعمارية انطلاقًا من الاسكتشات أو من الفكرة الأولية."
         },
         {
-          "name": "Interior & Exterior Rendering",
+          "name": "الإظهار المعماري الداخلي والخارجي",
           "when": "3ds Max & V-Ray",
-          "note": "Photorealistic daylight and night renders."
+          "note": "إنتاج رندرات معمارية واقعية بإضاءات نهارية وليلية."
         }
       ]
     },
