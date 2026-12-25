@@ -20,7 +20,7 @@
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
     drawing: 'Drawing — awaiting file', portrait: 'Your portrait — awaiting file',
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
-    backAll: '← CV', backWork: '← Projects', backProjects: 'Back to projects', backProject: 'Back to the project', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
+    backAll: '← CV', backWork: '← Projects', backProjects: 'Back to projects', backProject: 'Back to the project', portfolio: 'Portfolio', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
     contactTitle: 'Contact', projectsTitle: 'Portfolio',
     gmail: 'Send via Gmail', 
     behance: 'Full project on Behance'
@@ -36,7 +36,7 @@
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
     drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
-    backAll: '→ السيرة', backWork: '→ المشاريع', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
+    backAll: '→ السيرة', backWork: '→ المشاريع', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', portfolio: 'البرتفوليو', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
     contactTitle: 'تواصل', projectsTitle: 'برتفوليو',
     gmail: 'إرسال عبر Gmail', 
     behance: 'المشروع كامل على Behance'
@@ -909,32 +909,6 @@
     return wallProjects(data).filter(function (p) { return WALL_OFF.indexOf(p.slug) < 0; });
   }
 
-  /* the block under a plate on the wall: the same head a project page carries
-     — the name in the display face, the small line under it with the way back,
-     the type and the year, and the rule — so a project he adds reads the same
-     on the wall and on its own page */
-  function plateHead(p) {
-    var head = el('div', 'proj-head plate-head');
-    var nameLink = el('a', 'proj-title-link');
-    nameLink.href = projHref(p);
-    nameLink.appendChild(lockup(p.ar, p.en));
-    head.appendChild(nameLink);
-
-    /* the line carries what the project is and when, and the way into the
-       page that has room for its facts: the area, the place, the style */
-    var row = el('div', 'proj-row');
-    var more = el('a', 'back proj-more', EN ? 'Project details' : 'تفاصيل المشروع');
-    more.href = detailsHref(p);
-    row.appendChild(more);
-    var meta = el('div', 'meta');
-    /* a slot he has not filled in stays off the line: a dash is not a detail */
-    if (V(p.kind) && V(p.kind).trim() !== '—') meta.appendChild(field('span', null, p.kind));
-    if (V(p.year) && V(p.year).trim() !== '—') meta.appendChild(field('span', 'num', p.year));
-    row.appendChild(meta);
-    head.appendChild(row);
-    return head;
-  }
-
   function renderWall(data, app) {
     var intro = el('div', 'wall-intro');
     intro.appendChild(el('h1', null, T.projectsTitle));
@@ -952,11 +926,8 @@
       var shot = frame(p.hero, T.projectImage, 'frame', V(p.ar));
       a.appendChild(shot);
       a.appendChild(el('div', 'veil'));
-      /* the plate and its head are one entry on the wall */
-      var item = el('div', 'wall-item');
-      item.appendChild(a);
-      item.appendChild(plateHead(p));
-      wall.appendChild(item);
+      /* the wall is the images alone: the head belongs to the project page */
+      wall.appendChild(a);
     });
     app.appendChild(wall);
 
@@ -1009,8 +980,9 @@
     var head = el('div', 'proj-head proj-bar');
     head.appendChild(lockup(p.ar, p.en));
     var row = el('div', 'proj-row');
-    var back = el('a', 'back', T.backProjects);
-    back.href = page('work.html');
+    /* the page is reached from the project itself, so that is the way back */
+    var back = el('a', 'back', T.backProject);
+    back.href = projHref(p);
     row.appendChild(back);
     var meta = el('div', 'meta');
     if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
@@ -1046,9 +1018,9 @@
 
     /* and the page keeps its way onto the project itself */
     var next = el('div', 'details-next');
-    var toProj = el('a', 'back', T.backProject);
-    toProj.href = projHref(p);
-    next.appendChild(toProj);
+    var toWall = el('a', 'back', T.portfolio);
+    toWall.href = page('work.html');
+    next.appendChild(toWall);
     app.appendChild(next);
   }
 
@@ -1265,15 +1237,17 @@
     } else {
       head.appendChild(nameBox);
     }
-    /* and the row under it carries the way back, the line and the full project */
+    /* the row under it carries the way into the page that has room for the
+       project's facts — its type, area, place and style — then the line and
+       the full project */
     var row = el('div', 'proj-row');
-    var back = el('a', 'back', T.backAll);
-    /* the way back under a project's title is the CV, not the wall */
-    back.href = page('cv.html');
-    row.appendChild(back);
+    var more = el('a', 'back proj-more', EN ? 'Project details' : 'تفاصيل المشروع');
+    more.href = detailsHref(p);
+    row.appendChild(more);
     var meta = el('div', 'meta');
-    if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
-    if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
+    /* a slot he has not filled in stays off the line: a dash is not a detail */
+    if (V(p.kind) && V(p.kind).trim() !== '—') meta.appendChild(field('span', null, p.kind));
+    if (V(p.year) && V(p.year).trim() !== '—') meta.appendChild(field('span', 'num', p.year));
     row.appendChild(meta);
     /* one button per link, in the same shape, each with its own line under it */
     var links = (p.links || []).filter(function (l) { return l && V(l.url); });
