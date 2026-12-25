@@ -1,0 +1,16 @@
+/* the landing page's four entries, one notch smaller on a large desktop only.
+   A laptop (1280-1440) and a phone keep exactly the size they had; the rule
+   starts above the widest laptop. */
+@media (min-width: 1500px) {
+  .entries {
+    margin-block-start: clamp(1.6rem, 4vw, 2.3rem);
+    max-width: 37rem;
+    --col-n: 2rem;
+    --col-mid: 17.4rem;
+    --col-arr: 2rem;
+  }
+  .entry { padding: clamp(0.62rem, 1.7vw, 0.95rem) 0.6rem; }
+  .entry .t { font-size: clamp(1.28rem, 0.86rem + 1.6vw, 1.88rem); }
+  .entry .s { margin-block-start: 0.26em; font-size: calc(var(--step--1) * 0.88); }
+  .entry .arr { font-size: 0.95rem; }
+}
