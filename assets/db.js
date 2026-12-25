@@ -9,7 +9,8 @@ window.SB = (function () {
 
   function headers(extra) {
     var h = { apikey: KEY, 'Content-Type': 'application/json' };
-    h.Authorization = 'Bearer ' + (session() ? session().access_token : KEY);
+    var live = liveSession();
+    h.Authorization = 'Bearer ' + (live ? live.access_token : KEY);
     if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
     return h;
   }
@@ -17,6 +18,18 @@ window.SB = (function () {
   function session() {
     try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
     catch (e) { return null; }
+  }
+  /* a session whose token has run out is no session: reads fall back to the
+     public key instead of failing with an expired bearer */
+  function liveSession() {
+    var s = session();
+    if (!s || !s.access_token) return null;
+    var exp = Number(s.expires_at) || 0;
+    if (exp) {
+      if (exp < 1e12) exp = exp * 1000;      /* seconds stored instead of ms */
+      if (Date.now() > exp - 30000) return null;
+    }
+    return s;
   }
 
   function saveSession(s) {
@@ -231,7 +244,11 @@ window.SB = (function () {
       var remembered = fromCache();
       if (remembered) return Promise.resolve(remembered);
     }
-    var readHeaders = opts && opts.publicRead ? headers({ Authorization: 'Bearer ' + KEY }) : headers();
+    /* no usable session means a public read: the published row is public, so
+       the page never drops to the repo file just because a token aged out */
+    var readHeaders = ((opts && opts.publicRead) || !liveSession())
+      ? headers({ Authorization: 'Bearer ' + KEY })
+      : headers();
     var db = Promise.all([
       fetch(URL + '/rest/v1/site_content?id=eq.main&select=data,updated_at', { headers: readHeaders, cache: 'no-store' }),
       fetch(URL + '/rest/v1/projects?select=*&published=eq.true&order=sort_order.asc', { headers: readHeaders, cache: 'no-store' })
