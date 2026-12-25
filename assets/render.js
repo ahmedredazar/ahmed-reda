@@ -1538,7 +1538,9 @@
          it, and the welcome page is home itself, so neither gets a second one. */
       if (view && view !== 'welcome' && view !== 'details') {
         var footEl = app.querySelector('footer');
-        if (footEl) footEl.appendChild(homeRow());
+        /* just above the foot of the page: the signature closes it, the way
+           home sits right before it */
+        if (footEl && footEl.parentNode) footEl.parentNode.insertBefore(homeRow(), footEl);
         else app.appendChild(homeRow());
       }
 
