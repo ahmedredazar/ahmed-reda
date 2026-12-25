@@ -707,7 +707,6 @@
     a.href = page('work.html');
     var lead = el('span', 'lead');
     lead.appendChild(el('span', 't', T.works));
-    lead.appendChild(el('span', 'c num', pad(wallList(data).length)));
     a.appendChild(lead);
     /* the arrow points the way the reader moves: into the page in English,
        back out of it in Arabic */
