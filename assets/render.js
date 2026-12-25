@@ -717,9 +717,9 @@
 
   function worksCta(data) {
     var wrap = el('div', 'works-end');
-    /* the wall, then the projects, one band under the other in the same shape */
-    wrap.appendChild(bandRow(page('work.html'), T.works));
+    /* projects, then the wall, then contact: three bands in the same shape */
     wrap.appendChild(bandRow(page('project.html') + '?p=graduation', T.projects));
+    wrap.appendChild(bandRow(page('work.html'), T.works));
     wrap.appendChild(bandRow(page('links.html'), T.contact));
 
     /* the same link again for each CV file, right under the band: one for the
