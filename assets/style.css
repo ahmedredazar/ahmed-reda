@@ -2316,16 +2316,16 @@ img.img-missing { background: #e8e4d9; min-height: 40px; }
 
   .links-portrait { margin-block-start: clamp(0.4rem, 1.2vh, 1rem); gap: clamp(0.35rem, 1vh, 0.7rem); }
   /* the portrait is driven by height, not width: its 3:4 shape follows */
-  .links-portrait .portrait { height: clamp(120px, 32vh, 300px); width: auto; }
+  .links-portrait .portrait { height: clamp(120px, 33vh, 300px); width: auto; }
   .portrait-name { font-size: clamp(1rem, 2.2vh, 1.5rem); }
 
   .social-grid {
-    --tile: clamp(46px, 8.6vh, 88px);
+    --tile: clamp(46px, 8.8vh, 88px);
     --gap: clamp(0.4rem, 1.1vh, 0.9rem);
     gap: var(--gap);
-    /* six to a row: the grid is exactly six tiles wide, so the count of rows
-       does not depend on the window width */
-    max-width: calc(6 * var(--tile) + 5 * var(--gap));
+    /* seven to a row: his fourteen accounts sit in two even rows, and the grid
+       is exactly seven tiles wide whatever the window width */
+    max-width: calc(7 * var(--tile) + 6 * var(--gap));
     margin-block-start: clamp(0.6rem, 1.8vh, 1.4rem);
   }
   .sbtn { width: var(--tile); border-radius: 10px; }
