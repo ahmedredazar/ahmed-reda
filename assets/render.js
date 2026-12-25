@@ -927,8 +927,9 @@
     more.href = detailsHref(p);
     row.appendChild(more);
     var meta = el('div', 'meta');
-    if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
-    if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
+    /* a slot he has not filled in stays off the line: a dash is not a detail */
+    if (V(p.kind) && V(p.kind).trim() !== '—') meta.appendChild(field('span', null, p.kind));
+    if (V(p.year) && V(p.year).trim() !== '—') meta.appendChild(field('span', 'num', p.year));
     row.appendChild(meta);
     head.appendChild(row);
     return head;
