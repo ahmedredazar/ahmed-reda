@@ -1123,5 +1123,17 @@
   },
   "hidden": [],
   "contacts": [],
-  "updated_at": "2026-12-20T00:59:01.667Z"
+  "updated_at": "2026-12-20T00:59:01.667Z",
+  "cv_pdf": {
+    "ar": {
+      "url": "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/cv/cv-ar-2lchb.pdf",
+      "name": "cv-ar.pdf",
+      "size": 197218
+    },
+    "en": {
+      "url": "https://bbvfqbecfpmhcjbazjar.supabase.co/storage/v1/object/public/site-media/cv/cv-en-2lk1u.pdf",
+      "name": "cv-en.pdf",
+      "size": 235758
+    }
+  }
 }
