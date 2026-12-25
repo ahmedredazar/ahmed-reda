@@ -2367,3 +2367,12 @@ body[data-view="links"] .links-foot { margin-block-start: auto; }
   .social-grid { margin-block-start: 1.7rem; }
   .links-foot { margin-block-start: 1.7rem; padding-block: 1.1rem; }
 }
+
+/* the phone, one more step: the gap under the bar and the gap between the
+   name and the grid both read as stuck, so they get real air. Phone only. */
+@media (max-width: 640px) {
+  .links-head { margin-block-start: 2.75rem; }
+  .links-portrait { margin-block-start: 1.4rem; gap: 0.9rem; }
+  .social-grid { margin-block-start: 2.4rem; }
+  .links-foot { margin-block-start: 2rem; }
+}
