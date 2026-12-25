@@ -39,3 +39,22 @@
     margin-inline: auto;
   }
 }
+
+/* Each plate on the wall carries the same head a project page carries: the
+   name in the display face, the small line under it (the way back, the type,
+   the year) and the rule. One entry = the band and its head. */
+.wall-item { display: block; }
+.wall-item + .wall-item { margin-block-start: clamp(1rem, 2.4vw, 1.6rem); }
+.wall .plate-head {
+  text-align: center;
+  padding-block: clamp(0.8rem, 1.8vw, 1.1rem) clamp(0.9rem, 2vw, 1.3rem);
+  border-bottom: 1px solid var(--rule);
+}
+.wall .plate-head .lockup { --lk-size: var(--step-2); --lk-bar: 1.8rem; }
+.wall .plate-head .proj-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 0.4rem 1.2rem; margin-block-start: 0.55rem;
+}
+.wall .plate-head .meta { margin: 0; justify-content: center; font-size: var(--step--1); color: var(--ink-3); }
+.wall .plate-head .back { margin: 0; font-size: var(--step--1); color: var(--ink-2); }
+.wall .plate-head .back:hover { color: var(--accent); }
