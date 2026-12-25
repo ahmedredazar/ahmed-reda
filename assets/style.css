@@ -2376,3 +2376,10 @@ body[data-view="links"] .links-foot { margin-block-start: auto; }
   .social-grid { margin-block-start: 2.4rem; }
   .links-foot { margin-block-start: 2rem; }
 }
+
+/* the phone: air between the last row of icons and the footer rule. The
+   footer's own top margin is taken by the auto margin that pins it to the
+   bottom of the page, so the space comes from the grid instead. */
+@media (max-width: 640px) {
+  .social-grid { margin-block-end: 2.4rem; }
+}
