@@ -27,3 +27,15 @@
 
 .wall .plate:hover .frame::after,
 .wall .plate:focus-visible .frame::after { opacity: 0; }
+
+/* Desktop: the wall sits in a narrower, centred column, so a band reads as a
+   picture on the page instead of running edge to edge. The phone keeps the
+   full width it has now - the rule only starts at 901px. */
+@media (min-width: 901px) {
+  [data-view="wall"] .wall-intro,
+  [data-view="wall"] .wall,
+  [data-view="wall"] .wall-foot {
+    max-width: 1000px;
+    margin-inline: auto;
+  }
+}
