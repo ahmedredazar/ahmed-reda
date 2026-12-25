@@ -2383,3 +2383,24 @@ body[data-view="links"] .links-foot { margin-block-start: auto; }
 @media (max-width: 640px) {
   .social-grid { margin-block-end: 2.4rem; }
 }
+
+/* ==========================================================================
+   تفاصيل المشروع — the page with room for a project's facts
+   Each fact is a line of its own: the label on one side, the value on the
+   other, a hairline between them, so the type, the area, the place and the
+   style all have space instead of running together in one sentence.
+   ========================================================================== */
+.details-page { display: flex; flex-direction: column; }
+.details-body { display: block; max-width: 760px; margin-inline: auto; margin-block-start: clamp(1.6rem, 4vw, 2.6rem); }
+.details-list { margin: 0; padding: 0; }
+.details-line {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.4rem 1.6rem;
+  padding-block: clamp(0.75rem, 1.8vw, 1.1rem);
+  border-bottom: 1px solid var(--rule);
+}
+.details-line dt { color: var(--ink-3); font-size: var(--step--1); margin: 0; }
+.details-line dd { margin: 0; font-size: var(--step-1); text-align: end; }
+.details-next { text-align: center; margin-block: clamp(1.6rem, 4vw, 2.6rem) clamp(2rem, 5vw, 3rem); }
+.details-next .back { color: var(--ink-2); }
+.details-next .back:hover { color: var(--accent); }
