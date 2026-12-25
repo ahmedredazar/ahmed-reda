@@ -920,10 +920,9 @@
     nameLink.appendChild(lockup(p.ar, p.en));
     head.appendChild(nameLink);
 
+    /* no way back here: the wall is a list of work, and the line carries what
+       the project is and when, nothing else */
     var row = el('div', 'proj-row');
-    var back = el('a', 'back', T.backAll);
-    back.href = page('cv.html');
-    row.appendChild(back);
     var meta = el('div', 'meta');
     if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
     if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
