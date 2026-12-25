@@ -2337,3 +2337,14 @@ img.img-missing { background: #e8e4d9; min-height: 40px; }
     padding-block: clamp(0.6rem, 1.6vh, 1.2rem);
   }
 }
+
+/* ==========================================================================
+   تواصل — the bar sits at the foot of the page
+   The page is a column the height of the window: the block starts at the top
+   and the bar (signature + ©) is pushed to the bottom edge by an auto margin,
+   the way it sits on the landing page. When the content is taller than the
+   window the auto margin has nothing to take and the page scrolls as before.
+   ========================================================================== */
+body[data-view="links"] { min-height: 100vh; display: flex; flex-direction: column; }
+body[data-view="links"] > main { flex: 1 1 auto; display: flex; flex-direction: column; }
+body[data-view="links"] .links-foot { margin-block-start: auto; }
