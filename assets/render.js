@@ -963,14 +963,17 @@
 
   function renderLinks(data, app) {
     var head = el('div', 'links-head');
-    head.appendChild(el('h1', null, T.contactTitle));
+    /* the contact page carries no translation: the same heading, the same
+       name line and the same account names in both languages, because it is
+       the page people reach from a link, in whatever language they read */
+    head.appendChild(el('h1', null, 'Contact'));
     app.appendChild(head);
 
     /* his portrait above the accounts, with the name under it */
     var por = el('div', 'links-portrait');
     var face = frame(V(data.site.portrait) || null, T.portrait, 'portrait');
     por.appendChild(face);
-    por.appendChild(el('span', 'portrait-name', V(data.site.portrait_name_ar) || 'مهندس أحمد رضا'));
+    por.appendChild(el('span', 'portrait-name', 'Ahmed Reda — Architect'));
     app.appendChild(por);
 
     var grid = el('div', 'social-grid');
@@ -989,7 +992,7 @@
       } else if (!isMail) { a.target = '_blank'; a.rel = 'noopener noreferrer me'; }
       /* the visible button is the mark alone; the name and handle stay for
          screen readers and as the hover tooltip */
-      var lname = (EN ? (l.name_en || l.name) : (l.name_ar || l.name)) || '';
+      var lname = (l.name_en || l.name) || '';
       a.setAttribute('aria-label', lname + ' — ' + l.handle);
       a.title = lname + ' — ' + l.handle;
       var ic = window.SOCIAL_ICONS && window.SOCIAL_ICONS[l.icon];
