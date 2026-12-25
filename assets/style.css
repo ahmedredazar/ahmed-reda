@@ -2405,6 +2405,11 @@ body[data-view="links"] .links-foot { margin-block-start: auto; }
 .details-next .back { color: var(--ink-2); }
 .details-next .back:hover { color: var(--accent); }
 
+/* the home line closes every page. On the links page, which is built to fit
+   one screen, it sits tight under the footer so nothing has to scroll. */
+.home-next { margin-block: clamp(0.6rem, 1.6vw, 1rem) clamp(1rem, 2.4vw, 1.6rem); }
+body[data-view="links"] .home-next { margin-block: 0.35rem 0; }
+
 /* the details page carries its own rule under the head, so the block of facts
    starts with a clean line instead of a second one right beneath it */
 .details-page .details-body { border-top: 0; padding-block-start: 0; }
