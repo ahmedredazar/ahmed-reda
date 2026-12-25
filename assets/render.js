@@ -937,29 +937,31 @@
 
   /* ---- the order the accounts sit in --------------------------------------
      Grouped by what the account is, not by the order he happened to add it:
-     social first, then the two messaging apps, then the two numbers he takes
-     calls on, then the professional profiles, then the mail addresses. An
-     account this list does not name keeps its place at the end, so a new one
-     he adds from the publishing page still shows up. */
-  var LINK_ORDER = ['instagram', 'facebook', 'threads', 'snapchat', 'bluesky',
-                    'whatsapp', 'whatsapp2', 'telegram',
-                    'call', 'call2',
-                    'linkedin', 'behance',
-                    'email', 'proton'];
+     social first, then the messaging apps, then the numbers he takes calls on,
+     then the professional profiles, then the mail addresses. The rank is the
+     icon, which is the same in both languages; inside a group the handle
+     decides, and the handle is the same number or user name on the Arabic and
+     the English page. That is why a row the publishing page created with a
+     generated id still lands in its own group. An account with an icon this
+     list does not know keeps its place at the end. */
+  var ICON_ORDER = ['instagram', 'facebook', 'threads', 'snapchat', 'bluesky',
+                    'whatsapp', 'telegram', 'phone',
+                    'linkedin', 'behance', 'gmail', 'proton'];
 
   function orderedLinks(links) {
     return (links || []).map(function (l, i) { return { l: l, i: i }; })
       .sort(function (a, b) {
-        var ra = LINK_ORDER.indexOf(a.l && a.l.id);
-        var rb = LINK_ORDER.indexOf(b.l && b.l.id);
-        if (ra < 0) ra = LINK_ORDER.length;
-        if (rb < 0) rb = LINK_ORDER.length;
-        return ra === rb ? a.i - b.i : ra - rb;
+        var ra = ICON_ORDER.indexOf(a.l && a.l.icon);
+        var rb = ICON_ORDER.indexOf(b.l && b.l.icon);
+        if (ra < 0) ra = ICON_ORDER.length;
+        if (rb < 0) rb = ICON_ORDER.length;
+        if (ra !== rb) return ra - rb;
+        var ha = String((a.l && a.l.handle) || '');
+        var hb = String((b.l && b.l.handle) || '');
+        return ha === hb ? a.i - b.i : (ha < hb ? -1 : 1);
       })
       .map(function (x) { return x.l; });
   }
-
-  /* ---- contact: one icon button per account -------------------------------- */
 
   function renderLinks(data, app) {
     var head = el('div', 'links-head');
