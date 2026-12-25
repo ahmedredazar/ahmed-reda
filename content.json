@@ -109,23 +109,28 @@
     },
     {
       "id": "services",
-      "title": "الخدمات",
       "kind": "items",
+      "title": "الخدمات",
       "items": [
         {
-          "name": "نمذجة Revit",
-          "when": "من المساقط",
-          "note": "ملف RVT ولوحات PDF جاهزة للطبع."
+          "name": "Revit Modeling",
+          "when": "Architectural Modeling",
+          "note": "Detailed 3D models and print-ready PDF sheets."
         },
         {
-          "name": "مساقط وواجهات وقطاعات",
-          "when": "رسم معماري",
-          "note": "من سكتش أو من الصفر."
+          "name": "BIM Modeling",
+          "when": "Building Information Modeling",
+          "note": "Intelligent 3D models, data coordination and documentation."
         },
         {
-          "name": "إخراج داخلي وخارجي",
-          "when": "3ds Max وV-Ray",
-          "note": "إضاءة نهارية ونسخة ليلية."
+          "name": "Architectural Drafting",
+          "when": "Plans, Elevations & Sections",
+          "note": "From sketches or developed from scratch."
+        },
+        {
+          "name": "Interior & Exterior Rendering",
+          "when": "3ds Max & V-Ray",
+          "note": "Photorealistic daylight and night renders."
         }
       ]
     },
@@ -716,23 +721,28 @@
       },
       {
         "id": "services",
-        "title": "Services",
         "kind": "items",
+        "title": "Services",
         "items": [
           {
-            "name": "Revit modelling",
-            "when": "From drawings",
-            "note": "RVT model and print-ready PDF sheets."
+            "name": "Revit Modeling",
+            "when": "Architectural Modeling",
+            "note": "Detailed 3D models and print-ready PDF sheets."
           },
           {
-            "name": "Plans, elevations, sections",
-            "when": "Architectural drafting",
-            "note": "From a sketch or from scratch."
+            "name": "BIM Modeling",
+            "when": "Building Information Modeling",
+            "note": "Intelligent 3D models, data coordination and documentation."
           },
           {
-            "name": "Interior and exterior rendering",
-            "when": "3ds Max and V-Ray",
-            "note": "Daylight, plus a night version."
+            "name": "Architectural Drafting",
+            "when": "Plans, Elevations & Sections",
+            "note": "From sketches or developed from scratch."
+          },
+          {
+            "name": "Interior & Exterior Rendering",
+            "when": "3ds Max & V-Ray",
+            "note": "Photorealistic daylight and night renders."
           }
         ]
       },
