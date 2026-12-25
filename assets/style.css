@@ -1717,8 +1717,12 @@ body[data-lang="en"] .entry::after { transform-origin: left center; }
 
 @media (max-width: 640px) {
   .social-grid { max-width: 420px; gap: 0.7rem; }
-  .sbtn { width: clamp(80px, 24vw, 112px); }
-  .sbtn .mark { width: 42%; max-width: 32px; }
+  /* four to a row on a phone: the tile takes a quarter of the row minus the
+     three gaps between them, so four always fit at 360 and at 390, and the
+     last row stays centred. The mark shrinks with the tile so the button does
+     not look crowded. */
+  .sbtn { width: calc((100% - 3 * 0.7rem) / 4); }
+  .sbtn .mark { width: 40%; max-width: 28px; }
 }
 
 /* the small link from the CV into the contact page */
@@ -2125,7 +2129,7 @@ footer .copy { direction: ltr; unicode-bidi: isolate; }
   -webkit-mask-size: contain;
   mask-size: contain;
 }
-@media (max-width: 640px) { .sbtn .mark.mask { height: 32px; } }
+@media (max-width: 640px) { .sbtn .mark.mask { height: 28px; } }
 
 /* the line that says the CV file is not uploaded yet, at the upload field */
 .cvpdf-note { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; border: 1px solid var(--accent);
