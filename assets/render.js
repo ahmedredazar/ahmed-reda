@@ -1384,6 +1384,16 @@
     app.appendChild(foot);
   }
 
+  /* the way home at the foot of every page: one word, centred, under
+     everything else, in the same shape the details page already carries */
+  function homeRow() {
+    var wrap = el('div', 'details-next home-next');
+    var a = el('a', 'back', T.home);
+    a.href = page('index.html');
+    wrap.appendChild(a);
+    return wrap;
+  }
+
   /* ---- run ---------------------------------------------------------------- */
 
   /* a note that carries a link keeps it even when the text comes from the
@@ -1523,6 +1533,14 @@
       else if (view === 'project') renderProject(data, app);
       else if (view === 'details') renderDetails(data, app);
       else if (view === 'image') renderImage(data, app);
+
+      /* every page ends with the way home. The details page already carries
+         it, and the welcome page is home itself, so neither gets a second one. */
+      if (view && view !== 'welcome' && view !== 'details') {
+        var footEl = app.querySelector('footer');
+        if (footEl) footEl.appendChild(homeRow());
+        else app.appendChild(homeRow());
+      }
 
       document.dispatchEvent(new CustomEvent('content-ready'));
     })
