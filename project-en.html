@@ -40,11 +40,15 @@ try{var b=JSON.parse(localStorage.getItem("sb-content-cache")||"null");if(b&&b.d
   /* the language switch stays on the same project: the counterpart file keeps
      the ?p= slug the reader arrived with */
   (function () {
-    var a = document.querySelector('a.lang');
-    if (!a) return;
-    var f = location.pathname.split('/').pop() || 'index.html';
-    var other = /-en\.html$/.test(f) ? f.replace(/-en\.html$/, '.html') : f.replace(/\.html$/, '-en.html');
-    a.href = other + location.search + location.hash;
+    function fix() {
+      var a = document.querySelector('a.lang');
+      if (!a) return;
+      var f = location.pathname.split('/').pop() || 'index.html';
+      var other = /-en\.html$/.test(f) ? f.replace(/-en\.html$/, '.html') : f.replace(/\.html$/, '-en.html');
+      a.href = other + location.search + location.hash;
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+    else fix();
   })();
   </script>
 </head>
@@ -84,7 +88,7 @@ if (/(?:^|[?&])p=graduation(?:&|$)/.test(location.search)) {
 </dialog>
 <script src="assets/db.js?v=e8cf763e" defer></script>
 <script src="assets/img/variants.js?v=abecf81e" defer></script>
-<script src="assets/render.js?v=38867185" defer></script>
+<script src="assets/render.js?v=50d3268d" defer></script>
 <script src="assets/certs.js?v=428c6923" defer></script>
 <script src="assets/theme.js?v=01fc04d6"></script>
 <script>/* applied the moment the body exists, before the deferred scripts and before
