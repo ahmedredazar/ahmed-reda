@@ -2407,8 +2407,12 @@ body[data-view="links"] .links-foot { margin-block-start: auto; }
 
 /* the home line closes every page. On the links page, which is built to fit
    one screen, it sits tight under the footer so nothing has to scroll. */
-.home-next { margin-block: clamp(0.6rem, 1.6vw, 1rem) clamp(1rem, 2.4vw, 1.6rem); }
-body[data-view="links"] .home-next { margin-block: 0.35rem 0; }
+.home-next { margin-block: clamp(0.6rem, 1.6vw, 1rem); }
+/* on the links page the space that used to push the footer down now carries
+   the home line too, so it stays right above the footer and the page still
+   fits one screen */
+body[data-view="links"] .links-foot { margin-block-start: 0; }
+body[data-view="links"] .home-next { margin-block: auto 0.4rem; }
 
 /* the details page carries its own rule under the head, so the block of facts
    starts with a clean line instead of a second one right beneath it */
