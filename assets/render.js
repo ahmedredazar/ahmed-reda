@@ -563,25 +563,7 @@
       } else if (detail.length) detail.forEach(function (p) { body.appendChild(field('p', null, p)); });
       else (s.body || []).filter(realText).forEach(function (p) { body.appendChild(field('p', null, p)); });
     } else if (s.kind === 'items') {
-      (s.items || []).forEach(function (it, ii) {
-        /* a service is written as a numbered entry: the site's own number, the
-           Arabic name, the English name under it, then his two lines */
-        if (s.id === 'services') {
-          var svc = el('div', 'item svc');
-          svc.appendChild(el('span', 'n num', pad(ii + 1)));
-          var svcBody = el('div', 'svc-body');
-          var svcName = el('span', 'name');
-          svcName.appendChild(field('span', 'c-p', V(it.name)));
-          if (V(it.name_en)) svcName.appendChild(field('span', 'c-s', V(it.name_en)));
-          svcBody.appendChild(svcName);
-          if (V(it.note)) {
-            var lines = String(V(it.note)).split(/\n+/).filter(function (x) { return V(x); });
-            lines.forEach(function (ln) { svcBody.appendChild(el('p', 'svc-line', V(ln))); });
-          }
-          svc.appendChild(svcBody);
-          body.appendChild(svc);
-          return;
-        }
+      (s.items || []).forEach(function (it) {
         var isCourse = s.id === 'courses';
         /* the experience lines are plain body lines: same size, weight and
            rhythm as the About and strengths paragraphs next to them */
