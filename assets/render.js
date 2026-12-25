@@ -1085,8 +1085,11 @@
 
     /* the graduation project keeps its head alone and sends the reader to
        Behance for the rest; every other project keeps its whole page */
-    var minimal = p.slug === 'graduation';
-    if (minimal) {
+    /* his graduation project keeps a full page like every other project: the
+       cover, the plan, the boards and the way to Behance. It used to stop at
+       the title and send the reader away, which left the page empty. */
+    var minimal = false;
+    if (p.slug === 'graduation') {
       app.classList.add('proj-page');
       /* the header's own way into this page reads as the current one */
       var pl = document.querySelector('.sheet-head nav a[data-projects]');
