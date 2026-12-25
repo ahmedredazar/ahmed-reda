@@ -135,6 +135,9 @@
   function lockup(ar, en) {
     var l = el('span', 'lockup');
     l.appendChild(field('span', 'ar', ar));
+    /* his word on the Arabic page: the Arabic name stands alone, without the
+       Latin line under it. The English page keeps the pair. */
+    if (EN || !V(en)) return l;
     var lt = el('span', 'lt');
     lt.appendChild(el('span', 'bar'));
     lt.appendChild(field('span', 'en', en));
