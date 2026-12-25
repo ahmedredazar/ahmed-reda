@@ -9,7 +9,7 @@
   var LANG = (document.body.getAttribute('data-lang') === 'en') ? 'en' : 'ar';
   var EN = LANG === 'en';
   var T = EN ? {
-    works: 'Portfolio', projects: 'Projects', allLinks: 'All accounts →', workFor: 'For work and enquiries',
+    works: 'Portfolio', projects: 'Projects', contact: 'Contact', allLinks: 'All accounts →', workFor: 'For work and enquiries',
     downloadCv: 'Download CV (PDF)',
     cvMissing: 'No CV file uploaded yet — opens the upload field',
     cvAr: 'Download CV (Arabic)', cvEn: 'Download CV (English)',
@@ -25,7 +25,7 @@
     gmail: 'Send via Gmail', 
     behance: 'Full project on Behance'
   } : {
-    works: 'برتفوليو', projects: 'المشاريع', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
+    works: 'برتفوليو', projects: 'المشاريع', contact: 'تواصل', allLinks: 'كل الحسابات ←', workFor: 'للعمل والاستفسار',
     downloadCv: 'تحميل السيرة PDF',
     cvMissing: 'ملف السيرة مش مرفوع لسه — بيفتح خانة الرفع',
     cvAr: 'تحميل السيرة (عربي)', cvEn: 'تحميل السيرة (إنجليزي)',
@@ -720,6 +720,7 @@
     /* the wall, then the projects, one band under the other in the same shape */
     wrap.appendChild(bandRow(page('work.html'), T.works));
     wrap.appendChild(bandRow(page('project.html') + '?p=graduation', T.projects));
+    wrap.appendChild(bandRow(page('links.html'), T.contact));
 
     /* the same link again for each CV file, right under the band: one for the
        Arabic CV and one for the English, whatever language is being read */
