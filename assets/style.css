@@ -509,6 +509,11 @@ body[data-lang="en"] .sec h2 a.sec-open:focus-visible .go { transform: translate
    separator quiet between them */
 .sec .item.svc .name .nm-sep { color: var(--ink-3); }
 .sec .item.svc .name .nm-en { color: var(--ink-2); }
+/* on the sheet the four service names read as one tight list under the
+   heading, not as four tall rows */
+[data-view="cv"] .sec .item.svc .name { line-height: 1.45; }
+[data-view="cv"] .sec .item.svc + .item.svc { margin-block-start: 0.18rem; }
+[data-view="cv"] .sec .item.svc > .n { padding-block-start: 0.3em; }
 .sec .item .name { font-weight: 500; }
 .sec .item .when { font-size: var(--step--2); color: var(--ink-3); letter-spacing: 0.04em; white-space: nowrap; }
 
