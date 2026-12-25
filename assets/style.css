@@ -2404,3 +2404,7 @@ body[data-view="links"] .links-foot { margin-block-start: auto; }
 .details-next { text-align: center; margin-block: clamp(1.6rem, 4vw, 2.6rem) clamp(2rem, 5vw, 3rem); }
 .details-next .back { color: var(--ink-2); }
 .details-next .back:hover { color: var(--accent); }
+
+/* the details page carries its own rule under the head, so the block of facts
+   starts with a clean line instead of a second one right beneath it */
+.details-page .details-body { border-top: 0; padding-block-start: 0; }
