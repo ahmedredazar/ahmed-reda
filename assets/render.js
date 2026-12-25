@@ -920,9 +920,12 @@
     nameLink.appendChild(lockup(p.ar, p.en));
     head.appendChild(nameLink);
 
-    /* no way back here: the wall is a list of work, and the line carries what
-       the project is and when, nothing else */
+    /* the line carries what the project is and when, and the way into the
+       page that has room for its facts: the area, the place, the style */
     var row = el('div', 'proj-row');
+    var more = el('a', 'back proj-more', EN ? 'Project details' : 'تفاصيل المشروع');
+    more.href = detailsHref(p);
+    row.appendChild(more);
     var meta = el('div', 'meta');
     if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
     if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
@@ -959,6 +962,93 @@
     var foot = el('footer', 'wall-foot');
     foot.appendChild(footTail(data.site));
     app.appendChild(foot);
+  }
+
+  /* the page that has room for a project's facts */
+  function detailsHref(p) {
+    return page('details.html') + '?p=' + encodeURIComponent(p.slug);
+  }
+
+  /* ---- one project's details ---------------------------------------------- */
+  /* the facts he writes on the publishing page, each on its own line: the
+     type first, then whatever he filled in. Nothing is invented and nothing
+     empty is printed. */
+  var FACT_FIRST = ['النوع', 'Type', 'المساحة', 'Area', 'المكان', 'Place', 'الموقع', 'Location', 'الاستايل', 'Style', 'الطراز', 'الأرض'];
+
+  function factRows(p) {
+    var rows = (p.facts || []).filter(function (f) {
+      return f && realText(f.v) && V(f.v).trim() !== '—';
+    });
+    function rank(f) {
+      var k = String(V(f.k) || '').trim();
+      for (var i = 0; i < FACT_FIRST.length; i++) if (k === FACT_FIRST[i]) return i;
+      return FACT_FIRST.length;
+    }
+    return rows.map(function (f, i) { return { f: f, i: i }; })
+      .sort(function (a, b) { var ra = rank(a.f), rb = rank(b.f); return ra === rb ? a.i - b.i : ra - rb; })
+      .map(function (x) { return x.f; });
+  }
+
+  function renderDetails(data, app) {
+    var slug = new URLSearchParams(location.search).get('p');
+    var p = (data.projects || []).filter(function (x) { return x.slug === slug; })[0];
+    if (!p) {
+      document.title = T.noProject.replace(/\.$/, '') + ', ' + V(data.site.name_ar);
+      var gone = el('div', 'proj-head proj-bar');
+      var gb = el('a', 'back', T.backWork);
+      gb.href = page('work.html');
+      gone.appendChild(gb);
+      app.appendChild(gone);
+      app.appendChild(el('p', 'thanks', T.noProject));
+      return;
+    }
+    document.title = V(p.ar) + ' — ' + V(data.site.name_ar);
+    app.classList.add('details-page');
+
+    var head = el('div', 'proj-head proj-bar');
+    head.appendChild(lockup(p.ar, p.en));
+    var row = el('div', 'proj-row');
+    var back = el('a', 'back', T.backProjects);
+    back.href = page('work.html');
+    row.appendChild(back);
+    var meta = el('div', 'meta');
+    if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
+    if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
+    row.appendChild(meta);
+    head.appendChild(row);
+    app.appendChild(head);
+
+    var rows = factRows(p);
+    if (rows.length) {
+      var wrap = el('div', 'proj-body details-body');
+      var dl = el('dl', 'details-list');
+      rows.forEach(function (f) {
+        var line = el('div', 'details-line');
+        line.appendChild(el('dt', null, V(f.k)));
+        line.appendChild(field('dd', null, f.v));
+        dl.appendChild(line);
+      });
+      wrap.appendChild(dl);
+      app.appendChild(wrap);
+    }
+
+    /* the language switch and the nav both point at this same project */
+    var lg = document.querySelector('.sheet-head a.lang');
+    if (lg) lg.href = (EN ? 'details.html' : 'details-en.html') + location.search;
+    var navP = document.querySelector('.sheet-head nav a[data-projects]');
+    if (navP) {
+      Array.prototype.forEach.call(document.querySelectorAll('.sheet-head nav a[aria-current]'), function (a) {
+        if (a !== navP) a.removeAttribute('aria-current');
+      });
+      navP.setAttribute('aria-current', 'page');
+    }
+
+    /* and the page keeps its way onto the project itself */
+    var next = el('div', 'details-next');
+    var toProj = el('a', 'back', T.backProject);
+    toProj.href = projHref(p);
+    next.appendChild(toProj);
+    app.appendChild(next);
   }
 
   /* ---- the order the accounts sit in --------------------------------------
@@ -1455,6 +1545,7 @@
       } else if (view === 'wall') renderWall(data, app);
       else if (view === 'links') renderLinks(data, app);
       else if (view === 'project') renderProject(data, app);
+      else if (view === 'details') renderDetails(data, app);
       else if (view === 'image') renderImage(data, app);
 
       document.dispatchEvent(new CustomEvent('content-ready'));
