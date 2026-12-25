@@ -935,6 +935,30 @@
     app.appendChild(foot);
   }
 
+  /* ---- the order the accounts sit in --------------------------------------
+     Grouped by what the account is, not by the order he happened to add it:
+     social first, then the two messaging apps, then the two numbers he takes
+     calls on, then the professional profiles, then the mail addresses. An
+     account this list does not name keeps its place at the end, so a new one
+     he adds from the publishing page still shows up. */
+  var LINK_ORDER = ['instagram', 'facebook', 'threads', 'snapchat', 'bluesky',
+                    'whatsapp', 'whatsapp2', 'telegram',
+                    'call', 'call2',
+                    'linkedin', 'behance',
+                    'email', 'proton'];
+
+  function orderedLinks(links) {
+    return (links || []).map(function (l, i) { return { l: l, i: i }; })
+      .sort(function (a, b) {
+        var ra = LINK_ORDER.indexOf(a.l && a.l.id);
+        var rb = LINK_ORDER.indexOf(b.l && b.l.id);
+        if (ra < 0) ra = LINK_ORDER.length;
+        if (rb < 0) rb = LINK_ORDER.length;
+        return ra === rb ? a.i - b.i : ra - rb;
+      })
+      .map(function (x) { return x.l; });
+  }
+
   /* ---- contact: one icon button per account -------------------------------- */
 
   function renderLinks(data, app) {
@@ -950,7 +974,7 @@
     app.appendChild(por);
 
     var grid = el('div', 'social-grid');
-    (data.links || []).forEach(function (l) {
+    orderedLinks(data.links).forEach(function (l) {
       /* a slot he has not opened yet stays off the page: no link, no button */
       if (!l || l.off || !l.url) return;
       var a = el('a', 'sbtn');
