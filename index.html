@@ -108,6 +108,15 @@ document.querySelectorAll("[data-cover-href]").forEach(function(n){var k=n.getAt
 document.documentElement.classList.remove("sb-pending");})();</script>
 </body>
 </html>
+<script>/* applied the moment the body exists, before the deferred scripts and before
+   the first paint: no flash of the old words */
+(function(){var s=window.__sbSite;if(!s)return;
+function val(k){var v=s[k];if(v&&typeof v==="object")v=("v" in v)?v.v:"";return (v==null?"":String(v)).trim();}
+document.querySelectorAll("[data-cover]").forEach(function(n){var k=n.getAttribute("data-cover");if(!Object.prototype.hasOwnProperty.call(s,k))return;var v=val(k);if(v){n.textContent=v;n.hidden=false;}else{n.textContent="";n.hidden=true;}});
+document.querySelectorAll("[data-cover-href]").forEach(function(n){var k=n.getAttribute("data-cover-href");if(!Object.prototype.hasOwnProperty.call(s,k))return;var v=val(k);if(v&&!/\s/.test(v)&&!/^javascript:/i.test(v)&&/^(https?:\/\/)?[a-z0-9._~\/#?=&%+-]+$/i.test(v))n.setAttribute("href",v);});
+document.documentElement.classList.remove("sb-pending");})();</script>
+</body>
+</html>
    the first paint: no flash of the old words */
 (function(){var s=window.__sbSite;if(!s)return;
 function val(k){var v=s[k];if(v&&typeof v==="object")v=("v" in v)?v.v:"";return (v==null?"":String(v)).trim();}
