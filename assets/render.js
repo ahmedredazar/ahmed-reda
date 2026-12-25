@@ -20,7 +20,7 @@
     bigImage: 'Large image — awaiting your file', hero: 'Main image — awaiting file',
     drawing: 'Drawing — awaiting file', portrait: 'Your portrait — awaiting file',
     temp: 'placeholder', certs: 'Certificates', noProject: 'No project with that name.',
-    backAll: '← CV', backWork: '← Projects', backProjects: 'Back to projects', backProject: 'Back to the project', portfolio: 'Portfolio', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
+    backAll: '← CV', backWork: '← Projects', backProjects: 'Back to projects', backProject: 'Back to the project', portfolio: 'Portfolio', home: 'Home', thanks: 'Thank you', loadError: 'Could not load the content. Reload the page.',
     contactTitle: 'Contact', projectsTitle: 'Portfolio',
     gmail: 'Send via Gmail', 
     behance: 'Full project on Behance'
@@ -36,7 +36,7 @@
     bigImage: 'صورة كبيرة — بانتظار ملفك', hero: 'الصورة الرئيسية — بانتظار الملف',
     drawing: 'رسمة — بانتظار الملف', portrait: 'صورتك — بانتظار الملف',
     temp: 'مؤقت', certs: 'الشهادات', noProject: 'لا يوجد مشروع بهذا الاسم.',
-    backAll: '→ السيرة', backWork: '→ المشاريع', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', portfolio: 'البرتفوليو', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
+    backAll: '→ السيرة', backWork: '→ المشاريع', backProjects: 'العودة للمشاريع', backProject: 'العودة للمشروع', portfolio: 'البرتفوليو', home: 'الصفحة الرئيسية', thanks: 'شكرًا', loadError: 'تعذّر تحميل المحتوى. حدّث الصفحة.',
     contactTitle: 'تواصل', projectsTitle: 'برتفوليو',
     gmail: 'إرسال عبر Gmail', 
     behance: 'المشروع كامل على Behance'
@@ -1018,9 +1018,10 @@
 
     /* and the page keeps its way onto the project itself */
     var next = el('div', 'details-next');
-    var toWall = el('a', 'back', T.portfolio);
-    toWall.href = page('work.html');
-    next.appendChild(toWall);
+    /* the foot of the page is the way home, not further into the work */
+    var toHome = el('a', 'back', T.home);
+    toHome.href = page('index.html');
+    next.appendChild(toHome);
     app.appendChild(next);
   }
 
