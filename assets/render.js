@@ -563,7 +563,20 @@
       } else if (detail.length) detail.forEach(function (p) { body.appendChild(field('p', null, p)); });
       else (s.body || []).filter(realText).forEach(function (p) { body.appendChild(field('p', null, p)); });
     } else if (s.kind === 'items') {
-      (s.items || []).forEach(function (it) {
+      (s.items || []).forEach(function (it, ii) {
+        /* a service reads as a numbered entry: the number in the margin, the
+           name, the line under it, then his description line */
+        if (s.id === 'services') {
+          var svc = el('div', 'item svc');
+          svc.appendChild(el('span', 'n num', pad(ii + 1)));
+          var svcBody = el('div', 'svc-body');
+          svcBody.appendChild(field('span', 'name', V(it.name)));
+          if (V(it.when)) svcBody.appendChild(field('span', 'svc-sub', V(it.when)));
+          if (V(it.note)) svcBody.appendChild(el('p', 'svc-line', V(it.note)));
+          svc.appendChild(svcBody);
+          body.appendChild(svc);
+          return;
+        }
         var isCourse = s.id === 'courses';
         /* the experience lines are plain body lines: same size, weight and
            rhythm as the About and strengths paragraphs next to them */
