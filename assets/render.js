@@ -956,6 +956,12 @@
         if (ra < 0) ra = ICON_ORDER.length;
         if (rb < 0) rb = ICON_ORDER.length;
         if (ra !== rb) return ra - rb;
+        /* inside a group his own name decides, so «WhatsApp» stays before
+           «WhatsApp 2» in both languages and «اتصال» before «اتصال ٢». The
+           names are parallel in the two languages, so the two pages agree. */
+        var na = String((a.l && a.l.name) || '');
+        var nb = String((b.l && b.l.name) || '');
+        if (na !== nb) return na < nb ? -1 : 1;
         var ha = String((a.l && a.l.handle) || '');
         var hb = String((b.l && b.l.handle) || '');
         return ha === hb ? a.i - b.i : (ha < hb ? -1 : 1);
