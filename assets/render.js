@@ -909,6 +909,29 @@
     return wallProjects(data).filter(function (p) { return WALL_OFF.indexOf(p.slug) < 0; });
   }
 
+  /* the block under a plate on the wall: the same head a project page carries
+     — the name in the display face, the small line under it with the way back,
+     the type and the year, and the rule — so a project he adds reads the same
+     on the wall and on its own page */
+  function plateHead(p) {
+    var head = el('div', 'proj-head plate-head');
+    var nameLink = el('a', 'proj-title-link');
+    nameLink.href = projHref(p);
+    nameLink.appendChild(lockup(p.ar, p.en));
+    head.appendChild(nameLink);
+
+    var row = el('div', 'proj-row');
+    var back = el('a', 'back', T.backAll);
+    back.href = page('cv.html');
+    row.appendChild(back);
+    var meta = el('div', 'meta');
+    if (V(p.kind)) meta.appendChild(field('span', null, p.kind));
+    if (V(p.year)) meta.appendChild(field('span', 'num', p.year));
+    row.appendChild(meta);
+    head.appendChild(row);
+    return head;
+  }
+
   function renderWall(data, app) {
     var intro = el('div', 'wall-intro');
     intro.appendChild(el('h1', null, T.projectsTitle));
@@ -926,7 +949,11 @@
       var shot = frame(p.hero, T.projectImage, 'frame', V(p.ar));
       a.appendChild(shot);
       a.appendChild(el('div', 'veil'));
-      wall.appendChild(a);
+      /* the plate and its head are one entry on the wall */
+      var item = el('div', 'wall-item');
+      item.appendChild(a);
+      item.appendChild(plateHead(p));
+      wall.appendChild(item);
     });
     app.appendChild(wall);
 
